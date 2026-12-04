@@ -1,0 +1,11 @@
+[project]
+name = "noiradevilnodes"
+version = "0.2.0.dev0"
+description = "Experimental, guarded MiniMax H3 FL2VA BF16 acceleration for ComfyUI on Windows"
+requires-python = ">=3.12"
+license = {file = "LICENSE"}
+dependencies = ["psutil==7.2.2"]
+
+[project.urls]
+Repository = "https://github.com/NoiraDEVIL/NoiraDEVILNodes"
+Issues = "https://github.com/NoiraDEVIL/NoiraDEVILNodes/issues"

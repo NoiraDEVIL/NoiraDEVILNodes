@@ -1,0 +1,101 @@
+{
+  "comfyui_commit": "84cae57637451eb1f5001605fb502ea823167b80",
+  "platform": "Windows 11 x64, NVIDIA CUDA",
+  "checkout_line_endings": "CRLF for guarded upstream files; bundled Python bytes preserved by .gitattributes",
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.14.0+cu130",
+    "comfy-aimdo": "0.6.0",
+    "comfy-kitchen": "0.2.42",
+    "safetensors": "0.8.0",
+    "comfyui-frontend-package": "1.60.3",
+    "psutil": "7.2.2"
+  },
+  "dependencies": [
+    {
+      "directory": "H3-Optimizations",
+      "url": "https://github.com/Zironic/H3-Optimizations.git",
+      "commit": "862774944a331bc1a66cee1cf805b94bd138ebbe",
+      "nodes": "H3MemoryOptimization, H3SparseAttention"
+    },
+    {
+      "directory": "ComfyUI-Fantastic-MiniMaxH3-PromptBuilder",
+      "url": "https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder.git",
+      "commit": "23038f5050acdcbb8e938bfd7c87a18d2cc84aab",
+      "nodes": "MiniMaxH3MediaLoader, MiniMaxH3ReferenceSplitter"
+    },
+    {
+      "directory": "ComfyUI-H3-Prompt-IDE",
+      "url": "https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE.git",
+      "commit": "401ef31c5d88f16959c180f17f6e5b013f84bb1f",
+      "nodes": "H3PromptIDE, H3PromptReferenceInputs"
+    },
+    {
+      "directory": "comfyui-obvpm",
+      "url": "https://github.com/obvpm/comfyui-obvpm.git",
+      "commit": "baf0aa8f3cd220b1b882e91a7145e96d1af90300",
+      "nodes": "MuteGroupIf (obvpm)"
+    },
+    {
+      "directory": "comfyui-obvpm-timeline",
+      "url": "https://github.com/chanon/comfyui-obvpm-timeline.git",
+      "commit": "068a97b4786daef8d67277fe323297fb86d54a3f",
+      "nodes": "H3Timeline, H3ResultPreview, H3MCtxApplyPins, H3TrimAndSaveVideoWithMCtx"
+    },
+    {
+      "directory": "ComfyUI-MAINodes",
+      "url": "https://github.com/matlowai/ComfyUI-MAINodes.git",
+      "commit": "39f4cce35466d80f43e7aff220c0f1857ccc6c5f",
+      "nodes": "H3ConditioningBank"
+    }
+  ],
+  "guarded_upstream_sha256": {
+    "nodes.py": "f44a78e50d4df15b676af62a88cdd7015df4702fcad1ae1ffa7a47be25021b59",
+    "comfy/utils.py": "9a37b484d66f03a2f33e7c4bf1d6a38d6944a77cf09b6b8b149a26c179d69abd",
+    "comfy/storage.py": "9ff40a3c7f7659834148ddfc6e7cce2a9d87c1dba00c2aa0bb32154c4dcdc35f",
+    "comfy/sd.py": "ae7fbf2dc1df26b8cfb867d840edb1a442eeb2b529dd91980f7f21b5317a05de",
+    "comfy/model_prefetch.py": "9926ed6bb5af187ddefa7cc5532305571425d1e347949fa878c6b99fe9cad825",
+    "comfy/ops.py": "88a815fbacb03adff5cafeeb8b6c92d68a81b1b281e0c7dd1764d9b0751be3a2",
+    "comfy/model_management.py": "3ba44ecd998b2aff06b45acd9591b29c9f15f12d8f1dbed55ffba423578b5ba6",
+    "comfy/memory_management.py": "7849836992b1bb77e127567a2577bdfd9321e83ead14b53c8db0bf42323ee406",
+    "comfy/pinned_memory.py": "9a8059fb1f1ecdcb2e2a457875179da6e8c11a346dde092215c520b99c0c8277",
+    "comfy/model_patcher.py": "4e8a7261150aef9d4a091bd5bedfd3cae55e4e6087c23b7803f79283462f3b5d",
+    "comfy/model_base.py": "cf1fdb9e7daca838bcb807e0e3b00915cb98fc6503e9a12643677c596cf6bee5",
+    "comfy/patcher_extension.py": "382cbc42957b8523bea1196be04b1d97491c3b5a8da60b3e8fa894c2222f5de6",
+    "comfy/ldm/minimax/model.py": "16a9e6ed7a55e03492cdaef7c83eec395ac02b3fb9a64182565e0d036e570c1e",
+    "custom_nodes/H3-Optimizations/h3_optimizations/memory/forward.py": "74e4766d1694d0e5d41e3e1002d032921abcdbe8397dc972dd82b6ae820974b2",
+    "custom_nodes/H3-Optimizations/h3_optimizations/memory/linear.py": "6467163a5ea7ce269f152a7fdeaa26f7711be80b1cb4feed7727dfdc0ff4a4ba",
+    "custom_nodes/H3-Optimizations/h3_optimizations/memory/chunks.py": "ace55d248ffaff180b0063322e1290001b35da148084c637496d340232447009"
+  },
+  "model_bytes": 66280487368,
+  "model_header_sha256": "dab9c152ce00a530290a4fff74eb7272bdd88e5925a472a13b5fa8609995faa2",
+  "launch_flags": [
+    "--windows-standalone-build",
+    "--enable-manager",
+    "--reserve-vram",
+    "0",
+    "--fast-disk",
+    "--async-offload",
+    "2",
+    "--disable-comfy-compiler",
+    "--disable-cuda-graphs"
+  ],
+  "optional_platos_key": {
+    "repository": "https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders",
+    "observed_package_version": "0.6.1",
+    "revision_verified": false,
+    "source_sha256": {
+      "nodes.py": "3774561a52f79940ab3d1cb97c2e8338acb18e29416047e410e39c655b3e44fb",
+      "platos_key_core.py": "28690e7de1fbca8a6269502becad19edd4898a79261ec790d3b11f37d1dcf720",
+      "__init__.py": "eb1a5039a367756d228d31626e3fb735026f58835526ffdbccc4f278cd498f89",
+      "pyproject.toml": "a79cea8f036526edef9e1e763ca0bff7b0ec1c1969bef445877f036c37b834f3",
+      "requirements.txt": "f8f6c5272faf3bfa0e862ecf65290c4f626bd3c05340b9bda1072996dcbf62b7"
+    },
+    "required_assets": [
+      "models/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "models/clip_projections/minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors"
+    ],
+    "status": "experimental; local original implementation rendered, public candidate not GPU-qualified"
+  },
+  "release_mode": "raw_full only; machine-bound compressed modes not distributed"
+}

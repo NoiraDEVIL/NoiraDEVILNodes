@@ -1,0 +1,79 @@
+# Installation ? pinned experimental Windows stack
+
+Use a **separate ComfyUI installation**, not your existing production environment. This project intentionally refuses incompatible source revisions. Do not edit checksums or remove guards.
+
+## Prerequisites
+
+- Windows 11 x64, NVIDIA CUDA. Only the RTX 4070 Ti SUPER 16 GB / 32 GB system RAM configuration was benchmarked.
+- Fast NVMe SSD and enough space for the 66.28 GB diffusion checkpoint, encoder, VAEs, optical-flow weights and outputs.
+- Git for Windows and a working ComfyUI Python environment.
+- Observed stack: Python 3.12.10, Torch 2.14.0+cu130, comfy-aimdo 0.6.0, comfy-kitchen 0.2.42, safetensors 0.8.0, frontend 1.60.3, psutil 7.2.2. These are measured versions, not a guarantee of matching wheel availability on every package index. Obtain a matching supported runtime from upstream. The helper does not replace Torch or CUDA.
+
+## Core and node packs
+
+Tested ComfyUI commit: 84cae57637451eb1f5001605fb502ea823167b80. Guarded upstream files must match the measured CRLF working-tree bytes (the test machine used core.autocrlf=true). The package preserves its own Python file bytes using .gitattributes.
+
+Example for a new checkout in PowerShell, from a parent directory:
+
+    git -c core.autocrlf=true clone https://github.com/Comfy-Org/ComfyUI.git
+    cd ComfyUI
+    git -c core.autocrlf=true -c core.eol=crlf checkout --detach 84cae57637451eb1f5001605fb502ea823167b80
+    git clone https://github.com/NoiraDEVIL/NoiraDEVILNodes.git custom_nodes/NoiraDEVILNodes
+
+For the portable build, the ComfyUI root is the inner ComfyUI directory. Use the same Python executable that runs ComfyUI (often ..\python_embeded\python.exe). Install the matching upstream ComfyUI runtime first.
+
+    python custom_nodes/NoiraDEVILNodes/setup_dependencies.py --check
+    python custom_nodes/NoiraDEVILNodes/setup_dependencies.py --install-missing
+    python -m pip install -r custom_nodes/NoiraDEVILNodes/requirements.txt
+    python custom_nodes/NoiraDEVILNodes/setup_dependencies.py --check
+
+The helper lists missing packages and clones **only missing directories** at pinned commits. It never resets an existing checkout or automatically installs third-party Python requirements. Review upstream requirements printed by the helper. Fantastic Prompt Builder uses PyAV (av), normally present in ComfyUI. Restart ComfyUI after installing nodes.
+
+| Pack | Upstream |
+|---|---|
+| H3-Optimizations | [Zironic](https://github.com/Zironic/H3-Optimizations) |
+| Fantastic MiniMaxH3 PromptBuilder | [Adudeguyman](https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder) |
+| H3 Prompt IDE | [ethanfel](https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE) |
+| obvpm | [obvpm / chanon](https://github.com/obvpm/comfyui-obvpm) |
+| obvpm timeline | [chanon](https://github.com/chanon/comfyui-obvpm-timeline) |
+| MAINodes | [MatlowAI](https://github.com/matlowai/ComfyUI-MAINodes) |
+
+## Model files
+
+Obtain model files separately from [Comfy-Org's MiniMax H3 distribution](https://huggingface.co/Comfy-Org/MiniMax-H3) and observe the [original model license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE). Do not use pruned, Turbo, INT8 diffusion, or renamed alternate checkpoints.
+
+| File | Location relative to ComfyUI |
+|---|---|
+| minimax_h3_fl2va_bf16.safetensors | models/diffusion_models/ |
+| qwen3vl_32b_minimax_h3_int8_convrot.safetensors | models/text_encoders/ |
+| minimax_h3_video_vae_fp16.safetensors | models/vae/ |
+| minimax_h3_audio_vae_fp32.safetensors | models/vae/ |
+| raft_large_C_T_SKHT_V2-ff5fadd5.pth | models/optical_flow/ |
+
+The exact BF16 checkpoint layout is checked by file size and canonical safetensors header hash. RAFT-large C_T_SKHT_V2 weights are available from [PyTorch](https://download.pytorch.org/models/raft_large_C_T_SKHT_V2-ff5fadd5.pth). If the built-in loader provides them, use that upstream mechanism. No weights are included.
+
+## Launch and load
+
+Measured Windows portable launch flags, from the inner ComfyUI directory:
+
+    ..\python_embeded\python.exe -s main.py --windows-standalone-build --enable-manager --reserve-vram 0 --fast-disk --async-offload 2 --disable-comfy-compiler --disable-cuda-graphs
+
+One ComfyUI GPU job at a time. Do not combine with other cache wrappers, compiler, CUDA graphs, or active LoRAs. The measured cold-start admission used at least 16,799,821,824 bytes available RAM, 12,288 MiB free VRAM and sampled GPU utilization at most 45%. Those are tested starting conditions, not claims that lower resources are safe. Free resources manually; no forced paging, process termination or power changes are needed.
+
+Drag the desired UI JSON from workflows/ onto the canvas. Set your own prompt and reference. The public example is T2V until you add a reference. Both supplied workflows are unqualified candidates; there is no public API example yet. Keep bank refresh enabled when reference, resolution, prompt or clip length changes. Reuse only unchanged conditioning.
+
+## Troubleshooting
+
+- Missing nodes: run the dependency helper, check pinned revisions/upstream requirements, restart ComfyUI and reload the UI workflow.
+- Source changed / live code differs: check core and H3-Optimizations commits and CRLF bytes. Never edit guards.
+- Unexpected source path: use the exact BF16 file and documented package directory.
+- Native admission/direct-file activation not witnessed: the verified V105 raw-only candidate path was not exercised; inspect RAM and offload configuration. A prior dynamic-prompt run did not activate staging; this limitation remains.
+- Quarantined buffers / cleanup failure: stop queueing and restart the idle ComfyUI process. Never force-free live buffers.
+- Bank mismatch: refresh when conditioning changes.
+- Slower than published time: the benchmark used a conditioning-bank hit and controlled workload. New prompts, disk, free RAM, GPU utilization and cache-hit counts can change timing.
+
+## Optional Plato's Key 9B workflow
+
+Install the separately licensed upstream ComfyUI-H3-Text-Encoders package only if using the optional workflow. The observed installed snapshot was version 0.6.1; it has no independent Git checkout, so its commit is not verified. See the source fingerprints in compatibility.json. Obtain the Qwen3.5 9B INT8 ConvRot encoder and the vision-enabled key listed there separately. Ensure tokenizers are already available locally if offline. Do not replace the BF16 diffusion checkpoint. The adapter path completed a local render but the public candidate is not GPU-qualified; the default native 32B workflow remains independent. No automatic download is performed by this package.
+
+The raw-only candidate does not include the workstation-specific lossless compressed cache. Admission waits for the full raw ring budget instead of attempting a compressed mode. Do not lower resource guards.

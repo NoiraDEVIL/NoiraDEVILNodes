@@ -1,0 +1,25 @@
+{
+  "status": "original local implementation; not packaged candidate qualification",
+  "workload": "coffee robot, fresh conditioning encode",
+  "e2e_s": 557.329,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 448.71,
+  "hit_s": 17.83,
+  "other_s": 90.789,
+  "staged_direct_calls": 2992,
+  "stage_mode": "raw_full",
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "audio": "AAC LC stereo 32 kHz",
+  "motion_alternation_ratio": 1.02109206410666,
+  "adjacent_exact_duplicates": 0,
+  "shared_gpu": true,
+  "clean_speed_qualification": false,
+  "platos_key_e2e_s": 643.712,
+  "public_candidate_gpu_qualified": false
+}

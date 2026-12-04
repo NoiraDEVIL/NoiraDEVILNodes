@@ -1,0 +1,86 @@
+{
+  "benchmark_date": "2026-12-03",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "vram_gib": 16,
+    "cpu": "Intel Core i7-14700K",
+    "ram_gib": 32,
+    "storage": "Kingston KC3000 2 TB NVMe SSD",
+    "os": "Windows 11",
+    "driver": "621.47"
+  },
+  "model": {
+    "filename": "minimax_h3_fl2va_bf16.safetensors",
+    "bytes": 66280487368,
+    "blocks": 50,
+    "diffusion_precision": "BF16 original weights; no pruning or weight quantization",
+    "text_encoder": "Qwen3VL 32B INT8 ConvRot",
+    "attention": "Comfy Kitchen sparse INT8 carrier, 15% video budget with denser early/late steps"
+  },
+  "settings": {
+    "width": 1376,
+    "height": 768,
+    "frames": 124,
+    "fps": 24,
+    "euler_intervals": 50,
+    "scheduler": "simple",
+    "denoise": 1.0,
+    "seed": 314162,
+    "conditioning_bank": "HIT",
+    "audio": "AAC stereo 32000 Hz",
+    "deflicker": true,
+    "lora_strength": 0.0
+  },
+  "baseline_v18_e2e_s": 830.328,
+  "v91_e2e_s": 558.278,
+  "full_intervals": 18,
+  "cache_hit_intervals": 32,
+  "full_s": 461.11,
+  "hit_s": 17.740000000000002,
+  "other_s": 79.428,
+  "objective_rgb_pcm_latent_parity_vs_v18": true,
+  "telemetry": {
+    "used_mib": {
+      "min": 1380.0,
+      "median": 13606.0,
+      "max": 15524.0
+    },
+    "util_pct": {
+      "min": 2.0,
+      "median": 100.0,
+      "max": 100.0
+    },
+    "power_w": {
+      "min": 30.14,
+      "median": 260.05,
+      "max": 271.05
+    },
+    "clock_mhz": {
+      "min": 225.0,
+      "median": 2730.0,
+      "max": 2760.0
+    },
+    "rss": {
+      "min": 2157924352,
+      "median": 15632904192,
+      "max": 17672028160
+    },
+    "ram_available": {
+      "min": 3085746176,
+      "median": 5260046336,
+      "max": 19566936064
+    },
+    "cpu_pct": {
+      "min": 48.1,
+      "median": 129.8,
+      "max": 884.0
+    },
+    "process_read_bytes": 577169859909,
+    "disk_read_bytes": 570460261376,
+    "samples": 273,
+    "window_s": 556.2542786598206
+  },
+  "comparison": "Shared-GPU exploratory benchmark; V18 already uses V4 residual cache. Not a comparison against 50 uncached forwards.",
+  "target_300s_met": false,
+  "public_release_validation": "Original V91 full render validated; renamed package requires integration verification."
+}

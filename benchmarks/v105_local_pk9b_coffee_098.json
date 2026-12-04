@@ -1,0 +1,48 @@
+{
+  "e2e_s": 643.712,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 542.14,
+  "hit_s": 17.060000000000002,
+  "other_s": 84.512,
+  "staged_direct_calls": 1136,
+  "native_min_ram": 4441567232,
+  "stage_choice": {
+    "mode": "raw_full",
+    "apply": 2,
+    "group": 6,
+    "capacity": 770707456,
+    "limit": 805306368,
+    "available_before": 8210411520,
+    "required": 5905580032,
+    "margin": 805306368
+  },
+  "video_present": true,
+  "conditioning_bank_miss_witness": true,
+  "status": "original local implementation; not packaged candidate qualification",
+  "workload": "same coffee robot prompt, reference and seed; fresh alternative text/vision conditioning",
+  "encoder": "Qwen3.5 9B INT8 ConvRot + Plato Key Vision",
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "audio": "AAC LC stereo 32 kHz",
+  "motion_alternation_ratio": 1.0038409452990906,
+  "adjacent_exact_duplicates": 0,
+  "shared_gpu": true,
+  "clean_speed_qualification": false,
+  "public_candidate_gpu_qualified": false,
+  "conditioning_shape": [
+    1,
+    1490,
+    5120
+  ],
+  "comparison": {
+    "native_e2e_s": 557.329,
+    "difference_s": 86.383,
+    "relative_time_increase_pct": 15.499462615438997,
+    "note": "Same workload but different conditioning and shared-memory/GPU conditions. Reduced staging count and higher FULL time observed; causality not isolated."
+  }
+}

@@ -1,0 +1,4 @@
+# Preserve byte-level source integrity guards on Git clones.
+*.py -text
+*.json text eol=lf
+*.md text eol=lf
