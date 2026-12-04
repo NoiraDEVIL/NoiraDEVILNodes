@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/NoiraDEVIL.png" alt="NoiraDEVIL logo" width="180"></p>
+
 # NoiraDEVILNodes — MiniMax H3 HyperDrive V105
 
 [![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe%20to%20NoiraDEVIL-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@NoiraDEVIL)
