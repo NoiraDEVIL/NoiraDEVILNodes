@@ -55,6 +55,8 @@ Timeline, references, prompt, control panel and nested MODEL LOADERS/GENERATE ar
 
 [Watch / download MP4](examples/rain-soaked-city/demo.mp4) ? [Benchmark](examples/rain-soaked-city/benchmark.json) ? [Full demonstration gallery](examples/README.md). Additional styles are pending.
 
+Two additional demos are available as MP4s in the [demonstration gallery](examples/README.md#additional-demos).
+
 ## Limitations
 
 Exact reviewed ComfyUI stack only. Do not remove guards, add active diffusion LoRAs or combine with unrelated cache wrappers. If staging is never admitted, the run may be rejected. Shared GPU and RAM contention affect timing. No general quality, speech, performance or hardware compatibility guarantee. The optional encoder completed a local render with the original implementation; the public branded optional encoder remains unqualified. The native candidate passed one T2V GPU integration run. GPL-3.0; upstream components retain their own licenses.
