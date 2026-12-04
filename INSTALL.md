@@ -1,6 +1,6 @@
-# Installation ? pinned experimental Windows stack
+# Installation on Windows
 
-Use a **separate ComfyUI installation**, not your existing production environment. This project intentionally refuses incompatible source revisions. Do not edit checksums or remove guards.
+Use a **separate ComfyUI installation** for the pinned V105 stack. The dependency helper checks source revisions, runtime versions and model files against [the tested configuration](compatibility.json).
 
 ## Prerequisites
 
@@ -15,17 +15,22 @@ Tested ComfyUI commit: 84cae57637451eb1f5001605fb502ea823167b80. Guarded upstrea
 
 Example for a new checkout in PowerShell, from a parent directory:
 
-    git -c core.autocrlf=true clone https://github.com/Comfy-Org/ComfyUI.git
-    cd ComfyUI
-    git -c core.autocrlf=true -c core.eol=crlf checkout --detach 84cae57637451eb1f5001605fb502ea823167b80
-    git clone https://github.com/NoiraDEVIL/NoiraDEVILNodes.git custom_nodes/NoiraDEVILNodes
+```powershell
+git -c core.autocrlf=true clone https://github.com/Comfy-Org/ComfyUI.git
+cd ComfyUI
+git -c core.autocrlf=true -c core.eol=crlf checkout --detach 84cae57637451eb1f5001605fb502ea823167b80
+git clone https://github.com/NoiraDEVIL/NoiraDEVILNodes.git custom_nodes/NoiraDEVILNodes
+```
 
-For the portable build, the ComfyUI root is the inner ComfyUI directory. Use the same Python executable that runs ComfyUI (often ..\python_embeded\python.exe). Install the matching upstream ComfyUI runtime first.
+Run the dependency commands from the inner `ComfyUI` directory. First install the matching upstream runtime. For Windows portable, use its bundled interpreter as shown below. For a virtual environment, set `$comfyPython` to that environment’s Python executable.
 
-    python custom_nodes/NoiraDEVILNodes/setup_dependencies.py --check
-    python custom_nodes/NoiraDEVILNodes/setup_dependencies.py --install-missing
-    python -m pip install -r custom_nodes/NoiraDEVILNodes/requirements.txt
-    python custom_nodes/NoiraDEVILNodes/setup_dependencies.py --check
+```powershell
+$comfyPython = "..\python_embeded\python.exe"
+& $comfyPython custom_nodes/NoiraDEVILNodes/setup_dependencies.py --check
+& $comfyPython custom_nodes/NoiraDEVILNodes/setup_dependencies.py --install-missing
+& $comfyPython -m pip install -r custom_nodes/NoiraDEVILNodes/requirements.txt
+& $comfyPython custom_nodes/NoiraDEVILNodes/setup_dependencies.py --check
+```
 
 The helper lists missing packages and clones **only missing directories** at pinned commits. It never resets an existing checkout or automatically installs third-party Python requirements. Review upstream requirements printed by the helper. Fantastic Prompt Builder uses PyAV (av), normally present in ComfyUI. Restart ComfyUI after installing nodes.
 
@@ -56,11 +61,13 @@ The exact BF16 checkpoint layout is checked by file size and canonical safetenso
 
 Measured Windows portable launch flags, from the inner ComfyUI directory:
 
-    ..\python_embeded\python.exe -s main.py --windows-standalone-build --enable-manager --reserve-vram 0 --fast-disk --async-offload 2 --disable-comfy-compiler --disable-cuda-graphs
+```powershell
+..\python_embeded\python.exe -s main.py --windows-standalone-build --enable-manager --reserve-vram 0 --fast-disk --async-offload 2 --disable-comfy-compiler --disable-cuda-graphs
+```
 
 One ComfyUI GPU job at a time. Do not combine with other cache wrappers, compiler, CUDA graphs, or active LoRAs. The measured cold-start admission used at least 16,799,821,824 bytes available RAM, 12,288 MiB free VRAM and sampled GPU utilization at most 45%. Those are tested starting conditions, not claims that lower resources are safe. Free resources manually; no forced paging, process termination or power changes are needed.
 
-Drag the desired UI JSON from workflows/ onto the canvas. Set your own prompt and reference. The public example is T2V until you add a reference. Both supplied workflows are unqualified candidates; there is no public API example yet. Keep bank refresh enabled when reference, resolution, prompt or clip length changes. Reuse only unchanged conditioning.
+Drag the desired UI JSON from workflows/ onto the canvas. Set your own prompt and reference. The public example is T2V until you add a reference. Start with the [native 32B workflow](workflows/NoiraDEVILNodes_V105_098_native.json), which has completed text-to-video and reference-to-video runs. See the [validation record](VALIDATION.md) for the status of each workflow. Keep bank refresh enabled when reference, resolution, prompt or clip length changes. Reuse only unchanged conditioning.
 
 ## Troubleshooting
 

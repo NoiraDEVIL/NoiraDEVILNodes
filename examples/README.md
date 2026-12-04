@@ -1,25 +1,37 @@
 # Demonstration gallery
 
-### Neon Coffee Robot
+All four clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+
+## The Wayward Shadow
+
+Noira’s shadow breaks away on a moonlit street. This reference-to-video test translates her silhouette into black-and-white rubber hose animation.
+
+https://github.com/user-attachments/assets/3dad3da9-e654-42d2-b6b1-6f6da1808911
+
+[MP4](wayward-shadow/demo.mp4) · [Run record](wayward-shadow/benchmark.json) · Native 32B · 562.090 s end to end
+
+## Neon Coffee Robot
+
+A neon arcade, a coffee cup and a robot on wheels. This is the native 32B version of the coffee scene used in the encoder comparison.
 
 https://github.com/user-attachments/assets/9b27cf03-00be-4b38-b3fe-fd9c82c7b3de
 
-[Original MP4](demo-02.mp4) · 1344 × 768 · 24 FPS · AAC audio
+[MP4](demo-02.mp4) · [Native 32B benchmark](../benchmarks/v105_local_coffee_098.json) · 557.329 s end to end
 
-### Clockwork Fox
+## Clockwork Fox
+
+A stop-motion-inspired scene with a brass fox, turning gears and warm workshop light.
 
 https://github.com/user-attachments/assets/d790d096-e3b6-45f4-ac32-993bb8243517
 
-[Original MP4](demo-03.mp4) · 1344 × 768 · 24 FPS · AAC audio
+[MP4](demo-03.mp4) · Native 32B · Text to video · 542.203 s end to end
 
-### Rain-soaked City
+## Rain-soaked City
+
+A cyclist rides past a lit shopfront on a wet street. The prompt specifies one continuous camera move through the scene.
 
 https://github.com/user-attachments/assets/49e2b954-82fb-48d6-bd4d-9976361eca2f
 
-[Original MP4](rain-soaked-city/demo.mp4) · [Benchmark](rain-soaked-city/benchmark.json) · [Prompt](rain-soaked-city/prompt.txt)
+[MP4](rain-soaked-city/demo.mp4) · [Prompt](rain-soaked-city/prompt.txt) · [Run record](rain-soaked-city/benchmark.json) · 534.782 s end to end
 
-534.782 seconds end-to-end (8:54.782), 50 Euler intervals (18 FULL, 32 HIT), 2,992 staged transfers, 1344 × 768, 124 frames at 24 fps. Sampled visual review and audio stream/signal checks passed; audio has not been perceptually auditioned. Shared-GPU diagnostic, not a controlled comparison with the coffee robot workload.
-
-## Planned demonstration
-
-Mountain observatory — painterly fantasy, atmospheric perspective and smooth camera movement.
+[Back to the project](../README.md) · [Validation and test conditions](../VALIDATION.md)
