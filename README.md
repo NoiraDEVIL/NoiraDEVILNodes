@@ -59,16 +59,29 @@ https://github.com/user-attachments/assets/49e2b954-82fb-48d6-bd4d-9976361eca2f
 
 [Demo gallery with MP4 files and run details](examples/README.md)
 
+## BF16 and INT8 video comparisons
+
+The original exported clips are available separately, with their original audio tracks. Listen to each independently rather than mixing the two tracks.
+
+| Scene | BF16 + V105 | INT8 configuration | Run record |
+| --- | --- | --- | --- |
+| Cybernetic Showdown (robot duel) | [BF16 MP4](examples/cybernetic-showdown/bf16-v105.mp4) ? 9:49.109 | [Full INT8 + V4 MP4](examples/cybernetic-showdown/full-int8-v4.mp4) ? 5:44.065 | [Benchmark](examples/cybernetic-showdown/benchmark.json) |
+| Neon Rampage (dynamic action) | [BF16 MP4](examples/neon-rampage/bf16-v105.mp4) ? 9:24.467 | [Pruned INT8 MP4](examples/neon-rampage/pruned-int8.mp4) ? 11:11.775 | [Benchmark](examples/neon-rampage/benchmark.json) |
+
+Each pair shares the prompt, reference, seed, conditioning tensor hashes and render geometry. The creator subjectively prefers BF16 for fine detail and audio naturalness in the robot duel. These are not blinded quality scores; compare the clips yourself. The Pruned INT8 run used H3 memory/sparse optimization but no V4 residual caching because of the pruned AdaLN safety bypass. These are comparisons of configurations, not isolated weight-precision ablations. The original character reference remains private.
+
 ## Workflows
 
 Start with the [installation guide](INSTALL.md) to set up a separate ComfyUI environment, install the pinned node packs and place the model files. Import one of the following JSON files into ComfyUI.
 
 | Workflow | Encoder | When to use it |
 | --- | --- | --- |
-| [Native 32B](workflows/NoiraDEVILNodes_V105_098_native.json) | Qwen3VL 32B INT8 ConvRot | Default for text prompts and character references. Used for the public V105 integration tests. |
+| [Original BF16 + V105](workflows/NoiraDEVILNodes_V105_098_bf16.json) ([API JSON](workflows/NoiraDEVILNodes_V105_098_bf16_api.json)) | Qwen3VL 32B INT8 ConvRot | Full BF16 diffusion weights, V4 cache, integrated AdaLN, V75 retirement and V105 staging. |
+| [Full INT8 ConvRot + V4](workflows/NoiraDEVILNodes_V4_098_int8.json) ([API JSON](workflows/NoiraDEVILNodes_V4_098_int8_api.json)) | Qwen3VL 32B INT8 ConvRot | Stock diffusion loader, V4 residual cache with native AdaLN fallback, no BF16-only staging or retirement. Tested execution path; experimental public template. |
+| [Native 32B (original layout)](workflows/NoiraDEVILNodes_V105_098_native.json) | Qwen3VL 32B INT8 ConvRot | Existing V105 workflow retained. |
 | [Plato’s Key 9B](workflows/NoiraDEVILNodes_V105_098_pk9b.json) | Qwen3.5 9B INT8 ConvRot with a vision adapter | Alternative conditioning experiment. Requires the optional encoder pack and its own conditioning bank. |
 
-Set your prompt in the graph and add a reference image for character-guided video. Refresh the conditioning bank after changing the prompt, reference, resolution or clip length. Both graphs keep the timeline and the nested model-loading and generation controls.
+Set your prompt in the graph and add a reference image for character-guided video. Refresh the conditioning bank after changing the prompt, reference, resolution or clip length. The UI graphs retain the timeline and nested controls; the API JSON files are for programmatic submission. The new templates use a generic T2V prompt and empty reference list. Their execution paths have been tested, but the sanitized UI files have not been independently GPU-rendered. Keyframe/mask continuation is not qualified.
 
 ## Measured performance
 
@@ -89,7 +102,7 @@ Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load
 
 - **Weight staging.** The loader validates the BF16 checkpoint layout. When native pinning declines an eligible group, V105 stages its original bytes in a pinned host buffer for transfer to the GPU.
 - **Sampling.** The V4 boundary cache reuses residuals on eligible intervals. Euler advances on all 50 intervals. The graph precomputes schedule-dependent AdaLN values and uses sparse attention with a 15% video budget and denser early and late steps.
-- **Output.** The graph uses a tiled FP16 video VAE, an FP32 audio VAE and RAFT deflicker before export. The diffusion weights stay in BF16 throughout the tested workflows.
+- **Output.** The graph uses a tiled FP16 video VAE, an FP32 audio VAE and RAFT deflicker before export. The BF16 workflow retains BF16 diffusion weights; the separate INT8 workflow uses quantized weights and native AdaLN.
 
 [Runtime versions and source fingerprints](compatibility.json) · [Hardware and test conditions](VALIDATION.md)
 

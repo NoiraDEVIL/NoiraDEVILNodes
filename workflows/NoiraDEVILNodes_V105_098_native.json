@@ -1366,10 +1366,10 @@
         }
       },
       "widgets_values": [
-        "V105 raw-only public candidate | original BF16 FL2VA | 50 Euler intervals / simple | 1344 x 768 | 124 frames / 24 fps | Audio + RAFT. Not yet GPU-qualified. Native 32B encoder."
+        "V105 raw-only public candidate | original BF16 FL2VA | 50 Euler intervals / simple | 1344 x 768 | 124 frames / 24 fps | Audio + RAFT. Native execution path tested on the pinned Windows stack. Native 32B encoder."
       ],
       "widgets_values_named": {
-        "text": "V105 raw-only public candidate | original BF16 FL2VA | 50 Euler intervals / simple | 1344 x 768 | 124 frames / 24 fps | Audio + RAFT. Not yet GPU-qualified. Native 32B encoder."
+        "text": "V105 raw-only public candidate | original BF16 FL2VA | 50 Euler intervals / simple | 1344 x 768 | 124 frames / 24 fps | Audio + RAFT. Native execution path tested on the pinned Windows stack. Native 32B encoder."
       },
       "color": "#432",
       "bgcolor": "#653",

@@ -1,0 +1,748 @@
+{
+  "1": {
+    "inputs": {
+      "mute": [
+        "7",
+        3
+      ],
+      "invert": false
+    },
+    "class_type": "MuteGroupIf (obvpm)",
+    "_meta": {
+      "title": "Auto: generation mode"
+    }
+  },
+  "2": {
+    "inputs": {
+      "value": "NoiraDEVILNodes_INT8_V4"
+    },
+    "class_type": "PrimitiveString",
+    "_meta": {
+      "title": "⚙ PROJECT | output folder name"
+    }
+  },
+  "3": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.98,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector | 0.98 MP (1344 x 768)"
+    }
+  },
+  "4": {
+    "inputs": {
+      "seed": 314162
+    },
+    "class_type": "SeedNode",
+    "_meta": {
+      "title": "⚙ SEED | keep fixed while comparing quality"
+    }
+  },
+  "5": {
+    "inputs": {
+      "prompt": [
+        "11",
+        0
+      ],
+      "width": [
+        "3",
+        0
+      ],
+      "height": [
+        "3",
+        1
+      ],
+      "length": [
+        "7",
+        1
+      ],
+      "ref_image_size": "match",
+      "clip": [
+        "20",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "9",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "9",
+        1
+      ],
+      "ref_images.ref_image_2": [
+        "9",
+        2
+      ],
+      "ref_images.ref_image_3": [
+        "9",
+        3
+      ],
+      "ref_images.ref_image_4": [
+        "9",
+        4
+      ],
+      "ref_images.ref_image_5": [
+        "9",
+        5
+      ],
+      "ref_images.ref_image_6": [
+        "9",
+        6
+      ],
+      "ref_images.ref_image_7": [
+        "9",
+        7
+      ],
+      "ref_images.ref_image_8": [
+        "9",
+        8
+      ],
+      "ref_videos.ref_video_0": [
+        "9",
+        9
+      ],
+      "ref_videos.ref_video_1": [
+        "9",
+        10
+      ],
+      "ref_videos.ref_video_2": [
+        "9",
+        11
+      ],
+      "ref_video_audios.ref_video_audio_0": [
+        "9",
+        12
+      ],
+      "ref_video_audios.ref_video_audio_1": [
+        "9",
+        13
+      ],
+      "ref_video_audios.ref_video_audio_2": [
+        "9",
+        14
+      ],
+      "ref_audios.ref_audio_0": [
+        "9",
+        15
+      ],
+      "ref_audios.ref_audio_1": [
+        "9",
+        16
+      ],
+      "ref_audios.ref_audio_2": [
+        "9",
+        17
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "REFERENCE ONLY | Qwen conditioning (fast, no reference VAE)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "path": [
+        "31",
+        0
+      ]
+    },
+    "class_type": "H3ResultPreview",
+    "_meta": {
+      "title": "Original take | use this in Timeline"
+    }
+  },
+  "7": {
+    "inputs": {
+      "sequence": "",
+      "base_folder": [
+        "2",
+        0
+      ],
+      "preview_filename": "obvpm_h3_preview",
+      "export_filename_prefix": "export",
+      "crf": 19,
+      "auto_add": false,
+      "pin_state": "",
+      "restore_groups": "[restore]",
+      "skip_restore_nodes": "[skip]",
+      "snap_cuts_to_grid": false,
+      "level_lock": false,
+      "level_lock_frames": 12,
+      "level_lock_flicker": false,
+      "crossfade": false,
+      "crossfade_frames": 0,
+      "audio_declick": false,
+      "level_lock_local": false,
+      "duration_seconds": [
+        "12",
+        0
+      ],
+      "upscaling": false
+    },
+    "class_type": "H3Timeline",
+    "_meta": {
+      "title": "TIMELINE | original clips / TAIL / optional Relay upscale"
+    }
+  },
+  "8": {
+    "inputs": {
+      "media_state": "[]",
+      "Open loader…": null,
+      "+ Native-output splitter": null
+    },
+    "class_type": "MiniMaxH3MediaLoader",
+    "_meta": {
+      "title": "REFERENCES | original loader"
+    }
+  },
+  "9": {
+    "inputs": {
+      "references": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceSplitter",
+    "_meta": {
+      "title": "Reference routing"
+    }
+  },
+  "10": {
+    "inputs": {
+      "pictures.<Picture 1>": [
+        "9",
+        0
+      ],
+      "pictures.<Picture 2>": [
+        "9",
+        1
+      ],
+      "pictures.<Picture 3>": [
+        "9",
+        2
+      ],
+      "pictures.<Picture 4>": [
+        "9",
+        3
+      ],
+      "pictures.<Picture 5>": [
+        "9",
+        4
+      ],
+      "pictures.<Picture 6>": [
+        "9",
+        5
+      ],
+      "pictures.<Picture 7>": [
+        "9",
+        6
+      ],
+      "pictures.<Picture 8>": [
+        "9",
+        7
+      ],
+      "pictures.<Picture 9>": [
+        "9",
+        8
+      ],
+      "videos.<Video 1>": [
+        "9",
+        9
+      ],
+      "videos.<Video 2>": [
+        "9",
+        10
+      ],
+      "videos.<Video 3>": [
+        "9",
+        11
+      ],
+      "audios.<Audio 1>": [
+        "9",
+        12
+      ],
+      "audios.<Audio 2>": [
+        "9",
+        13
+      ],
+      "audios.<Audio 3>": [
+        "9",
+        14
+      ],
+      "audios.<Audio 4>": [
+        "9",
+        15
+      ],
+      "audios.<Audio 5>": [
+        "9",
+        16
+      ],
+      "audios.<Audio 6>": [
+        "9",
+        17
+      ]
+    },
+    "class_type": "H3PromptReferenceInputs",
+    "_meta": {
+      "title": "Prompt reference palette"
+    }
+  },
+  "11": {
+    "inputs": {
+      "prompt": "summary: A cinematic medium shot of a lone traveler on a futuristic rooftop at dusk.\n\ndetailed_description: A stylized 2D anime scene. The traveler turns toward the camera, smiles and says <d>[English] The night is just beginning.</d> A light breeze moves their coat. Smooth camera push-in, coherent motion and stable lighting.\n\noverall_soundscape: Light wind, distant city traffic and clear dialogue.\n\nnon_diegetic_music: N/A",
+      "references": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "H3PromptIDE",
+    "_meta": {
+      "title": "PROMPT | next scene"
+    }
+  },
+  "12": {
+    "inputs": {
+      "value": 5.0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "⚙ DURATION | seconds (H3 frame grid)"
+    }
+  },
+  "13": {
+    "inputs": {
+      "filename_prefix": "NoiraDEVILNodes_INT8_V4/clip",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "32",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save video"
+    }
+  },
+  "15": {
+    "inputs": {
+      "value": 50
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "50 Euler steps"
+    }
+  },
+  "16": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Video VAE"
+    }
+  },
+  "17": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Audio VAE"
+    }
+  },
+  "18": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "19": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "SHARED ATTENTION | base AND Relay"
+    }
+  },
+  "20": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "SHARED CLIP | base + De-rope | outside muted groups"
+    }
+  },
+  "21": {
+    "inputs": {
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "model": [
+        "19",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "MiniMaxH3SigmaShift"
+    }
+  },
+  "22": {
+    "inputs": {
+      "snap_window_down_to_available": true,
+      "freeze_audio": false,
+      "masked_audio_feather": 8,
+      "audio_denoise": 0.0,
+      "video_vae": [
+        "16",
+        0
+      ],
+      "audio_vae": [
+        "17",
+        0
+      ],
+      "conditioning": [
+        "39",
+        0
+      ],
+      "latent": [
+        "41",
+        0
+      ],
+      "pin_specs": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "H3MCtxApplyPins",
+    "_meta": {
+      "title": "CONTINUATION | preserves the pinned ending"
+    }
+  },
+  "23": {
+    "inputs": {
+      "model": [
+        "38",
+        0
+      ],
+      "conditioning": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "24": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": [
+        "15",
+        0
+      ],
+      "denoise": 1.0,
+      "model": [
+        "21",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "50 Euler steps"
+    }
+  },
+  "25": {
+    "inputs": {
+      "noise_seed": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "26": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "PASS 1 | Euler (full base)"
+    }
+  },
+  "27": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "23",
+        0
+      ],
+      "sampler": [
+        "26",
+        0
+      ],
+      "sigmas": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "22",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Generate next take"
+    }
+  },
+  "28": {
+    "inputs": {
+      "av_latent": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "LTXVSeparateAVLatent"
+    }
+  },
+  "29": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 16,
+      "temporal_overlap": 8,
+      "samples": [
+        "28",
+        0
+      ],
+      "vae": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "FULL BF16 | native video VAE decode (tiled)"
+    }
+  },
+  "30": {
+    "inputs": {
+      "samples": [
+        "28",
+        1
+      ],
+      "vae": [
+        "17",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "VAEDecodeAudio"
+    }
+  },
+  "31": {
+    "inputs": {
+      "base_folder": [
+        "2",
+        0
+      ],
+      "filename_prefix": "clip",
+      "crf": 16,
+      "save_conditioning": true,
+      "metadata": "",
+      "samples": [
+        "27",
+        0
+      ],
+      "images": [
+        "34",
+        0
+      ],
+      "audio": [
+        "30",
+        0
+      ],
+      "pins": [
+        "22",
+        2
+      ],
+      "conditioning": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "H3TrimAndSaveVideoWithMCtx",
+    "_meta": {
+      "title": "SAVE ORIGINAL | continuation source"
+    }
+  },
+  "32": {
+    "inputs": {
+      "fps": 24.0,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "31",
+        1
+      ],
+      "audio": [
+        "31",
+        2
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "OUTPUT | 24 fps + original audio"
+    }
+  },
+  "33": {
+    "inputs": {
+      "model_name": "raft_large_C_T_SKHT_V2-ff5fadd5.pth"
+    },
+    "class_type": "OpticalFlowLoader",
+    "_meta": {
+      "title": "RAFT model for the deflicker (built-in loader)",
+      "cnr_id": "comfy-core"
+    }
+  },
+  "34": {
+    "inputs": {
+      "strength": 0.7,
+      "direction": "bidirectional",
+      "threshold": 0.1,
+      "optical_flow": [
+        "33",
+        0
+      ],
+      "images": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "VideoDeflicker",
+    "_meta": {
+      "title": "DEFLICKER PASS 1 (built-in) – Ctrl+B to bypass",
+      "cnr_id": "comfy-core"
+    }
+  },
+  "35": {
+    "inputs": {
+      "fused_qkv": "auto",
+      "mlp_memory": "auto",
+      "chunk_rows": 4096,
+      "preserve_precision": true,
+      "precision_mode": "Preserve native",
+      "qkv_streaming_mode": "Auto",
+      "embedding_memory_mode": "Auto",
+      "kitchen_v_memory_mode": "Standard",
+      "model": [
+        "21",
+        0
+      ]
+    },
+    "class_type": "H3MemoryOptimization",
+    "_meta": {
+      "title": "ZIRONIC | BF16 preserve native | memory",
+      "cnr_id": "h3-optimizations",
+      "ver": "0.2.27"
+    }
+  },
+  "36": {
+    "inputs": {
+      "video_budget": 0.15,
+      "denser_early_late_steps": true,
+      "model": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "H3SparseAttention",
+    "_meta": {
+      "title": "ZIRONIC | 15% video attention | denser early/late",
+      "cnr_id": "h3-optimizations",
+      "ver": "0.2.27"
+    }
+  },
+  "38": {
+    "class_type": "NoiraDEVILH3HyperDriveV4",
+    "inputs": {
+      "model": [
+        "36",
+        0
+      ],
+      "threshold": 0.15,
+      "start_percent": 0.08,
+      "end_percent": 0.92,
+      "max_consecutive_hits": 4,
+      "temporal_guard": true,
+      "verbose": true
+    }
+  },
+  "39": {
+    "class_type": "H3ConditioningBank",
+    "inputs": {
+      "conditioning": [
+        "5",
+        0
+      ],
+      "bank_key": "noiradevil_public_int8",
+      "store_dir": "output/NoiraDEVILNodes_INT8_V4_conditioning",
+      "mode": "refresh (re-encode, overwrite)",
+      "prompt": [
+        "11",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "39",
+        1
+      ]
+    }
+  },
+  "41": {
+    "class_type": "EmptyMiniMaxH3LatentAV",
+    "inputs": {
+      "width": [
+        "3",
+        0
+      ],
+      "height": [
+        "3",
+        1
+      ],
+      "length": [
+        "7",
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "scene": "cybernetic-showdown",
+  "hardware": "RTX 4070 Ti SUPER 16 GB, 32 GB RAM, i7-14700K, Windows 11",
+  "settings": {
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "fps": 24,
+    "seed": 314162,
+    "sampler": "Euler",
+    "scheduler": "simple",
+    "denoise": 1.0,
+    "video_sparse_budget": 0.15
+  },
+  "matched_prompt_reference_seed": true,
+  "conditioning_tensor_hashes_match": true,
+  "runs": [
+    {
+      "configuration": "full-int8-v4",
+      "checkpoint": "minimax_h3_fl2va_int8_convrot.safetensors",
+      "end_to_end_seconds": 344.065,
+      "euler_intervals": 50,
+      "full_forwards": 18,
+      "guarded_cache_hits": 32,
+      "v105_read_ahead": false,
+      "video": "full-int8-v4.mp4",
+      "sha256": "7d5c22dfe6fcf75e674a98f039b23b69aac2862eaa11485eb58e1715a1b32156",
+      "bytes": 3281331,
+      "adjacent_exact_duplicates": 0,
+      "odd_even_frame_mae_ratio": 1.2750927175227518,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1344,
+          "height": 768,
+          "avg_frame_rate": "24/1",
+          "nb_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "sample_rate": "32000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "nb_frames": "163"
+        }
+      ]
+    },
+    {
+      "configuration": "bf16-v105",
+      "checkpoint": "minimax_h3_fl2va_bf16.safetensors",
+      "end_to_end_seconds": 589.109,
+      "euler_intervals": 50,
+      "full_forwards": 18,
+      "guarded_cache_hits": 32,
+      "v105_read_ahead": true,
+      "video": "bf16-v105.mp4",
+      "sha256": "ce189478fd9980f092455a15714bd1778969ef3502891b4403d885c0a8d1efa3",
+      "bytes": 3482859,
+      "adjacent_exact_duplicates": 0,
+      "odd_even_frame_mae_ratio": 1.2356711637238973,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1344,
+          "height": 768,
+          "avg_frame_rate": "24/1",
+          "nb_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "sample_rate": "32000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "nb_frames": "163"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "One shared-GPU run per configuration.",
+    "Different acceleration stacks; not an isolated weight precision comparison.",
+    "Original reference is private and not included.",
+    "Audio tracks are original; no independent auditory evaluation by the benchmark agent.",
+    "No duplicate adjacent frames does not establish smooth motion."
+  ],
+  "creator_observation": "In the robot duel, the creator subjectively prefers BF16 fine detail and audio naturalness. Not an independently blinded quality rating."
+}

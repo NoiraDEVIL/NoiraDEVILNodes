@@ -45,11 +45,12 @@ The helper lists missing packages and clones **only missing directories** at pin
 
 ## Model files
 
-Obtain model files separately from [Comfy-Org's MiniMax H3 distribution](https://huggingface.co/Comfy-Org/MiniMax-H3) and observe the [original model license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE). Do not use pruned, Turbo, INT8 diffusion, or renamed alternate checkpoints.
+Obtain model files separately from [Comfy-Org's MiniMax H3 distribution](https://huggingface.co/Comfy-Org/MiniMax-H3) and observe the [original model license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE). For V105 use only the exact original BF16 file. The separate full INT8 + V4 workflow uses the official unpruned INT8 ConvRot file via the stock loader. Pruned and Turbo models are not supported by the accelerated V4/V105 paths. Never rename alternate weights to bypass checks.
 
 | File | Location relative to ComfyUI |
 |---|---|
-| minimax_h3_fl2va_bf16.safetensors | models/diffusion_models/ |
+| minimax_h3_fl2va_bf16.safetensors | models/diffusion_models/ (BF16 V105) |
+| minimax_h3_fl2va_int8_convrot.safetensors | models/diffusion_models/ (full INT8 V4 alternative) |
 | qwen3vl_32b_minimax_h3_int8_convrot.safetensors | models/text_encoders/ |
 | minimax_h3_video_vae_fp16.safetensors | models/vae/ |
 | minimax_h3_audio_vae_fp32.safetensors | models/vae/ |
@@ -67,7 +68,7 @@ Measured Windows portable launch flags, from the inner ComfyUI directory:
 
 One ComfyUI GPU job at a time. Do not combine with other cache wrappers, compiler, CUDA graphs, or active LoRAs. The measured cold-start admission used at least 16,799,821,824 bytes available RAM, 12,288 MiB free VRAM and sampled GPU utilization at most 45%. Those are tested starting conditions, not claims that lower resources are safe. Free resources manually; no forced paging, process termination or power changes are needed.
 
-Drag the desired UI JSON from workflows/ onto the canvas. Set your own prompt and reference. The public example is T2V until you add a reference. Start with the [native 32B workflow](workflows/NoiraDEVILNodes_V105_098_native.json), which has completed text-to-video and reference-to-video runs. See the [validation record](VALIDATION.md) for the status of each workflow. Keep bank refresh enabled when reference, resolution, prompt or clip length changes. Reuse only unchanged conditioning.
+Drag the desired UI JSON from workflows/ onto the canvas. For full INT8 use [V4 INT8](workflows/NoiraDEVILNodes_V4_098_int8.json); the dependency helper still validates the original BF16 release requirements and has not been adapted for an INT8-only installation. The `_api.json` files are for API submission, not the canvas. Set your own prompt and reference. The public example is T2V until you add a reference. Start with the [native 32B workflow](workflows/NoiraDEVILNodes_V105_098_native.json), which has completed text-to-video and reference-to-video runs. See the [validation record](VALIDATION.md) for the status of each workflow. Keep bank refresh enabled when reference, resolution, prompt or clip length changes. Reuse only unchanged conditioning.
 
 ## Troubleshooting
 

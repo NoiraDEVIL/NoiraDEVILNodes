@@ -1,0 +1,87 @@
+{
+  "scene": "neon-rampage",
+  "hardware": "RTX 4070 Ti SUPER 16 GB, 32 GB RAM, i7-14700K, Windows 11",
+  "settings": {
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "fps": 24,
+    "seed": 314162,
+    "sampler": "Euler",
+    "scheduler": "simple",
+    "denoise": 1.0,
+    "video_sparse_budget": 0.15
+  },
+  "matched_prompt_reference_seed": true,
+  "conditioning_tensor_hashes_match": true,
+  "runs": [
+    {
+      "configuration": "pruned-int8",
+      "checkpoint": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "end_to_end_seconds": 671.775,
+      "euler_intervals": 50,
+      "full_forwards": 50,
+      "guarded_cache_hits": 0,
+      "v105_read_ahead": false,
+      "video": "pruned-int8.mp4",
+      "sha256": "69c98271923d835842fb35ed1f42742a26982d40695eea017392f4db0936a278",
+      "bytes": 4807929,
+      "adjacent_exact_duplicates": 0,
+      "odd_even_frame_mae_ratio": 1.2342305362996997,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1344,
+          "height": 768,
+          "avg_frame_rate": "24/1",
+          "nb_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "sample_rate": "32000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "nb_frames": "163"
+        }
+      ]
+    },
+    {
+      "configuration": "bf16-v105",
+      "checkpoint": "minimax_h3_fl2va_bf16.safetensors",
+      "end_to_end_seconds": 564.467,
+      "euler_intervals": 50,
+      "full_forwards": 18,
+      "guarded_cache_hits": 32,
+      "v105_read_ahead": true,
+      "video": "bf16-v105.mp4",
+      "sha256": "2bd2e9e735def44b6160266b0a66d7e7577a2e6c95490072f6210ec1ad23ff3d",
+      "bytes": 4984289,
+      "adjacent_exact_duplicates": 0,
+      "odd_even_frame_mae_ratio": 1.2045311479264427,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1344,
+          "height": 768,
+          "avg_frame_rate": "24/1",
+          "nb_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "sample_rate": "32000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "nb_frames": "163"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "One shared-GPU run per configuration.",
+    "Different acceleration stacks; not an isolated weight precision comparison.",
+    "Original reference is private and not included.",
+    "Audio tracks are original; no independent auditory evaluation by the benchmark agent.",
+    "No duplicate adjacent frames does not establish smooth motion."
+  ],
+  "creator_observation": "Compare the actual clips; Pruned INT8 uses native bypass of V4."
+}

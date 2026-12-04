@@ -58,4 +58,20 @@ https://github.com/user-attachments/assets/49e2b954-82fb-48d6-bd4d-9976361eca2f
 
 [MP4](rain-soaked-city/demo.mp4) · [Prompt](rain-soaked-city/prompt.txt) · [Run record](rain-soaked-city/benchmark.json) · 534.782 s end to end
 
+## Cybernetic Showdown ? robot duel comparison
+
+Same reference-conditioned scene and seed. Compare fine armor, hair and facial details and listen to each original audio track. The creator subjectively prefers BF16 detail and sound naturalness in this example.
+
+- [Full INT8 + V4 MP4](cybernetic-showdown/full-int8-v4.mp4) ? 344.065 s
+- [BF16 + V105 MP4](cybernetic-showdown/bf16-v105.mp4) ? 589.109 s
+- [Prompt](cybernetic-showdown/prompt.txt) ? [Benchmark](cybernetic-showdown/benchmark.json)
+
+## Neon Rampage ? dynamic action comparison
+
+Matched scene and conditioning: sprint, slide, jump and drone strike. Pruned INT8 has V4 bypassed; BF16 has V4 and V105 enabled.
+
+- [Pruned INT8 MP4](neon-rampage/pruned-int8.mp4) ? 671.775 s
+- [BF16 + V105 MP4](neon-rampage/bf16-v105.mp4) ? 564.467 s
+- [Prompt](neon-rampage/prompt.txt) ? [Benchmark](neon-rampage/benchmark.json)
+
 [Back to the project](../README.md) · [Validation and test conditions](../VALIDATION.md)
