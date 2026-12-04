@@ -1,10 +1,18 @@
-<p align="center"><img src="assets/NoiraDEVIL.png" alt="NoiraDEVIL logo" width="180"></p>
+<p align="center">
+  <img src="assets/NoiraDEVIL.png" alt="NoiraDEVIL logo" width="112">
+</p>
+<h1 align="center">NoiraDEVILNodes</h1>
+<p align="center"><strong>MiniMax H3 HyperDrive V105 for ComfyUI</strong></p>
+<p align="center">Local AI video acceleration with Native 32B and Plato's Key 9B workflows.</p>
+<p align="center">
+  <a href="https://www.youtube.com/@NoiraDEVIL"><img src="https://img.shields.io/badge/YouTube-Subscribe%20to%20NoiraDEVIL-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="Subscribe on YouTube"></a>
+  <a href="LICENSE">GPL-3.0</a> &nbsp;·&nbsp;
+  <a href="INSTALL.md">Installation</a> &nbsp;·&nbsp;
+  <a href="examples/README.md">Demos</a> &nbsp;·&nbsp;
+  <a href="CREDITS.md">Credits</a>
+</p>
+<p align="center">Support this project for free by <a href="https://www.youtube.com/@NoiraDEVIL">subscribing to my YouTube channel</a>.</p>
 
-# NoiraDEVILNodes — MiniMax H3 HyperDrive V105
-
-[![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe%20to%20NoiraDEVIL-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@NoiraDEVIL)
-
-**Support this project for free by [subscribing to my YouTube channel](https://www.youtube.com/@NoiraDEVIL).**
 
 **Release candidate — not yet GPU-qualified.** Entirely local Windows/NVIDIA research acceleration. Original 66.28 GB FL2VA BF16 diffusion checkpoint; 50 actual Euler intervals, audio retained, no diffusion LoRA, pruning or cloud rendering.
 
