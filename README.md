@@ -16,7 +16,7 @@
 
 ### Neon Coffee Robot
 
-https://github.com/user-attachments/assets/0dd1e4a3-03a3-48f4-9a81-0a28bfd99657
+https://github.com/user-attachments/assets/9b27cf03-00be-4b38-b3fe-fd9c82c7b3de
 
 ### Clockwork Fox
 
