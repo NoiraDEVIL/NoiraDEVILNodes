@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/3bdeaefc-7b2e-452b-8558-ca971b1037f0
+
 <p align="center"><img src="assets/noiradevilnodes-wordmark.png" alt="NoiraDEVILNodes — MiniMax H3 acceleration for ComfyUI" width="100%"></p>
 
 <p align="center">
