@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.wav
+*.log
+.env
+.venv/
+output/
