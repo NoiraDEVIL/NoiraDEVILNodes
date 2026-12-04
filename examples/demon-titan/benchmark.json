@@ -1,0 +1,23 @@
+{
+  "demo": "Demon Titan",
+  "workflow": "Public V105 raw-only package, native 32B, reference to video",
+  "e2e_s": 562.44,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 451.94,
+  "hit_s": 17.76,
+  "other_s": 92.74,
+  "staged_direct_calls": 2992,
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "video": "H.264",
+  "audio": "AAC stereo 32000 Hz",
+  "motion_alternation_ratio": 1.010039946541821,
+  "adjacent_exact_duplicates": 0,
+  "export": "Trim output, remuxed for web playback with the original encoded video and audio tracks",
+  "sha256": "c9cd1f76b88e16d0fbde8265b28269c393f1fc4c1a0e48772221e038824baa73"
+}

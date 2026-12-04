@@ -11,8 +11,9 @@ The native 32B workflow completed text-to-video and reference-to-video runs on t
 | [The Wayward Shadow](examples/wayward-shadow/benchmark.json) | Text and image | 562.090 s | 18 / 32 | 2,992 | 0 |
 | [Rooftop Sprint](examples/rooftop-sprint/benchmark.json) | Text and image | 590.824 s | 18 / 32 | 2,992 | 0 |
 | [Sword Dash](examples/sword-dash/benchmark.json) | Text and image | 603.830 s | 18 / 32 | 2,992 | 0 |
+| [Demon Titan](examples/demon-titan/benchmark.json) | Text and image | 562.440 s | 18 / 32 | 2,992 | 0 |
 
-All five runs used native raw staging and produced 124 frames at 24 FPS with audio. The Rain-soaked City and Wayward Shadow records include measured audio levels and frame cadence. Sampled frames and audio signal checks establish that media was generated. Speech accuracy, perceived audio quality and motion across the full range of prompts still require review.
+All six runs used native raw staging and produced 124 frames at 24 FPS with audio. The Rain-soaked City and Wayward Shadow records include measured audio levels and frame cadence. Sampled frames and audio signal checks establish that media was generated. Speech accuracy, perceived audio quality and motion across the full range of prompts still require review.
 
 ## Earlier local implementation
 

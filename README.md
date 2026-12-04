@@ -15,6 +15,12 @@ The native 32B workflow has completed text-to-video and reference-to-video runs 
 
 ## Demonstrations
 
+### Demon Titan
+
+Red lightning fills the hall as Noira transforms into an armored, horned titan.
+
+https://github.com/user-attachments/assets/4ecacb84-7c83-43fb-a509-970ff577bc3d
+
 ### Sword Dash
 
 Noira races through a neon-lit city as sparks fly from the drones around her.
@@ -75,6 +81,7 @@ These runs produced 124 frames at 1344 × 768 and 24 FPS with stereo audio. Time
 | The Wayward Shadow | Text and character reference | 9 min 22.090 s |
 | Rooftop Sprint | Text and character reference | 9 min 50.824 s |
 | Sword Dash | Text and character reference | 10 min 03.830 s |
+| Demon Titan | Text and character reference | 9 min 22.440 s |
 
 Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load, available memory and conditioning affect timing. The five-minute target remains open. See [validation and historical comparisons](VALIDATION.md) for the controlled baseline, optional encoder timing and scope of the tests.
 

@@ -1,6 +1,14 @@
 # Demonstration gallery
 
-All six clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+All seven clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Demon Titan, Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+
+## Demon Titan
+
+Red lightning fills the hall as Noira transforms into an armored, horned titan.
+
+https://github.com/user-attachments/assets/4ecacb84-7c83-43fb-a509-970ff577bc3d
+
+[MP4](demon-titan/demo.mp4) · [Run record](demon-titan/benchmark.json) · Native 32B · 562.440 s end to end
 
 ## Sword Dash
 
