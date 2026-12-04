@@ -1,9 +1,5 @@
-<p align="center">
-  <img src="assets/NoiraDEVIL.png" alt="NoiraDEVIL logo" width="112">
-</p>
-<h1 align="center">NoiraDEVILNodes</h1>
-<p align="center"><strong>MiniMax H3 HyperDrive V105 for ComfyUI</strong></p>
-<p align="center">Local AI video acceleration with Native 32B and Plato's Key 9B workflows.</p>
+<p align="center"><img src="assets/NoiraDEVILNodes_banner.png" alt="NoiraDEVILNodes - MiniMax H3 HyperDrive V105 for ComfyUI" width="100%"></p>
+
 <p align="center">
   <a href="https://www.youtube.com/@NoiraDEVIL"><img src="https://img.shields.io/badge/YouTube-Subscribe%20to%20NoiraDEVIL-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="Subscribe on YouTube"></a>
   <a href="LICENSE">GPL-3.0</a> &nbsp;·&nbsp;
