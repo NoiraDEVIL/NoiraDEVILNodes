@@ -1,0 +1,11 @@
+subject_definitions: A solitary cyclist in a mustard-yellow rain jacket with a dark helmet and a vintage bicycle, no reference images.
+
+summary: Cinematic live-action realism on a rain-soaked Tokyo-inspired side street at blue hour. The cyclist rolls past a warm lantern shopfront and through a shallow puddle.
+
+retention_analysis: One continuous shot, realistic physics and coherent wheel motion; preserve the bicycle geometry, jacket and reflections. No cuts, no frozen frames, no flicker.
+
+detailed_description: [Shot 1] Photorealistic 35mm cinema footage, natural skin and fabric texture, subtle film grain, volumetric rain, wet asphalt, warm storefronts against cool blue dusk. 0-1.5s: Low lateral tracking camera follows the front wheel of a bicycle as it enters frame. 1.5-3.5s: The rider pedals smoothly through a shallow puddle, splashing fine droplets; neon signs reflect naturally across the water. 3.5-5.167s: Camera smoothly rises to a medium profile view, revealing a quiet rain-swept street as the rider continues forward. Authentic motion blur, natural exposure, physically coherent parallax.
+
+overall_soundscape: Steady rainfall, soft spinning wheels, a distinct small puddle splash, distant city ambience.
+
+non_diegetic_music: N/A

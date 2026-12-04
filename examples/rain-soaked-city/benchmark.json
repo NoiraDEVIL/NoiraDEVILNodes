@@ -1,0 +1,53 @@
+{
+  "e2e_s": 534.782,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 424.81,
+  "hit_s": 16.18,
+  "other_s": 93.792,
+  "staged_direct_calls": 2992,
+  "native_min_ram": 4900732928,
+  "stage_choice": {
+    "mode": "raw_full",
+    "apply": 2,
+    "group": 6,
+    "capacity": 770707456,
+    "limit": 805306368,
+    "available_before": 7097585664,
+    "required": 5905580032,
+    "margin": 805306368
+  },
+  "initial_deferrals": {
+    "count": 0,
+    "first": null,
+    "last": null
+  },
+  "source_manifest_sha256": "6d576c6fbd8f7e9dac67629c6c7b2eaa5e9f067a7697878120451f605e3699b6",
+  "conditioning_bank_miss_witness": true,
+  "actual_native_staging": true,
+  "auto_run_id_verified": true,
+  "workflow": "published branded raw-only V105 native 32B",
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "seed": 314162,
+  "sampler": "Euler",
+  "scheduler": "simple",
+  "denoise": 1.0,
+  "diffusion": "original full FL2VA BF16",
+  "encoder": "Qwen3VL 32B INT8 ConvRot",
+  "audio": "AAC stereo 32000 Hz",
+  "audio_mean_dbfs": -34.7,
+  "audio_peak_dbfs": -15.9,
+  "motion_alternation_ratio": 1.0287429389889404,
+  "adjacent_exact_duplicates": 0,
+  "sha256": "1a4a94ddcf7e0bce782f5ee539c45b6d15337990a851e2bb128e5bcc282704d4",
+  "visual_review": "sampled contact sheets reviewed; cyclist, wet street, coherent sequence; not exhaustive frame-by-frame review",
+  "audio_review": "stream and signal levels verified, not perceptually auditioned",
+  "benchmark_mode": "shared GPU diagnostic; reduced startup gate, unchanged internal safety guards",
+  "parity": "not applicable: new T2V prompt",
+  "gpu_qualified_workload": "one native T2V integration run; not a universal compatibility or quality guarantee"
+}
