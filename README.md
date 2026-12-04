@@ -51,6 +51,12 @@ See the [demonstration gallery](examples/README.md) for planned multi-style samp
 
 Exact reviewed ComfyUI stack only. Do not remove guards, add active diffusion LoRAs or combine with unrelated cache wrappers. If staging is never admitted, the run may be rejected. Shared GPU and RAM contention affect timing. No general quality, speech, performance or hardware compatibility guarantee. The optional encoder completed a local render; the public branded candidate remains unqualified. GPL-3.0; upstream components retain their own licenses.
 
+## Credits and acknowledgments
+
+NoiraDEVILNodes builds on the work of [MiniMaxAI](https://huggingface.co/MiniMaxAI/MiniMax-H3), [ComfyUI / Comfy-Org](https://github.com/Comfy-Org/ComfyUI), [Zironic](https://github.com/Zironic/H3-Optimizations), [Adudeguyman](https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder), [ethanfel](https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE), [obvpm](https://github.com/obvpm/comfyui-obvpm), [chanon](https://github.com/chanon/comfyui-obvpm-timeline), and [MatlowAI](https://github.com/matlowai/ComfyUI-MAINodes). The optional encoder workflow uses [Plato's Key by alisson-anjos and contributors](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders).
+
+Thank you to all upstream developers and contributors. See [CREDITS.md](CREDITS.md) for individual contributions, upstream links, and additional acknowledgments. Third-party nodes and model weights are not ours and are not bundled.
+
 ## Support the project
 
 If NoiraDEVILNodes helps you create something amazing, consider supporting my work by subscribing to my YouTube channel. It is free, and every subscription helps me continue developing open-source tools and creating original music and cinematic videos.

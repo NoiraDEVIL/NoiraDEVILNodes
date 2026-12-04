@@ -67,10 +67,10 @@ Drag the desired UI JSON from workflows/ onto the canvas. Set your own prompt an
 - Missing nodes: run the dependency helper, check pinned revisions/upstream requirements, restart ComfyUI and reload the UI workflow.
 - Source changed / live code differs: check core and H3-Optimizations commits and CRLF bytes. Never edit guards.
 - Unexpected source path: use the exact BF16 file and documented package directory.
-- Native admission/direct-file activation not witnessed: the verified V105 raw-only candidate path was not exercised; inspect RAM and offload configuration. A prior dynamic-prompt run did not activate staging; this limitation remains.
+- Native admission/direct-file activation not witnessed: the required V105 raw-only candidate path was not exercised; inspect RAM and offload configuration. A prior dynamic-prompt run did not activate staging; this limitation remains.
 - Quarantined buffers / cleanup failure: stop queueing and restart the idle ComfyUI process. Never force-free live buffers.
 - Bank mismatch: refresh when conditioning changes.
-- Slower than published time: the benchmark used a conditioning-bank hit and controlled workload. New prompts, disk, free RAM, GPU utilization and cache-hit counts can change timing.
+- Slower than published time: the published coffee benchmarks used fresh conditioning; timings vary with workloads and cache use. New prompts, disk, free RAM, GPU utilization and cache-hit counts can change timing.
 
 ## Optional Plato's Key 9B workflow
 
