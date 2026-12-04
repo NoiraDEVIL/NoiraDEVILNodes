@@ -15,6 +15,7 @@ import math
 import os
 from pathlib import Path
 import struct
+import sys
 import threading
 import time
 
@@ -118,7 +119,7 @@ def staging_groups(groups):
     return tuple(result)
 
 
-class LockedFile:
+class WindowsLockedFile:
     """One read-only, no-sharing-for-write-or-delete Windows file handle."""
     def __init__(self, path, expected_identity):
         need(os.name == 'nt', 'reviewed Windows reader required')
@@ -175,6 +176,57 @@ class LockedFile:
             if not self.k.CloseHandle(h):
                 raise C.WinError(C.get_last_error())
             self.handle = None
+
+
+class LinuxLockedFile:
+    """One read-only O_DIRECT descriptor.
+
+    Linux cannot deny other writers or unlinks the way a Windows share mode
+    does. check() compares both the open descriptor and the path against the
+    loaded generation, so a modified or replaced checkpoint is refused.
+    """
+    def __init__(self, path, expected_identity):
+        need(sys.platform == 'linux', 'reviewed Linux reader required')
+        self.path = Path(path).resolve()
+        self.expected_identity = expected_identity
+        need(identity(self.path) == expected_identity, 'checkpoint generation changed')
+        self.handle = os.open(self.path, os.O_RDONLY|os.O_DIRECT|os.O_CLOEXEC)
+        try:
+            self.check()
+        except BaseException:
+            self.close()
+            raise
+
+    def check(self):
+        need(self.handle is not None, 'checkpoint generation changed under lock')
+        s = os.fstat(self.handle)
+        need((s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns) == self.expected_identity and
+             identity(self.path) == self.expected_identity, 'checkpoint generation changed under lock')
+
+    def read(self, group, host):
+        need(self.handle is not None and group.start % SECTOR == 0 and group.size % SECTOR == 0 and
+             0 <= group.start < group.stop <= self.expected_identity[2], 'invalid locked range')
+        need(type(host) is torch.Tensor and host.device.type == 'cpu' and host.dtype == torch.uint8 and
+             host.is_contiguous() and host.data_ptr()%ALIGN == 0 and
+             host.numel() >= group.size, 'invalid owned pinned buffer')
+        t = time.perf_counter()
+        pos = 0
+        while pos < group.size:
+            count = min(CHUNK, group.size-pos)
+            chunk = (C.c_ubyte*count).from_address(host.data_ptr()+pos)
+            actual = os.preadv(self.handle, [chunk], group.start+pos)
+            need(actual == count, 'short direct checkpoint read')
+            pos += count
+        return time.perf_counter()-t
+
+    def close(self):
+        h = self.handle
+        if h is not None:
+            os.close(h)
+            self.handle = None
+
+
+LockedFile = WindowsLockedFile if os.name == 'nt' else LinuxLockedFile
 
 
 def allocate(capacity):

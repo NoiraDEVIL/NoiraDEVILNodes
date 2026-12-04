@@ -36,8 +36,8 @@ def main():
     args = parser.parse_args()
     core = args.comfy_root.resolve()
     issues = []
-    if os.name != "nt":
-        issues.append("Windows is required by the reviewed reader.")
+    if os.name != "nt" and sys.platform != "linux":
+        issues.append("Windows or Linux is required by the reviewed readers.")
     if not (core / "nodes.py").is_file() or not (core / "custom_nodes").is_dir():
         raise SystemExit("Invalid ComfyUI root.")
     try:
