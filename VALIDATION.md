@@ -9,8 +9,9 @@ The native 32B workflow completed text-to-video and reference-to-video runs on t
 | [Rain-soaked City](examples/rain-soaked-city/benchmark.json) | Text | 534.782 s | 18 / 32 | 2,992 | 0 |
 | [Clockwork Fox](examples/README.md#clockwork-fox) | Text | 542.203 s | 18 / 32 | 2,992 | 0 |
 | [The Wayward Shadow](examples/wayward-shadow/benchmark.json) | Text and image | 562.090 s | 18 / 32 | 2,992 | 0 |
+| [Rooftop Sprint](examples/rooftop-sprint/benchmark.json) | Text and image | 590.824 s | 18 / 32 | 2,992 | 0 |
 
-All three runs used native raw staging and produced 124 frames at 24 FPS with audio. The Rain-soaked City and Wayward Shadow records include measured audio levels and frame cadence. Sampled frames and audio signal checks establish that media was generated. Speech accuracy, perceived audio quality and motion across the full range of prompts still require review.
+All four runs used native raw staging and produced 124 frames at 24 FPS with audio. The Rain-soaked City and Wayward Shadow records include measured audio levels and frame cadence. Sampled frames and audio signal checks establish that media was generated. Speech accuracy, perceived audio quality and motion across the full range of prompts still require review.
 
 ## Earlier local implementation
 

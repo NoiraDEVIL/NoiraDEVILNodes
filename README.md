@@ -15,6 +15,12 @@ The native 32B workflow has completed text-to-video and reference-to-video runs 
 
 ## Demonstrations
 
+### Rooftop Sprint
+
+Noira sprints across a rain-slick rooftop above the neon skyline.
+
+https://github.com/user-attachments/assets/b52da136-322c-416e-b04b-4802301e0a26
+
 ### The Wayward Shadow
 
 Noira’s shadow has its own ideas on a moonlit street. A character reference guides this black-and-white rubber hose animation.
@@ -61,6 +67,7 @@ These runs produced 124 frames at 1344 × 768 and 24 FPS with stereo audio. Time
 | Rain-soaked City | Text | 8 min 54.782 s |
 | Clockwork Fox | Text | 9 min 02.203 s |
 | The Wayward Shadow | Text and character reference | 9 min 22.090 s |
+| Rooftop Sprint | Text and character reference | 9 min 50.824 s |
 
 Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load, available memory and conditioning affect timing. The five-minute target remains open. See [validation and historical comparisons](VALIDATION.md) for the controlled baseline, optional encoder timing and scope of the tests.
 

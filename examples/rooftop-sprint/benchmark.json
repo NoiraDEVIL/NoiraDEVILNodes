@@ -1,0 +1,23 @@
+{
+  "demo": "Rooftop Sprint",
+  "workflow": "Public V105 raw-only package, native 32B, reference to video",
+  "e2e_s": 590.824,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 485.91,
+  "hit_s": 18.06,
+  "other_s": 86.854,
+  "staged_direct_calls": 2992,
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "video": "H.264",
+  "audio": "AAC stereo 32000 Hz",
+  "motion_alternation_ratio": 1.0371383108485623,
+  "adjacent_exact_duplicates": 0,
+  "export": "SaveVideo master, remuxed for web playback with the original encoded video and audio tracks",
+  "sha256": "53612239e50801b5cf4ba1ea80c980a1c6ab81dc1c314fa497436291e04a9905"
+}

@@ -1,6 +1,14 @@
 # Demonstration gallery
 
-All four clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+All five clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Rooftop Sprint, The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+
+## Rooftop Sprint
+
+Noira sprints across a rain-slick rooftop above the neon skyline.
+
+https://github.com/user-attachments/assets/b52da136-322c-416e-b04b-4802301e0a26
+
+[MP4](rooftop-sprint/demo.mp4) · [Run record](rooftop-sprint/benchmark.json) · Native 32B · 590.824 s end to end
 
 ## The Wayward Shadow
 
