@@ -1,19 +1,3 @@
-
-
-https://github.com/user-attachments/assets/a1904c59-3190-4e27-be9a-87064c607596
-
-
-
-https://github.com/user-attachments/assets/3cb33287-1146-4cc0-b8c1-699e0e3eda4e
-
-
-
-https://github.com/user-attachments/assets/44fbf5ce-e8eb-4520-baa7-6e763f5dc0bb
-
-
-
-https://github.com/user-attachments/assets/833eed58-350e-410f-9214-c09d8fab01ee
-
 <p align="center"><img src="assets/noiradevilnodes-wordmark.png" alt="NoiraDEVILNodes — MiniMax H3 acceleration for ComfyUI" width="100%"></p>
 
 <p align="center">
@@ -85,6 +69,27 @@ The original exported clips are available separately, with their original audio 
 | Neon Rampage (dynamic action) | [BF16 MP4](examples/neon-rampage/bf16-v105.mp4) ? 9:24.467 | [Pruned INT8 MP4](examples/neon-rampage/pruned-int8.mp4) ? 11:11.775 | [Benchmark](examples/neon-rampage/benchmark.json) |
 
 Each pair shares the prompt, reference, seed, conditioning tensor hashes and render geometry. The creator subjectively prefers BF16 for fine detail and audio naturalness in the robot duel. These are not blinded quality scores; compare the clips yourself. The Pruned INT8 run used H3 memory/sparse optimization but no V4 residual caching because of the pruned AdaLN safety bypass. These are comparisons of configurations, not isolated weight-precision ablations. The original character reference remains private.
+
+### Cybernetic Showdown — robot duel
+
+**BF16 + V105 — 9:49.109**
+
+https://github.com/user-attachments/assets/833eed58-350e-410f-9214-c09d8fab01ee
+
+**Full INT8 ConvRot + V4 — 5:44.065**
+
+https://github.com/user-attachments/assets/44fbf5ce-e8eb-4520-baa7-6e763f5dc0bb
+
+### Neon Rampage — dynamic action
+
+**BF16 + V105 — 9:24.467**
+
+https://github.com/user-attachments/assets/3cb33287-1146-4cc0-b8c1-699e0e3eda4e
+
+**Pruned INT8 (V4 bypass) — 11:11.775**
+
+https://github.com/user-attachments/assets/a1904c59-3190-4e27-be9a-87064c607596
+
 
 ## Workflows
 
