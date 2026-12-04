@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/3bdeaefc-7b2e-452b-8558-ca971b1037f0
-
 <p align="center"><img src="assets/noiradevilnodes-wordmark.png" alt="NoiraDEVILNodes — MiniMax H3 acceleration for ComfyUI" width="100%"></p>
 
 <p align="center">
@@ -60,6 +56,12 @@ https://github.com/user-attachments/assets/d790d096-e3b6-45f4-ac32-993bb8243517
 A cyclist crosses a rain-slick street at blue hour.
 
 https://github.com/user-attachments/assets/49e2b954-82fb-48d6-bd4d-9976361eca2f
+
+### Zero Gravity
+
+Noira moves through a zero-gravity spacecraft with floating water droplets and Earth visible through the window.
+
+https://github.com/user-attachments/assets/3bdeaefc-7b2e-452b-8558-ca971b1037f0
 
 [Demo gallery with MP4 files and run details](examples/README.md)
 

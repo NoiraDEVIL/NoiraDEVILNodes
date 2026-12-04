@@ -1,6 +1,6 @@
 # Demonstration gallery
 
-All seven clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Demon Titan, Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+All eight standalone demo clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Demon Titan, Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox, Rain-soaked City and Zero Gravity. Neon Coffee Robot comes from the earlier local V105 implementation.
 
 ## Demon Titan
 
@@ -57,6 +57,14 @@ A cyclist rides past a lit shopfront on a wet street. The prompt specifies one c
 https://github.com/user-attachments/assets/49e2b954-82fb-48d6-bd4d-9976361eca2f
 
 [MP4](rain-soaked-city/demo.mp4) · [Prompt](rain-soaked-city/prompt.txt) · [Run record](rain-soaked-city/benchmark.json) · 534.782 s end to end
+
+## Zero Gravity
+
+Noira floats inside a spacecraft as water droplets drift around her, with Earth visible outside.
+
+https://github.com/user-attachments/assets/3bdeaefc-7b2e-452b-8558-ca971b1037f0
+
+[MP4](zero-gravity/demo.mp4)
 
 ## Cybernetic Showdown - robot duel comparison
 
