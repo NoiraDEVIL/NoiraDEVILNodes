@@ -1,0 +1,23 @@
+{
+  "demo": "Sword Dash",
+  "workflow": "Public V105 raw-only package, native 32B, reference to video",
+  "e2e_s": 603.83,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 490.19,
+  "hit_s": 18.87,
+  "other_s": 94.77,
+  "staged_direct_calls": 2992,
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "video": "H.264",
+  "audio": "AAC stereo 32000 Hz",
+  "motion_alternation_ratio": 1.2969293755839604,
+  "adjacent_exact_duplicates": 0,
+  "export": "SaveVideo master, remuxed for web playback with the original encoded video and audio tracks",
+  "sha256": "5b81f1d4baca3f1720adf0f06e769d35bc0119ff8ca73cda3c92210cfc2260d0"
+}

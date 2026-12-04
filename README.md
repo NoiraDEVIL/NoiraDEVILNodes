@@ -15,6 +15,12 @@ The native 32B workflow has completed text-to-video and reference-to-video runs 
 
 ## Demonstrations
 
+### Sword Dash
+
+Noira races through a neon-lit city as sparks fly from the drones around her.
+
+https://github.com/user-attachments/assets/0a67dba6-ccb8-4e54-b53a-218658f1f851
+
 ### Rooftop Sprint
 
 Noira sprints across a rain-slick rooftop above the neon skyline.
@@ -68,6 +74,7 @@ These runs produced 124 frames at 1344 × 768 and 24 FPS with stereo audio. Time
 | Clockwork Fox | Text | 9 min 02.203 s |
 | The Wayward Shadow | Text and character reference | 9 min 22.090 s |
 | Rooftop Sprint | Text and character reference | 9 min 50.824 s |
+| Sword Dash | Text and character reference | 10 min 03.830 s |
 
 Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load, available memory and conditioning affect timing. The five-minute target remains open. See [validation and historical comparisons](VALIDATION.md) for the controlled baseline, optional encoder timing and scope of the tests.
 

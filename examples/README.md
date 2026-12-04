@@ -1,6 +1,14 @@
 # Demonstration gallery
 
-All five clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Rooftop Sprint, The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+All six clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox and Rain-soaked City. Neon Coffee Robot comes from the earlier local V105 implementation.
+
+## Sword Dash
+
+Noira races through a neon-lit city as sparks fly from the drones around her.
+
+https://github.com/user-attachments/assets/0a67dba6-ccb8-4e54-b53a-218658f1f851
+
+[MP4](sword-dash/demo.mp4) · [Run record](sword-dash/benchmark.json) · Native 32B · 603.830 s end to end
 
 ## Rooftop Sprint
 
