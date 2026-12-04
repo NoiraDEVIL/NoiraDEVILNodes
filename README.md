@@ -1,16 +1,32 @@
-<p align="center"><img src="assets/NoiraDEVILNodes_banner.png" alt="NoiraDEVILNodes - MiniMax H3 HyperDrive V105 for ComfyUI" width="100%"></p>
+<p align="center"><img src="assets/noiradevilnodes-wordmark.png" alt="NoiraDEVILNodes - MiniMax H3 HyperDrive V105 for ComfyUI" width="100%"></p>
 
 <p align="center">
   <a href="https://www.youtube.com/@NoiraDEVIL"><img src="https://img.shields.io/badge/YouTube-Subscribe%20to%20NoiraDEVIL-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="Subscribe on YouTube"></a>
   <a href="LICENSE">GPL-3.0</a> &nbsp;·&nbsp;
   <a href="INSTALL.md">Installation</a> &nbsp;·&nbsp;
-  <a href="examples/README.md">Demos</a> &nbsp;·&nbsp;
+  <a href="#demonstrations">Demos</a> &nbsp;·&nbsp;
   <a href="CREDITS.md">Credits</a>
 </p>
 <p align="center">Support this project for free by <a href="https://www.youtube.com/@NoiraDEVIL">subscribing to my YouTube channel</a>.</p>
 
 
 **Release candidate — not yet GPU-qualified.** Entirely local Windows/NVIDIA research acceleration. Original 66.28 GB FL2VA BF16 diffusion checkpoint; 50 actual Euler intervals, audio retained, no diffusion LoRA, pruning or cloud rendering.
+
+## Demonstrations
+
+### Neon Coffee Robot
+
+https://github.com/user-attachments/assets/0dd1e4a3-03a3-48f4-9a81-0a28bfd99657
+
+### Clockwork Fox
+
+https://github.com/user-attachments/assets/d790d096-e3b6-45f4-ac32-993bb8243517
+
+### Rain-soaked City
+
+https://github.com/user-attachments/assets/49e2b954-82fb-48d6-bd4d-9976361eca2f
+
+[Demo files, prompt and benchmark](examples/README.md)
 
 ## What has been measured
 
@@ -46,16 +62,6 @@ Original minimax_h3_fl2va_bf16.safetensors (66,280,487,368 bytes, 50 blocks), na
 - [Optional Plato’s Key 9B original layout](workflows/NoiraDEVILNodes_V105_098_pk9b.json) — experimental; locally rendered, branded candidate not yet GPU-qualified; separate conditioning bank. Uses a vision-enabled text-encoder adapter and token-0 sink restoration, not a diffusion LoRA. It changes conditioning, so final video parity is not expected. A smaller encoder may reduce loading, encoding and memory pressure; it does not automatically accelerate BF16 transformer GEMMs.
 
 Timeline, references, prompt, control panel and nested MODEL LOADERS/GENERATE are retained. Add your own media and prompt; no private reference, cached conditioning or model weights are distributed. See INSTALL.md, VALIDATION.md, CREDITS.md and compatibility.json. The first branded native T2V demo completed successfully. Additional styles and the branded optional encoder path remain pending.
-
-## Demonstrations
-
-[![Rain-soaked City ? real local V105 render](examples/rain-soaked-city/preview.jpg)](examples/rain-soaked-city/demo.mp4)
-
-**Rain-soaked City ? Cinematic realism** ? Native 32B ? 534.782 s (8:54.782) ? 1344 ? 768 ? 50 Euler intervals ? 24 FPS ? audio.
-
-[Watch / download MP4](examples/rain-soaked-city/demo.mp4) ? [Benchmark](examples/rain-soaked-city/benchmark.json) ? [Full demonstration gallery](examples/README.md). Additional styles are pending.
-
-Two additional demos are available as MP4s in the [demonstration gallery](examples/README.md#additional-demos).
 
 ## Limitations
 
