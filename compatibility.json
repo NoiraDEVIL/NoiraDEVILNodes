@@ -97,5 +97,35 @@
     ],
     "status": "experimental; local original implementation rendered, public candidate not GPU-qualified"
   },
-  "release_mode": "raw_full only; machine-bound compressed modes not distributed"
+  "release_mode": "raw_full only; machine-bound compressed modes not distributed",
+  "optional_mixed_and_turbo": {
+    "models": {
+      "NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors": "models/diffusion_models/ (50-step mixed workflow), https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed",
+      "NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors": "models/diffusion_models/ (pi-H3 turbo workflow), https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed",
+      "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "models/loras/ (pi-H3 1.5 2-step DWD adapter)"
+    },
+    "node_packs": [
+      {
+        "directory": "ComfyUI-H3-PowerLoraStack",
+        "url": "https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack.git",
+        "commit": "55da4ee624a6d730c3853cd7309892ec38257a60",
+        "nodes": "H3PowerLoraStack"
+      },
+      {
+        "directory": "ComfyUI-piFlow",
+        "url": "https://github.com/Lakonik/ComfyUI-piFlow.git",
+        "observed_package_version": "1.4.2",
+        "nodes": "Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode",
+        "workflow": "turbo only"
+      },
+      {
+        "directory": "ComfyUI-SolAttn_triton",
+        "url": "https://github.com/kijai/ComfyUI-SolAttn_triton.git",
+        "commit": "acfe1cfb4905ad8106f78d61a082f7c2fc58620e",
+        "nodes": "SolAttnPatch",
+        "workflow": "turbo only; needs Triton (triton-windows)"
+      }
+    ],
+    "status": "tested on the RTX 4070 Ti SUPER 16 GB / 32 GB RAM workstation; not installed by setup_dependencies.py"
+  }
 }

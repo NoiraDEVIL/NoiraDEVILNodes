@@ -15,6 +15,9 @@ NoiraDEVILNodes is the local acceleration project and packaging by **NoiraDEVIL*
 | [chanon — comfyui-obvpm-timeline](https://github.com/chanon/comfyui-obvpm-timeline) | H3 timeline, latent pins, continuation and trim/save |
 | [NikoDemon80 — H3 Motion Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context) | Upstream motion-context and tail-anchoring work acknowledged by the timeline project's notices |
 | [MatlowAI — ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes) | Conditioning Bank |
+| [Lakonik — ComfyUI-piFlow / pi-H3](https://github.com/Lakonik/ComfyUI-piFlow) | pi-H3 2-step DWD adapters, pi-Flow scheduler and DWD decode used by the turbo workflow |
+| [kijai — ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton) | BF16 Sol-Attn sparse attention for the turbo workflow |
+| [cicalooo — ComfyUI-H3-PowerLoraStack](https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack) | H3 Power LoRA Stack in the mixed workflows |
 | [Qwen team](https://github.com/QwenLM/Qwen3-VL) | Qwen3-VL foundation |
 | [PyTorch](https://github.com/pytorch/pytorch), [TorchVision](https://github.com/pytorch/vision) and [RAFT authors Zachary Teed and Jia Deng](https://github.com/princeton-vl/RAFT) | Tensor operations, CUDA integration and optical flow |
 | [NVIDIA](https://developer.nvidia.com/cuda-zone) | CUDA, Tensor Cores and GPU libraries |

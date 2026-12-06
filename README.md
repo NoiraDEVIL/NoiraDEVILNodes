@@ -97,12 +97,37 @@ https://github.com/user-attachments/assets/3cb33287-1146-4cc0-b8c1-699e0e3eda4e
 https://github.com/user-attachments/assets/a1904c59-3190-4e27-be9a-87064c607596
 
 
+## NoiraDEVIL Mixed BF16 + INT8 model
+
+**NoiraDEVIL Mixed** is a single checkpoint that keeps the layers most sensitive to quantization in BF16 and the rest in INT8 ConvRot. It loads with the stock ComfyUI `UNETLoader` and the new **NoiraDEVILNodes | Cache V4 Curve** node. Download it from [Hugging Face: NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed) or build it yourself from the official Comfy-Org files with [tools/make_mixed_fl2va.py](tools/make_mixed_fl2va.py).
+
+| File | Size | Base | BF16 layers | Use |
+| --- | ---: | --- | --- | --- |
+| NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors | 50.3 GB | full INT8 ConvRot | every `attn.out_proj`, every `adaln_proj`, all linears of blocks 0, 1, 48, 49 | 50-step workflow |
+| NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors | 24.3 GB | pruned INT8 ConvRot (curve AdaLN) | every `attn.out_proj`, all linears of blocks 0, 1, 48, 49 | pi-H3 turbo workflow |
+
+The pi-H3 adapters need the curve-form AdaLN of the pruned base. They replace the AdaLN weights and the last four blocks and add LoRA deltas to blocks 0 to 45, so the BF16 layers of the pruned mixed file stay in use.
+
+**Measured on the test workstation** (RTX 4070 Ti SUPER 16 GB, 32 GB RAM, 1376 × 768, 124 frames, 24 FPS, audio and RAFT deflicker, end-to-end time):
+
+| Configuration | Steps | Time | Notes |
+| --- | ---: | ---: | --- |
+| Original BF16, same graph and cache | 50 | about 9 min 15 s | reference |
+| NoiraDEVIL Mixed + Cache V4 Curve | 50 | 6 min 04 s to 7 min 16 s | 18 full and 32 cached steps |
+| NoiraDEVIL Pruned Mixed + pi-H3 1.5 DWD | 2 | 1 min 58 s | first run, including prompt encoding and Triton warm-up |
+
+The mixed model is not bit-identical to BF16. The same seed and prompt give a closely related take of the same scene, not the same pixels. Against the BF16 render of the rooftop scene it reached SSIM 0.78, compared with 0.75 for the full INT8 file and 0.73 for the pruned INT8 file. On a fast action scene its per-frame sharpness matched BF16 within 1 %. The 2-step pi-H3 version is the fastest option and works well for calm shots; with very fast motion, such as jumps, it shows motion smear, and the 50-step workflow stays clearly cleaner. The mixed checkpoint is deterministic: two runs with the same inputs produced identical video and audio latents.
+
+Both new workflows include an **H3 Power LoRA Stack** node for any H3 LoRA. Active LoRAs with the V4 cache were not benchmarked.
+
 ## Workflows
 
 Start with the [installation guide](INSTALL.md) to set up a separate ComfyUI environment, install the pinned node packs and place the model files. Import one of the following JSON files into ComfyUI.
 
 | Workflow | Encoder | When to use it |
 | --- | --- | --- |
+| [NoiraDEVIL Mixed, 50 steps](workflows/NoiraDEVILNodes_Mixed_50step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_50step_api.json)) | Qwen3VL 32B INT8 ConvRot | NoiraDEVIL Mixed BF16 + INT8 checkpoint, Cache V4 Curve and Power LoRA Stack. Close to BF16, about 1.5 times faster on the test machine. |
+| [NoiraDEVIL Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step_api.json)) | Qwen3VL 32B INT8 ConvRot | Pruned NoiraDEVIL Mixed with the pi-H3 1.5 2-step DWD adapter, no video VAE decode, Kijai Sol-Attn and Power LoRA Stack. About 2 minutes. |
 | [Original BF16 + V105](workflows/NoiraDEVILNodes_V105_098_bf16.json) ([API JSON](workflows/NoiraDEVILNodes_V105_098_bf16_api.json)) | Qwen3VL 32B INT8 ConvRot | Full BF16 diffusion weights, V4 cache, integrated AdaLN, V75 retirement and V105 staging. |
 | [Full INT8 ConvRot + V4](workflows/NoiraDEVILNodes_V4_098_int8.json) ([API JSON](workflows/NoiraDEVILNodes_V4_098_int8_api.json)) | Qwen3VL 32B INT8 ConvRot | Stock diffusion loader, V4 residual cache with native AdaLN fallback, no BF16-only staging or retirement. Tested execution path; experimental public template. |
 | [Native 32B (original layout)](workflows/NoiraDEVILNodes_V105_098_native.json) | Qwen3VL 32B INT8 ConvRot | Existing V105 workflow retained. |

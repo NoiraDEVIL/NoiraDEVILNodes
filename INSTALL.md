@@ -70,6 +70,26 @@ One ComfyUI GPU job at a time. Do not combine with other cache wrappers, compile
 
 Drag the desired UI JSON from workflows/ onto the canvas. For full INT8 use [V4 INT8](workflows/NoiraDEVILNodes_V4_098_int8.json); the dependency helper still validates the original BF16 release requirements and has not been adapted for an INT8-only installation. The `_api.json` files are for API submission, not the canvas. Set your own prompt and reference. The public example is T2V until you add a reference. Start with the [native 32B workflow](workflows/NoiraDEVILNodes_V105_098_native.json), which has completed text-to-video and reference-to-video runs. See the [validation record](VALIDATION.md) for the status of each workflow. Keep bank refresh enabled when reference, resolution, prompt or clip length changes. Reuse only unchanged conditioning.
 
+## NoiraDEVIL Mixed and pi-H3 turbo workflows
+
+These two workflows do not use the V105 BF16 loader, so the BF16 file checks above do not apply to them.
+
+| File | Location relative to ComfyUI | Workflow |
+|---|---|---|
+| NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors | models/diffusion_models/ | [Mixed, 50 steps](workflows/NoiraDEVILNodes_Mixed_50step.json) |
+| NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors | models/diffusion_models/ | [Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) |
+| pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors | models/loras/ | turbo only, from [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3) |
+
+Download the two NoiraDEVIL files from [NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed), or build them from the official Comfy-Org BF16 and INT8 ConvRot files. From the inner ComfyUI directory:
+
+```powershell
+cd models\diffusion_models
+& $comfyPython ..\..\custom_nodes\NoiraDEVILNodes\tools\make_mixed_fl2va.py minimax_h3_fl2va_bf16.safetensors minimax_h3_fl2va_int8_convrot.safetensors NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors
+& $comfyPython ..\..\custom_nodes\NoiraDEVILNodes\tools\make_mixed_fl2va.py minimax_h3_fl2va_bf16.safetensors minimax_h3_fl2va_pruned_int8_convrot.safetensors NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors
+```
+
+Extra node packs, installed manually (`setup_dependencies.py` does not install them): [ComfyUI-H3-PowerLoraStack](https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack) for both workflows; [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) v1.4.2 and [ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton) (needs [triton-windows](https://github.com/woct0rdho/triton-windows)) for the turbo workflow. The tested revisions are listed under `optional_mixed_and_turbo` in [compatibility.json](compatibility.json). After the first run, the Cache V4 Curve node stores its AdaLN schedule table (about 1 GB) in `NoiraDEVIL_H3_HyperDriveV4Curve/adaln_store/` and reuses it on later runs with the same schedule.
+
 ## Troubleshooting
 
 - Missing nodes: run the dependency helper, check pinned revisions/upstream requirements, restart ComfyUI and reload the UI workflow.
