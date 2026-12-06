@@ -138,8 +138,12 @@ class Session:
         need(type(patcher) is mp.ModelPatcherDynamic and patcher.model is self.base,
              'Actual dynamic patcher required')
         need(getattr(patcher.partially_unload_ram,'__func__',None) is mp.ModelPatcherDynamic.partially_unload_ram and getattr(patcher.get_all_callbacks,'__func__',None) is mp.ModelPatcher.get_all_callbacks,'Foreign patcher instance binding')
-        need(not self.base.comfy_writable and not patcher.patches and not patcher.weight_wrapper_patches,
-             'Immutable unpatched model required')
+        need(not self.base.comfy_writable and not patcher.weight_wrapper_patches,
+             'Immutable model without wrapper patches required')
+        # Normal LoRA patches are allowed (applied on the GPU after transfer); the
+        # retired AdaLN pins must stay unpatched.
+        need(not any('.adaln_proj.' in str(k) for k in patcher.patches),
+             'LoRA patches on adaln_proj are not supported with V105')
         state = self.base.dynamic_pins[patcher.load_device]
         need(state['active'] and state['fast_disk'] and not state['writable'] and not state['failed'],
              'Stock active read-only fast-disk pin state required')

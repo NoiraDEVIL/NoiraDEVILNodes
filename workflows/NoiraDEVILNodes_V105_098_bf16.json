@@ -1,8 +1,8 @@
 {
   "id": "cd1802de-13d5-4047-badd-6b694189250a",
   "revision": 0,
-  "last_node_id": 83002,
-  "last_link_id": 110,
+  "last_node_id": 83003,
+  "last_link_id": 111,
   "nodes": [
     {
       "id": 28,
@@ -1466,7 +1466,7 @@
         }
       },
       "widgets_values": [
-        "### Original BF16 + V105\nFresh conditioning by default. Change the prompt or add your own reference. Keyframe/mask continuation is not qualified. Original full BF16 weights; V105 read-ahead and integrated exact AdaLN."
+        "### Original BF16 + V105\nFresh conditioning by default. Change the prompt or add your own reference. Keyframe/mask continuation is not qualified. Original full BF16 weights; V105 read-ahead and integrated exact AdaLN.\n\nStyle LoRA: the STYLE LORA node above the loaders is bypassed by default. Select it, press Ctrl+B, pick any H3 LoRA and set its strength. Use LoraLoaderModelOnly (or H3 Power LoRA Stack with quantized_layers = auto); branch mode loses most of the LoRA. LoRAs on adaln_proj are not supported by V105."
       ],
       "widgets_values_named": {
         "text": "### Original BF16 + V105\nFresh conditioning by default. Change the prompt or add your own reference. Keyframe/mask continuation is not qualified. Original full BF16 weights; V105 read-ahead and integrated exact AdaLN."
@@ -1492,7 +1492,7 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 7
+          "link": 111
         },
         {
           "name": "video_vae",
@@ -1621,6 +1621,45 @@
         },
         "previewExposures": []
       }
+    },
+    {
+      "id": 83003,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1480,
+        -100
+      ],
+      "size": [
+        480,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 4,
+      "title": "STYLE LORA (optional) | enable with Ctrl+B, pick any LoRA",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            111
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "your_style_lora.safetensors",
+        1.0
+      ]
     }
   ],
   "links": [
@@ -1628,7 +1667,7 @@
       7,
       3709,
       2,
-      3707,
+      83003,
       0,
       "MODEL"
     ],
@@ -2127,6 +2166,14 @@
       17014,
       2,
       "INT"
+    ],
+    [
+      111,
+      83003,
+      0,
+      3707,
+      0,
+      "MODEL"
     ]
   ],
   "groups": [

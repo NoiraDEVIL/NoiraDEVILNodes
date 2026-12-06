@@ -35,7 +35,14 @@ from .evict import retire as retire_native
 import comfy.model_management as mm
 import comfy.pinned_memory as pm
 import comfy.ops as ops
+import comfy.model_patcher as mp
 from .admission import Admission
+
+def lora_patch_ok(fn):
+    # A normal runtime LoRA arrives as ComfyUI's own LowVramPatch: the raw BF16
+    # bytes still come from the original file and the patch is applied on the GPU
+    # after the transfer (comfy/ops.py post_cast), so file provenance is unchanged.
+    return fn is None or type(fn) is mp.LowVramPatch
 
 LOG = logging.getLogger('NoiraDEVIL.H3.GroupReadAhead.V105')
 KEY = 'noiradevil_h3_group_read_ahead_v105'
@@ -114,7 +121,7 @@ def source_inventory(diffusion, groups, path, prior=None):
                  'native file descriptor/path provenance changed')
             need(info.file_ref is not None and not getattr(module,'weight_function',[])
                  and not getattr(module,'bias_function',[])
-                 and getattr(module,'weight_lowvram_function',None) is None
+                 and lora_patch_ok(getattr(module,'weight_lowvram_function',None))
                  and getattr(module,'bias_lowvram_function',None) is None,
                  'native source patch or missing file handle')
             if file_ref is None:
@@ -308,7 +315,7 @@ class Session:
         for i,b in enumerate(self.diffusion.blocks):
             for name in ('attn.qkv_proj','attn.out_proj','mlp.fc1','mlp.fc2'):
                 m=b.get_submodule(name);info,st=self.prov['table'][(i,name)]
-                need(m.weight.untyped_storage() is st and getattr(st,'_comfy_tensor_file_slice',None) is info and m.bias is None and not getattr(m,'weight_function',[]) and not getattr(m,'bias_function',[]) and getattr(m,'weight_lowvram_function',None) is None and getattr(m,'bias_lowvram_function',None) is None and getattr(m,'_combined_linear',None) is None,'native reclaim source changed')
+                need(m.weight.untyped_storage() is st and getattr(st,'_comfy_tensor_file_slice',None) is info and m.bias is None and not getattr(m,'weight_function',[]) and not getattr(m,'bias_function',[]) and lora_patch_ok(getattr(m,'weight_lowvram_function',None)) and getattr(m,'bias_lowvram_function',None) is None and getattr(m,'_combined_linear',None) is None,'native reclaim source changed')
                 # The exact native ops contract stores only device transfer
                 # destinations in _prefetch. No host pin is retained there.
                 p=getattr(m,'_prefetch',None)
@@ -522,7 +529,7 @@ class Session:
                      and m.bias is None and m._pin_state['fast_disk'] and not m._pin_state['writable']
                      and getattr(m,'_combined_linear',None) is None
                      and not getattr(m,'weight_function',[]) and not getattr(m,'bias_function',[])
-                     and getattr(m,'weight_lowvram_function',None) is None
+                     and lora_patch_ok(getattr(m,'weight_lowvram_function',None))
                      and getattr(m,'bias_lowvram_function',None) is None,'native source/pin contract')
             available=psutil.virtual_memory().available
             if self.ring is not None and not self.ring.closed and available<STAGE_FREE:
@@ -575,6 +582,9 @@ class Session:
         def allocate_pin(module,subset='weights',size=None):
             caller = sys._getframe(1)
             if self.active_group is None or caller.f_code is not self.handle_code or caller.f_lineno!=279:
+                return old_allocate(module,subset=subset,size=size)
+            if type(module) is mp.LowVramPatch and subset in ('patches-fast','patches','patches-loaded'):
+                # LoRA patch pins stay fully native; only raw projection pins are admitted here.
                 return old_allocate(module,subset=subset,size=size)
             self.owner_check()
             caller_parent = caller.f_back
@@ -695,7 +705,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         need(len(v75)==1 and hasattr(v75[0],'__self__'),'one V75 retirement wrapper required')
         owner=v75[0].__self__
         source=Path(v75[0].__func__.__code__.co_filename).resolve()
-        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='c694a7ea77f6c03fc215ce424bfcd3c768aed26f0876aacd143b063b8d109d34' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
+        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='981aad49e6080bf844f701e0470cc9b8b7b82021d1b743f5f06f60fd5d083621' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
         session=Session(diffusion,directory,owner)
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)
