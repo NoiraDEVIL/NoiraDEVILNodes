@@ -11,7 +11,6 @@ import comfy.ldm.minimax.model as h3
 from .cache_core import ResidualState,dispatch
 from .adaln_cache import AdaLNCache
 from .adaln_core import filtered_prefetch,cached_forward
-from .. import NoiraDEVIL_banner as _banner
 
 LOG=logging.getLogger("NoiraDEVIL.H3.HyperDriveV4")
 KEY="noiradevil_h3_hyperdrive_v4"
@@ -190,7 +189,6 @@ class NoiraDEVILH3HyperDriveV4:
         state=Session(threshold,start_percent,end_percent,max_consecutive_hits,temporal_guard,verbose,model.get_model_object("model_sampling"))
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,state.outer)
         result.add_wrapper_with_key(pe.WrappersMP.DIFFUSION_MODEL,KEY,state.diffusion)
-        _banner.attach(result)
         return (result,)
 
 NODE_CLASS_MAPPINGS={"NoiraDEVILH3HyperDriveV4":NoiraDEVILH3HyperDriveV4}
