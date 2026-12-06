@@ -19,7 +19,8 @@ The native 32B workflow has completed text-to-video and reference-to-video runs 
 NoiraDEVILNodes now ships with its own checkpoint: **NoiraDEVIL Mixed**, a MiniMax H3 FL2VA model that keeps the most sensitive layers in BF16 and the rest in INT8. It is available on [Hugging Face: NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed).
 
 - **NoiraDEVIL Mixed (50.3 GB).** Close to the original BF16 model and about 1.5 times faster on a 16 GB GPU: 6 to 7 minutes instead of about 9 minutes 15 seconds for a 5-second clip with audio.
-- **NoiraDEVIL Pruned Mixed (24.3 GB).** Half the size, with the same BF16 layers. It runs the **pi-H3 turbo** workflow: 2 steps, no video VAE decode, about 2 minutes per clip.
+- **One file for both workflows.** The same NoiraDEVIL Mixed file also runs the **pi-H3 turbo** workflow: 2 steps, no video VAE decode, about 2 minutes per clip. No second, pruned file is needed.
+- **New node: NoiraDEVILNodes | Curve Loader.** Loads the full mixed file in the curve AdaLN form that the pi-H3 adapters need. The first load converts the 51 AdaLN projections in about 30 seconds and stores them (about 85 MB) in `NoiraDEVIL_H3_CurveLoader/curve_store/`; later loads reuse them.
 - **New node: NoiraDEVILNodes | Cache V4 Curve.** The V4 residual cache now works with mixed BF16/INT8 and pruned checkpoints. It saves its AdaLN schedule table to disk, so later runs start faster.
 - **Any LoRA.** Both new workflows include the H3 Power LoRA Stack.
 - **Every model version is accelerated.** Each workflow pairs a model with its own speed-up:
@@ -29,9 +30,9 @@ NoiraDEVILNodes now ships with its own checkpoint: **NoiraDEVIL Mixed**, a MiniM
   | Original BF16 | V105 | weight staging plus V4 cache |
   | Official full INT8 ConvRot | V4 INT8 | V4 cache |
   | NoiraDEVIL Mixed BF16 + INT8 | Mixed 50-step | Cache V4 Curve |
-  | NoiraDEVIL Pruned Mixed | pi-H3 turbo | 2 steps |
+  | NoiraDEVIL Mixed (Curve Loader) | pi-H3 turbo | 2 steps |
 
-- **Build it yourself.** [tools/make_mixed_fl2va.py](tools/make_mixed_fl2va.py) builds both files from the official Comfy-Org weights in about two minutes.
+- **Build it yourself.** [tools/make_mixed_fl2va.py](tools/make_mixed_fl2va.py) builds the mixed file from the official Comfy-Org weights in about two minutes.
 
 Details, measurements and limits are in [NoiraDEVIL Mixed BF16 + INT8 model](#noiradevil-mixed-bf16--int8-model). Setup steps are in [INSTALL.md](INSTALL.md#noiradevil-mixed-and-pi-h3-turbo-workflows).
 
@@ -125,10 +126,9 @@ https://github.com/user-attachments/assets/a1904c59-3190-4e27-be9a-87064c607596
 
 | File | Size | Base | BF16 layers | Use |
 | --- | ---: | --- | --- | --- |
-| NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors | 50.3 GB | full INT8 ConvRot | every `attn.out_proj`, every `adaln_proj`, all linears of blocks 0, 1, 48, 49 | 50-step workflow |
-| NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors | 24.3 GB | pruned INT8 ConvRot (curve AdaLN) | every `attn.out_proj`, all linears of blocks 0, 1, 48, 49 | pi-H3 turbo workflow |
+| NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors | 50.3 GB | full INT8 ConvRot | every `attn.out_proj`, every `adaln_proj`, all linears of blocks 0, 1, 48, 49 | 50-step and pi-H3 turbo workflows |
 
-The pi-H3 adapters need the curve-form AdaLN of the pruned base. They replace the AdaLN weights and the last four blocks and add LoRA deltas to blocks 0 to 45, so the BF16 layers of the pruned mixed file stay in use.
+The pi-H3 adapters need the curve AdaLN form that pruned checkpoints use. The **NoiraDEVILNodes | Curve Loader** node builds that form from the full file: over the time grid, silu(time_embedder(t)) is an affine function of the 8 curve coordinates (fit residual 1.5e-5), so each dense AdaLN projection maps exactly onto a curve projection. The converted projections match those of a pruned file within 4e-5 relative error. The adapters then replace the AdaLN weights and the last four blocks and add LoRA deltas to blocks 0 to 45, so the BF16 layers of the mixed file stay in use.
 
 **Measured on the test workstation** (RTX 4070 Ti SUPER 16 GB, 32 GB RAM, 1376 × 768, 124 frames, 24 FPS, audio and RAFT deflicker, end-to-end time):
 
@@ -136,7 +136,7 @@ The pi-H3 adapters need the curve-form AdaLN of the pruned base. They replace th
 | --- | ---: | ---: | --- |
 | Original BF16, same graph and cache | 50 | about 9 min 15 s | reference |
 | NoiraDEVIL Mixed + Cache V4 Curve | 50 | 6 min 04 s to 7 min 16 s | 18 full and 32 cached steps |
-| NoiraDEVIL Pruned Mixed + pi-H3 1.5 DWD | 2 | 1 min 58 s | first run, including prompt encoding and Triton warm-up |
+| NoiraDEVIL Mixed (Curve Loader) + pi-H3 1.5 DWD | 2 | 1 min 44 s to 1 min 58 s | 1 min 58 s is a first run, including prompt encoding and Triton warm-up |
 
 The mixed model is not bit-identical to BF16. The same seed and prompt give a closely related take of the same scene, not the same pixels. Against the BF16 render of the rooftop scene it reached SSIM 0.78, compared with 0.75 for the full INT8 file and 0.73 for the pruned INT8 file. On a fast action scene its per-frame sharpness matched BF16 within 1 %. The 2-step pi-H3 version is the fastest option and works well for calm shots; with very fast motion, such as jumps, it shows motion smear, and the 50-step workflow stays clearly cleaner. The mixed checkpoint is deterministic: two runs with the same inputs produced identical video and audio latents.
 
@@ -149,7 +149,7 @@ Start with the [installation guide](INSTALL.md) to set up a separate ComfyUI env
 | Workflow | Encoder | When to use it |
 | --- | --- | --- |
 | [NoiraDEVIL Mixed, 50 steps](workflows/NoiraDEVILNodes_Mixed_50step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_50step_api.json)) | Qwen3VL 32B INT8 ConvRot | NoiraDEVIL Mixed BF16 + INT8 checkpoint, Cache V4 Curve and Power LoRA Stack. Close to BF16, about 1.5 times faster on the test machine. |
-| [NoiraDEVIL Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step_api.json)) | Qwen3VL 32B INT8 ConvRot | Pruned NoiraDEVIL Mixed with the pi-H3 1.5 2-step DWD adapter, no video VAE decode, Kijai Sol-Attn and Power LoRA Stack. About 2 minutes. |
+| [NoiraDEVIL Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step_api.json)) | Qwen3VL 32B INT8 ConvRot | NoiraDEVIL Mixed through the Curve Loader, with the pi-H3 1.5 2-step DWD adapter, no video VAE decode, Kijai Sol-Attn and Power LoRA Stack. About 2 minutes. |
 | [Original BF16 + V105](workflows/NoiraDEVILNodes_V105_098_bf16.json) ([API JSON](workflows/NoiraDEVILNodes_V105_098_bf16_api.json)) | Qwen3VL 32B INT8 ConvRot | Full BF16 diffusion weights, V4 cache, integrated AdaLN, V75 retirement and V105 staging. |
 | [Full INT8 ConvRot + V4](workflows/NoiraDEVILNodes_V4_098_int8.json) ([API JSON](workflows/NoiraDEVILNodes_V4_098_int8_api.json)) | Qwen3VL 32B INT8 ConvRot | Stock diffusion loader, V4 residual cache with native AdaLN fallback, no BF16-only staging or retirement. Tested execution path; experimental public template. |
 | [Native 32B (original layout)](workflows/NoiraDEVILNodes_V105_098_native.json) | Qwen3VL 32B INT8 ConvRot | Existing V105 workflow retained. |

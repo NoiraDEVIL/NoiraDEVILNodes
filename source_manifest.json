@@ -2,6 +2,8 @@
   "sha256": {
     "NoiraDEVIL_H3_AdaLNPinRetirement_V75/__init__.py": "6b3e37c8ef12c2710b2f401ee904754a29f346760f9d67573049e81ca612363f",
     "NoiraDEVIL_H3_AutoRunID/__init__.py": "c1503bd3e585477a453c80cf90eba9f45595cae02c65e680203dd7cbe3fd1cfa",
+    "NoiraDEVIL_H3_CurveLoader/__init__.py": "be0eb03d2fafddaf8928d7c835906dba22cbcdffddbd4c1c30f6325805a6cc04",
+    "NoiraDEVIL_H3_CurveLoader/fl2va_adaln_t_table.safetensors": "b2655ca30bc7d28914d4395e6ad91f3ac44caec30e84cb587422fe09d665e3e3",
     "NoiraDEVIL_H3_ExactAdaLN/__init__.py": "5f6802434334be0cd43df2f63b6885ac3df73ba5008780465bc8f3d9ff3bcc19",
     "NoiraDEVIL_H3_ExactAdaLN/cache_core.py": "f9d6bce9c7249e4631d8c3f0ba8497667421f8ca602faa435f2b22477665078e",
     "NoiraDEVIL_H3_HybridReserve_V105/__init__.py": "a0420de9ac9d201d7e901d05a31e3721dc3ee8108fb3794013ff10f1376c5ce3",
@@ -18,7 +20,7 @@
     "NoiraDEVIL_H3_HyperDriveV4Curve/adaln_core.py": "bdb49816478dd036aaa1d754ca4db9f3a65549f3fb78d64676148562811a625c",
     "NoiraDEVIL_H3_HyperDriveV4Curve/cache_core.py": "0f438117ff8e19ea599bd1da11d25ba725b6c17fb55701d776e5cee953f7255b",
     "NoiraDEVIL_H3_NativeCriticalPath_V74/__init__.py": "cf8c6b12a4e83452e0929d0b30af5d5031207acc90912efd226f09b40e7a7e2a",
-    "__init__.py": "cc156b802752c91a3b2e0bec985134c15356d910c24cf828b042438ef201e6ed",
+    "__init__.py": "6bbad9aa50d8fdc506f57deeb778ed26438dd1219fc08e481a58817cbaac39da",
     "setup_dependencies.py": "b52b0d7d3a90dbced08e7d28d101468c6fc6348e4e2e8ba4013edb5e59f6bd5e",
     "tools/make_mixed_fl2va.py": "d68c985ac3ed0dc40a3e0a3db2587e2ed42a9b5d22c6b3ba5b75613f383fef7b"
   },

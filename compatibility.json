@@ -100,8 +100,7 @@
   "release_mode": "raw_full only; machine-bound compressed modes not distributed",
   "optional_mixed_and_turbo": {
     "models": {
-      "NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors": "models/diffusion_models/ (50-step mixed workflow), https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed",
-      "NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors": "models/diffusion_models/ (pi-H3 turbo workflow), https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed",
+      "NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors": "models/diffusion_models/ (50-step workflow with UNETLoader; pi-H3 turbo workflow with NoiraDEVILNodes | Curve Loader), https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed",
       "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "models/loras/ (pi-H3 1.5 2-step DWD adapter)"
     },
     "node_packs": [

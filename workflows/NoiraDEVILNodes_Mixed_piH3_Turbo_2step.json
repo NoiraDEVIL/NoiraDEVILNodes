@@ -1485,10 +1485,10 @@
       "outputs": [],
       "title": "GENERATE | NoiraDEVIL MIXED + pi-H3 1.5 TURBO 2 STEP (DWD, no VAE decode)",
       "widgets_values": [
-        "NoiraDEVIL PRUNED MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). Uses the PRUNED mixed model (curve AdaLN), which the pi-H3 adapters require."
+        "NoiraDEVIL MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). The NoiraDEVIL Curve Loader loads the same mixed file in the curve AdaLN form the pi-H3 adapters need."
       ],
       "widgets_values_named": {
-        "text": "NoiraDEVIL PRUNED MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). Uses the PRUNED mixed model (curve AdaLN), which the pi-H3 adapters require."
+        "text": "NoiraDEVIL MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). The NoiraDEVIL Curve Loader loads the same mixed file in the curve AdaLN form the pi-H3 adapters need."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1551,10 +1551,10 @@
       "outputs": [],
       "title": "⚙ CONTROL PANEL | NoiraDEVIL",
       "widgets_values": [
-        "NoiraDEVIL PRUNED MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). Uses the PRUNED mixed model (curve AdaLN), which the pi-H3 adapters require. If you change the prompt, reference image, duration or canvas size, change the Conditioning Bank key."
+        "NoiraDEVIL MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). The NoiraDEVIL Curve Loader loads the same mixed file in the curve AdaLN form the pi-H3 adapters need. If you change the prompt, reference image, duration or canvas size, change the Conditioning Bank key."
       ],
       "widgets_values_named": {
-        "text": "NoiraDEVIL PRUNED MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). Uses the PRUNED mixed model (curve AdaLN), which the pi-H3 adapters require. If you change the prompt, reference image, duration or canvas size, change the Conditioning Bank key."
+        "text": "NoiraDEVIL MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). The NoiraDEVIL Curve Loader loads the same mixed file in the curve AdaLN form the pi-H3 adapters need. If you change the prompt, reference image, duration or canvas size, change the Conditioning Bank key."
       },
       "color": "#2b5a2b",
       "bgcolor": "#3c7a3c"
@@ -1584,10 +1584,10 @@
       "outputs": [],
       "title": "MODEL LOADERS + GENERATE",
       "widgets_values": [
-        "### NoiraDEVIL | generation only\nNoiraDEVIL PRUNED MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). Uses the PRUNED mixed model (curve AdaLN), which the pi-H3 adapters require."
+        "### NoiraDEVIL | generation only\nNoiraDEVIL MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). The NoiraDEVIL Curve Loader loads the same mixed file in the curve AdaLN form the pi-H3 adapters need."
       ],
       "widgets_values_named": {
-        "text": "### NoiraDEVIL | generation only\nNoiraDEVIL PRUNED MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). Uses the PRUNED mixed model (curve AdaLN), which the pi-H3 adapters require."
+        "text": "### NoiraDEVIL | generation only\nNoiraDEVIL MIXED + pi-H3 1.5 2-step DWD adapter | 2 steps, pi-Flow scheduler | video pixels come straight from the DWD head (no video VAE decode) | 1.0 MP (1376 × 768) | 124 frames / 24 fps | Audio + RAFT deflicker. Kijai Sol-Attn (BF16). The NoiraDEVIL Curve Loader loads the same mixed file in the curve AdaLN form the pi-H3 adapters need."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -4150,7 +4150,7 @@
           },
           {
             "id": 11,
-            "type": "UNETLoader",
+            "type": "NoiraDEVILH3CurveLoader",
             "pos": [
               1480,
               330
@@ -4165,7 +4165,7 @@
             "order": 2,
             "mode": 0,
             "properties": {
-              "Node name for S&R": "UNETLoader",
+              "Node name for S&R": "NoiraDEVILH3CurveLoader",
               "ue_properties": {
                 "input_ue_unconnectable": {},
                 "version": "7.8",
@@ -4183,14 +4183,12 @@
                 ]
               }
             ],
-            "title": "PRUNED MIXED FL2VA BF16+INT8 | NoiraDEVIL (24.3 GB)",
+            "title": "MIXED FL2VA BF16+INT8 | NoiraDEVIL Curve Loader (pi-H3)",
             "widgets_values": [
-              "NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors",
-              "default"
+              "NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors"
             ],
             "widgets_values_named": {
-              "unet_name": "NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors",
-              "weight_dtype": "default"
+              "unet_name": "NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors"
             }
           },
           {

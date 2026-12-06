@@ -76,19 +76,17 @@ These two workflows do not use the V105 BF16 loader, so the BF16 file checks abo
 
 | File | Location relative to ComfyUI | Workflow |
 |---|---|---|
-| NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors | models/diffusion_models/ | [Mixed, 50 steps](workflows/NoiraDEVILNodes_Mixed_50step.json) |
-| NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors | models/diffusion_models/ | [Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) |
+| NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors | models/diffusion_models/ | [Mixed, 50 steps](workflows/NoiraDEVILNodes_Mixed_50step.json) and [Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) |
 | pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors | models/loras/ | turbo only, from [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3) |
 
-Download the two NoiraDEVIL files from [NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed), or build them from the official Comfy-Org BF16 and INT8 ConvRot files. From the inner ComfyUI directory:
+Download the NoiraDEVIL Mixed file from [NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed), or build it from the official Comfy-Org BF16 and INT8 ConvRot files. From the inner ComfyUI directory:
 
 ```powershell
 cd models\diffusion_models
 & $comfyPython ..\..\custom_nodes\NoiraDEVILNodes\tools\make_mixed_fl2va.py minimax_h3_fl2va_bf16.safetensors minimax_h3_fl2va_int8_convrot.safetensors NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors
-& $comfyPython ..\..\custom_nodes\NoiraDEVILNodes\tools\make_mixed_fl2va.py minimax_h3_fl2va_bf16.safetensors minimax_h3_fl2va_pruned_int8_convrot.safetensors NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors
 ```
 
-Extra node packs, installed manually (`setup_dependencies.py` does not install them): [ComfyUI-H3-PowerLoraStack](https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack) for both workflows; [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) v1.4.2 and [ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton) (needs [triton-windows](https://github.com/woct0rdho/triton-windows)) for the turbo workflow. The tested revisions are listed under `optional_mixed_and_turbo` in [compatibility.json](compatibility.json). After the first run, the Cache V4 Curve node stores its AdaLN schedule table (about 1 GB) in `NoiraDEVIL_H3_HyperDriveV4Curve/adaln_store/` and reuses it on later runs with the same schedule.
+Extra node packs, installed manually (`setup_dependencies.py` does not install them): [ComfyUI-H3-PowerLoraStack](https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack) for both workflows; [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) v1.4.2 and [ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton) (needs [triton-windows](https://github.com/woct0rdho/triton-windows)) for the turbo workflow. The tested revisions are listed under `optional_mixed_and_turbo` in [compatibility.json](compatibility.json). After the first run, the Cache V4 Curve node stores its AdaLN schedule table (about 1 GB) in `NoiraDEVIL_H3_HyperDriveV4Curve/adaln_store/` and reuses it on later runs with the same schedule. The turbo workflow loads the same file with the **NoiraDEVILNodes | Curve Loader** node; its first load converts the AdaLN in about 30 seconds and stores the result (about 85 MB) in `NoiraDEVIL_H3_CurveLoader/curve_store/`.
 
 ## Troubleshooting
 

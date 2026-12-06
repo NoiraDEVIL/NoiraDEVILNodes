@@ -1,753 +1,752 @@
 {
-  "28": {
-    "inputs": {
-      "mute": [
-        "1221",
-        3
-      ],
-      "invert": false
-    },
-    "class_type": "MuteGroupIf (obvpm)",
-    "_meta": {
-      "title": "Auto: generation mode"
-    }
+ "28": {
+  "inputs": {
+   "mute": [
+    "1221",
+    3
+   ],
+   "invert": false
   },
-  "60": {
-    "inputs": {
-      "value": "NOIRA_H3_MIXED_PIH3_TURBO_2STEP"
-    },
-    "class_type": "PrimitiveString",
-    "_meta": {
-      "title": "⚙ PROJECT | output folder name"
-    }
-  },
-  "63": {
-    "inputs": {
-      "aspect_ratio": "16:9 (Widescreen)",
-      "megapixels": 1,
-      "multiple": 32
-    },
-    "class_type": "ResolutionSelector",
-    "_meta": {
-      "title": "⚙ RESOLUTION | 1.0 MP (1376 × 768)"
-    }
-  },
-  "765": {
-    "inputs": {
-      "seed": 314162
-    },
-    "class_type": "SeedNode",
-    "_meta": {
-      "title": "⚙ SEED | keep fixed while comparing quality"
-    }
-  },
-  "797": {
-    "inputs": {
-      "prompt": [
-        "1703",
-        0
-      ],
-      "width": [
-        "63",
-        0
-      ],
-      "height": [
-        "63",
-        1
-      ],
-      "length": [
-        "1221",
-        1
-      ],
-      "ref_image_size": "match",
-      "clip": [
-        "3709:15",
-        0
-      ],
-      "ref_images.ref_image_0": [
-        "1701",
-        0
-      ],
-      "ref_images.ref_image_1": [
-        "1701",
-        1
-      ],
-      "ref_images.ref_image_2": [
-        "1701",
-        2
-      ],
-      "ref_images.ref_image_3": [
-        "1701",
-        3
-      ],
-      "ref_images.ref_image_4": [
-        "1701",
-        4
-      ],
-      "ref_images.ref_image_5": [
-        "1701",
-        5
-      ],
-      "ref_images.ref_image_6": [
-        "1701",
-        6
-      ],
-      "ref_images.ref_image_7": [
-        "1701",
-        7
-      ],
-      "ref_images.ref_image_8": [
-        "1701",
-        8
-      ],
-      "ref_videos.ref_video_0": [
-        "1701",
-        9
-      ],
-      "ref_videos.ref_video_1": [
-        "1701",
-        10
-      ],
-      "ref_videos.ref_video_2": [
-        "1701",
-        11
-      ],
-      "ref_video_audios.ref_video_audio_0": [
-        "1701",
-        12
-      ],
-      "ref_video_audios.ref_video_audio_1": [
-        "1701",
-        13
-      ],
-      "ref_video_audios.ref_video_audio_2": [
-        "1701",
-        14
-      ],
-      "ref_audios.ref_audio_0": [
-        "1701",
-        15
-      ],
-      "ref_audios.ref_audio_1": [
-        "1701",
-        16
-      ],
-      "ref_audios.ref_audio_2": [
-        "1701",
-        17
-      ]
-    },
-    "class_type": "MiniMaxH3ReferenceToVideo",
-    "_meta": {
-      "title": "REFERENCE ONLY | Qwen conditioning (fast, no reference VAE)"
-    }
-  },
-  "1218": {
-    "inputs": {
-      "path": [
-        "3707:1216",
-        0
-      ]
-    },
-    "class_type": "H3ResultPreview",
-    "_meta": {
-      "title": "Original take | use this in Timeline"
-    }
-  },
-  "1221": {
-    "inputs": {
-      "sequence": "",
-      "base_folder": [
-        "60",
-        0
-      ],
-      "preview_filename": "obvpm_h3_preview",
-      "export_filename_prefix": "export",
-      "crf": 19,
-      "auto_add": false,
-      "pin_state": "",
-      "restore_groups": "[restore]",
-      "skip_restore_nodes": "[skip]",
-      "snap_cuts_to_grid": false,
-      "level_lock": false,
-      "level_lock_frames": 12,
-      "level_lock_flicker": false,
-      "crossfade": false,
-      "crossfade_frames": 0,
-      "audio_declick": false,
-      "level_lock_local": false,
-      "duration_seconds": [
-        "1704",
-        0
-      ],
-      "upscaling": false
-    },
-    "class_type": "H3Timeline",
-    "_meta": {
-      "title": "TIMELINE | original clips / TAIL / optional Relay upscale"
-    }
-  },
-  "1700": {
-    "inputs": {
-      "media_state": "[]",
-      "Open loader…": null,
-      "+ Native-output splitter": null
-    },
-    "class_type": "MiniMaxH3MediaLoader",
-    "_meta": {
-      "title": "REFERENCES | original loader"
-    }
-  },
-  "1701": {
-    "inputs": {
-      "references": [
-        "1700",
-        0
-      ]
-    },
-    "class_type": "MiniMaxH3ReferenceSplitter",
-    "_meta": {
-      "title": "Reference routing"
-    }
-  },
-  "1702": {
-    "inputs": {
-      "pictures.<Picture 1>": [
-        "1701",
-        0
-      ],
-      "pictures.<Picture 2>": [
-        "1701",
-        1
-      ],
-      "pictures.<Picture 3>": [
-        "1701",
-        2
-      ],
-      "pictures.<Picture 4>": [
-        "1701",
-        3
-      ],
-      "pictures.<Picture 5>": [
-        "1701",
-        4
-      ],
-      "pictures.<Picture 6>": [
-        "1701",
-        5
-      ],
-      "pictures.<Picture 7>": [
-        "1701",
-        6
-      ],
-      "pictures.<Picture 8>": [
-        "1701",
-        7
-      ],
-      "pictures.<Picture 9>": [
-        "1701",
-        8
-      ],
-      "videos.<Video 1>": [
-        "1701",
-        9
-      ],
-      "videos.<Video 2>": [
-        "1701",
-        10
-      ],
-      "videos.<Video 3>": [
-        "1701",
-        11
-      ],
-      "audios.<Audio 1>": [
-        "1701",
-        12
-      ],
-      "audios.<Audio 2>": [
-        "1701",
-        13
-      ],
-      "audios.<Audio 3>": [
-        "1701",
-        14
-      ],
-      "audios.<Audio 4>": [
-        "1701",
-        15
-      ],
-      "audios.<Audio 5>": [
-        "1701",
-        16
-      ],
-      "audios.<Audio 6>": [
-        "1701",
-        17
-      ]
-    },
-    "class_type": "H3PromptReferenceInputs",
-    "_meta": {
-      "title": "Prompt reference palette"
-    }
-  },
-  "1703": {
-    "inputs": {
-      "prompt": "summary: A cinematic medium shot of a lone traveler on a futuristic rooftop at dusk.\n\ndetailed_description: A stylized 2D anime scene. The traveler turns toward the camera, smiles and says <d>[English] The night is just beginning.</d> A light breeze moves their coat. Smooth camera push-in, coherent motion and stable lighting.\n\noverall_soundscape: Light wind, distant city traffic and clear dialogue.\n\nnon_diegetic_music: N/A",
-      "references": [
-        "1702",
-        0
-      ]
-    },
-    "class_type": "H3PromptIDE",
-    "_meta": {
-      "title": "PROMPT | next scene"
-    }
-  },
-  "1704": {
-    "inputs": {
-      "value": 5
-    },
-    "class_type": "PrimitiveFloat",
-    "_meta": {
-      "title": "⚙ DURATION | seconds (H3 frame grid)"
-    }
-  },
-  "3625": {
-    "inputs": {
-      "filename_prefix": "NOIRA_H3_MIXED_PIH3_TURBO_2STEP/master",
-      "format": "auto",
-      "format.codec": "auto",
-      "codec": "auto",
-      "video": [
-        "3707:3624",
-        0
-      ]
-    },
-    "class_type": "SaveVideo",
-    "_meta": {
-      "title": "SAVE | NoiraDEVIL take"
-    }
-  },
-  "3626": {
-    "inputs": {
-      "quantized_layers": "auto",
-      "adaln_port": "auto",
-      "➕ Add LoRA": null,
-      "⚖ Auto-balance strengths": null,
-      "↺ Restore manual strengths": null,
-      "model": [
-        "3709:12",
-        0
-      ]
-    },
-    "class_type": "H3PowerLoraStack",
-    "_meta": {
-      "title": "LoRAs | Power LoRA Stack (add any H3 LoRA)",
-      "aux_id": "cicalooo/ComfyUI-H3-PowerLoraStack"
-    }
-  },
-  "3711": {
-    "inputs": {
-      "value": 2
-    },
-    "class_type": "PrimitiveInt",
-    "_meta": {
-      "title": "PASS 1 | pi-H3 1.5 TURBO DWD | 2 STEPS"
-    }
-  },
-  "17011": {
-    "inputs": {
-      "bank_key": "public_pih3",
-      "store_dir": "output/NoiraDEVILNodes_public_pih3_conditioning",
-      "mode": "refresh (re-encode, overwrite)",
-      "conditioning": [
-        "797",
-        0
-      ],
-      "prompt": [
-        "1703",
-        0
-      ]
-    },
-    "class_type": "H3ConditioningBank",
-    "_meta": {
-      "title": "CONDITIONING BANK | reference + prompt"
-    }
-  },
-  "17012": {
-    "inputs": {
-      "source": [
-        "17011",
-        1
-      ]
-    },
-    "class_type": "PreviewAny",
-    "_meta": {
-      "title": "Bank status | HIT / MISS"
-    }
-  },
-  "17014": {
-    "inputs": {
-      "width": [
-        "63",
-        0
-      ],
-      "height": [
-        "63",
-        1
-      ],
-      "length": [
-        "1221",
-        1
-      ]
-    },
-    "class_type": "EmptyMiniMaxH3LatentAV",
-    "_meta": {
-      "title": "AV LATENT | resolution + duration"
-    }
-  },
-  "3709:61": {
-    "inputs": {
-      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
-    },
-    "class_type": "VAELoader",
-    "_meta": {
-      "title": "Video VAE"
-    }
-  },
-  "3709:62": {
-    "inputs": {
-      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
-    },
-    "class_type": "VAELoader",
-    "_meta": {
-      "title": "Audio VAE"
-    }
-  },
-  "3709:11": {
-    "inputs": {
-      "unet_name": "NoiraDEVIL_H3_FL2VA_Pruned_Mixed_BF16-INT8.safetensors",
-      "weight_dtype": "default"
-    },
-    "class_type": "UNETLoader",
-    "_meta": {
-      "title": "PRUNED MIXED FL2VA BF16+INT8 | NoiraDEVIL (24.3 GB)"
-    }
-  },
-  "3709:12": {
-    "inputs": {
-      "attention": "comfy kitchen attention",
-      "model": [
-        "3709:11",
-        0
-      ]
-    },
-    "class_type": "ModelAttentionBackend",
-    "_meta": {
-      "title": "SHARED ATTENTION | Comfy Kitchen"
-    }
-  },
-  "3709:15": {
-    "inputs": {
-      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-      "type": "minimax",
-      "device": "default"
-    },
-    "class_type": "CLIPLoader",
-    "_meta": {
-      "title": "SHARED CLIP | Qwen3VL 32B INT8 ConvRot"
-    }
-  },
-  "3707:13": {
-    "inputs": {
-      "shift_video": 12,
-      "shift_audio": 3,
-      "model": [
-        "3707:90001",
-        0
-      ]
-    },
-    "class_type": "MiniMaxH3SigmaShift",
-    "_meta": {
-      "title": "MiniMaxH3SigmaShift"
-    }
-  },
-  "3707:1228": {
-    "inputs": {
-      "snap_window_down_to_available": true,
-      "freeze_audio": false,
-      "masked_audio_feather": 8,
-      "audio_denoise": 0,
-      "video_vae": [
-        "3709:61",
-        0
-      ],
-      "audio_vae": [
-        "3709:62",
-        0
-      ],
-      "conditioning": [
-        "17011",
-        0
-      ],
-      "latent": [
-        "17014",
-        0
-      ],
-      "pin_specs": [
-        "1221",
-        0
-      ]
-    },
-    "class_type": "H3MCtxApplyPins",
-    "_meta": {
-      "title": "CONTINUATION | preserves the pinned ending"
-    }
-  },
-  "3707:16": {
-    "inputs": {
-      "model": [
-        "3707:90002",
-        0
-      ],
-      "conditioning": [
-        "3707:1228",
-        0
-      ]
-    },
-    "class_type": "BasicGuider",
-    "_meta": {
-      "title": "BasicGuider"
-    }
-  },
-  "3707:18": {
-    "inputs": {
-      "noise_seed": [
-        "765",
-        0
-      ]
-    },
-    "class_type": "RandomNoise",
-    "_meta": {
-      "title": "RandomNoise"
-    }
-  },
-  "3707:19": {
-    "inputs": {
-      "sampler_name": "euler"
-    },
-    "class_type": "KSamplerSelect",
-    "_meta": {
-      "title": "PASS 1 | Euler (full base)"
-    }
-  },
-  "3707:20": {
-    "inputs": {
-      "noise": [
-        "3707:18",
-        0
-      ],
-      "guider": [
-        "3707:16",
-        0
-      ],
-      "sampler": [
-        "3707:19",
-        0
-      ],
-      "sigmas": [
-        "3707:90003",
-        0
-      ],
-      "latent_image": [
-        "3707:1228",
-        1
-      ]
-    },
-    "class_type": "SamplerCustomAdvanced",
-    "_meta": {
-      "title": "Generate next take"
-    }
-  },
-  "3707:21": {
-    "inputs": {
-      "av_latent": [
-        "3707:20",
-        0
-      ]
-    },
-    "class_type": "LTXVSeparateAVLatent",
-    "_meta": {
-      "title": "LTXVSeparateAVLatent"
-    }
-  },
-  "3707:23": {
-    "inputs": {
-      "samples": [
-        "3707:21",
-        1
-      ],
-      "vae": [
-        "3709:62",
-        0
-      ]
-    },
-    "class_type": "VAEDecodeAudio",
-    "_meta": {
-      "title": "VAEDecodeAudio"
-    }
-  },
-  "3707:1216": {
-    "inputs": {
-      "base_folder": [
-        "60",
-        0
-      ],
-      "filename_prefix": "clip",
-      "crf": 16,
-      "save_conditioning": true,
-      "metadata": "",
-      "samples": [
-        "3707:20",
-        0
-      ],
-      "images": [
-        "3707:3701",
-        0
-      ],
-      "audio": [
-        "3707:23",
-        0
-      ],
-      "pins": [
-        "3707:1228",
-        2
-      ],
-      "conditioning": [
-        "3707:1228",
-        0
-      ]
-    },
-    "class_type": "H3TrimAndSaveVideoWithMCtx",
-    "_meta": {
-      "title": "SAVE ORIGINAL | continuation source"
-    }
-  },
-  "3707:3624": {
-    "inputs": {
-      "fps": 24,
-      "bit_depth": 8,
-      "color_space": "sRGB",
-      "chroma_subsampling": "auto",
-      "codec": "none",
-      "images": [
-        "3707:1216",
-        1
-      ],
-      "audio": [
-        "3707:1216",
-        2
-      ]
-    },
-    "class_type": "CreateVideo",
-    "_meta": {
-      "title": "OUTPUT | 24 fps + original audio"
-    }
-  },
-  "3707:3700": {
-    "inputs": {
-      "model_name": "raft_large_C_T_SKHT_V2-ff5fadd5.pth"
-    },
-    "class_type": "OpticalFlowLoader",
-    "_meta": {
-      "title": "RAFT model for the deflicker (built-in loader)",
-      "cnr_id": "comfy-core"
-    }
-  },
-  "3707:3701": {
-    "inputs": {
-      "strength": 0.7,
-      "direction": "bidirectional",
-      "threshold": 0.1,
-      "optical_flow": [
-        "3707:3700",
-        0
-      ],
-      "images": [
-        "3707:90004",
-        0
-      ]
-    },
-    "class_type": "VideoDeflicker",
-    "_meta": {
-      "title": "DEFLICKER PASS 1 (built-in) – Ctrl+B to bypass",
-      "cnr_id": "comfy-core"
-    }
-  },
-  "3707:90001": {
-    "inputs": {
-      "adapter_name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-      "adapter_strength": 1,
-      "model": [
-        "3626",
-        0
-      ]
-    },
-    "class_type": "Load LakonLab Adapter",
-    "_meta": {
-      "title": "pi-H3 1.5 | 2-step DWD adapter"
-    }
-  },
-  "3707:90002": {
-    "inputs": {
-      "tau": 1,
-      "start_percent": 0,
-      "end_percent": 1,
-      "min_tokens": 0,
-      "int8_qk": false,
-      "sink_conditioning": "exact_kv_and_rows",
-      "morton": false,
-      "morton_curve": "2d_frame",
-      "verbose": false,
-      "model": [
-        "3707:13",
-        0
-      ]
-    },
-    "class_type": "SolAttnPatch",
-    "_meta": {
-      "title": "Sol-Attn (Kijai, BF16)"
-    }
-  },
-  "3707:90003": {
-    "inputs": {
-      "steps": [
-        "3711",
-        0
-      ],
-      "min_raw_t": 0,
-      "max_raw_t": 0.93,
-      "final_step_size_scale": 0.6,
-      "model": [
-        "3707:90002",
-        0
-      ]
-    },
-    "class_type": "pi-Flow Scheduler",
-    "_meta": {
-      "title": "pi-Flow Scheduler | 2 steps"
-    }
-  },
-  "3707:90004": {
-    "inputs": {
-      "samples": [
-        "3707:20",
-        0
-      ]
-    },
-    "class_type": "DWD Decode",
-    "_meta": {
-      "title": "DWD Decode | video pixels, no VAE"
-    }
+  "class_type": "MuteGroupIf (obvpm)",
+  "_meta": {
+   "title": "Auto: generation mode"
   }
+ },
+ "60": {
+  "inputs": {
+   "value": "NOIRA_H3_MIXED_PIH3_TURBO_2STEP"
+  },
+  "class_type": "PrimitiveString",
+  "_meta": {
+   "title": "⚙ PROJECT | output folder name"
+  }
+ },
+ "63": {
+  "inputs": {
+   "aspect_ratio": "16:9 (Widescreen)",
+   "megapixels": 1,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "⚙ RESOLUTION | 1.0 MP (1376 × 768)"
+  }
+ },
+ "765": {
+  "inputs": {
+   "seed": 314162
+  },
+  "class_type": "SeedNode",
+  "_meta": {
+   "title": "⚙ SEED | keep fixed while comparing quality"
+  }
+ },
+ "797": {
+  "inputs": {
+   "prompt": [
+    "1703",
+    0
+   ],
+   "width": [
+    "63",
+    0
+   ],
+   "height": [
+    "63",
+    1
+   ],
+   "length": [
+    "1221",
+    1
+   ],
+   "ref_image_size": "match",
+   "clip": [
+    "3709:15",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "1701",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "1701",
+    1
+   ],
+   "ref_images.ref_image_2": [
+    "1701",
+    2
+   ],
+   "ref_images.ref_image_3": [
+    "1701",
+    3
+   ],
+   "ref_images.ref_image_4": [
+    "1701",
+    4
+   ],
+   "ref_images.ref_image_5": [
+    "1701",
+    5
+   ],
+   "ref_images.ref_image_6": [
+    "1701",
+    6
+   ],
+   "ref_images.ref_image_7": [
+    "1701",
+    7
+   ],
+   "ref_images.ref_image_8": [
+    "1701",
+    8
+   ],
+   "ref_videos.ref_video_0": [
+    "1701",
+    9
+   ],
+   "ref_videos.ref_video_1": [
+    "1701",
+    10
+   ],
+   "ref_videos.ref_video_2": [
+    "1701",
+    11
+   ],
+   "ref_video_audios.ref_video_audio_0": [
+    "1701",
+    12
+   ],
+   "ref_video_audios.ref_video_audio_1": [
+    "1701",
+    13
+   ],
+   "ref_video_audios.ref_video_audio_2": [
+    "1701",
+    14
+   ],
+   "ref_audios.ref_audio_0": [
+    "1701",
+    15
+   ],
+   "ref_audios.ref_audio_1": [
+    "1701",
+    16
+   ],
+   "ref_audios.ref_audio_2": [
+    "1701",
+    17
+   ]
+  },
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "_meta": {
+   "title": "REFERENCE ONLY | Qwen conditioning (fast, no reference VAE)"
+  }
+ },
+ "1218": {
+  "inputs": {
+   "path": [
+    "3707:1216",
+    0
+   ]
+  },
+  "class_type": "H3ResultPreview",
+  "_meta": {
+   "title": "Original take | use this in Timeline"
+  }
+ },
+ "1221": {
+  "inputs": {
+   "sequence": "",
+   "base_folder": [
+    "60",
+    0
+   ],
+   "preview_filename": "obvpm_h3_preview",
+   "export_filename_prefix": "export",
+   "crf": 19,
+   "auto_add": false,
+   "pin_state": "",
+   "restore_groups": "[restore]",
+   "skip_restore_nodes": "[skip]",
+   "snap_cuts_to_grid": false,
+   "level_lock": false,
+   "level_lock_frames": 12,
+   "level_lock_flicker": false,
+   "crossfade": false,
+   "crossfade_frames": 0,
+   "audio_declick": false,
+   "level_lock_local": false,
+   "duration_seconds": [
+    "1704",
+    0
+   ],
+   "upscaling": false
+  },
+  "class_type": "H3Timeline",
+  "_meta": {
+   "title": "TIMELINE | original clips / TAIL / optional Relay upscale"
+  }
+ },
+ "1700": {
+  "inputs": {
+   "media_state": "[]",
+   "Open loader…": null,
+   "+ Native-output splitter": null
+  },
+  "class_type": "MiniMaxH3MediaLoader",
+  "_meta": {
+   "title": "REFERENCES | original loader"
+  }
+ },
+ "1701": {
+  "inputs": {
+   "references": [
+    "1700",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ReferenceSplitter",
+  "_meta": {
+   "title": "Reference routing"
+  }
+ },
+ "1702": {
+  "inputs": {
+   "pictures.<Picture 1>": [
+    "1701",
+    0
+   ],
+   "pictures.<Picture 2>": [
+    "1701",
+    1
+   ],
+   "pictures.<Picture 3>": [
+    "1701",
+    2
+   ],
+   "pictures.<Picture 4>": [
+    "1701",
+    3
+   ],
+   "pictures.<Picture 5>": [
+    "1701",
+    4
+   ],
+   "pictures.<Picture 6>": [
+    "1701",
+    5
+   ],
+   "pictures.<Picture 7>": [
+    "1701",
+    6
+   ],
+   "pictures.<Picture 8>": [
+    "1701",
+    7
+   ],
+   "pictures.<Picture 9>": [
+    "1701",
+    8
+   ],
+   "videos.<Video 1>": [
+    "1701",
+    9
+   ],
+   "videos.<Video 2>": [
+    "1701",
+    10
+   ],
+   "videos.<Video 3>": [
+    "1701",
+    11
+   ],
+   "audios.<Audio 1>": [
+    "1701",
+    12
+   ],
+   "audios.<Audio 2>": [
+    "1701",
+    13
+   ],
+   "audios.<Audio 3>": [
+    "1701",
+    14
+   ],
+   "audios.<Audio 4>": [
+    "1701",
+    15
+   ],
+   "audios.<Audio 5>": [
+    "1701",
+    16
+   ],
+   "audios.<Audio 6>": [
+    "1701",
+    17
+   ]
+  },
+  "class_type": "H3PromptReferenceInputs",
+  "_meta": {
+   "title": "Prompt reference palette"
+  }
+ },
+ "1703": {
+  "inputs": {
+   "prompt": "summary: A cinematic medium shot of a lone traveler on a futuristic rooftop at dusk.\n\ndetailed_description: A stylized 2D anime scene. The traveler turns toward the camera, smiles and says <d>[English] The night is just beginning.</d> A light breeze moves their coat. Smooth camera push-in, coherent motion and stable lighting.\n\noverall_soundscape: Light wind, distant city traffic and clear dialogue.\n\nnon_diegetic_music: N/A",
+   "references": [
+    "1702",
+    0
+   ]
+  },
+  "class_type": "H3PromptIDE",
+  "_meta": {
+   "title": "PROMPT | next scene"
+  }
+ },
+ "1704": {
+  "inputs": {
+   "value": 5
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "⚙ DURATION | seconds (H3 frame grid)"
+  }
+ },
+ "3625": {
+  "inputs": {
+   "filename_prefix": "NOIRA_H3_MIXED_PIH3_TURBO_2STEP/master",
+   "format": "auto",
+   "format.codec": "auto",
+   "codec": "auto",
+   "video": [
+    "3707:3624",
+    0
+   ]
+  },
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "SAVE | NoiraDEVIL take"
+  }
+ },
+ "3626": {
+  "inputs": {
+   "quantized_layers": "auto",
+   "adaln_port": "auto",
+   "➕ Add LoRA": null,
+   "⚖ Auto-balance strengths": null,
+   "↺ Restore manual strengths": null,
+   "model": [
+    "3709:12",
+    0
+   ]
+  },
+  "class_type": "H3PowerLoraStack",
+  "_meta": {
+   "title": "LoRAs | Power LoRA Stack (add any H3 LoRA)",
+   "aux_id": "cicalooo/ComfyUI-H3-PowerLoraStack"
+  }
+ },
+ "3711": {
+  "inputs": {
+   "value": 2
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "PASS 1 | pi-H3 1.5 TURBO DWD | 2 STEPS"
+  }
+ },
+ "17011": {
+  "inputs": {
+   "bank_key": "public_pih3",
+   "store_dir": "output/NoiraDEVILNodes_public_pih3_conditioning",
+   "mode": "refresh (re-encode, overwrite)",
+   "conditioning": [
+    "797",
+    0
+   ],
+   "prompt": [
+    "1703",
+    0
+   ]
+  },
+  "class_type": "H3ConditioningBank",
+  "_meta": {
+   "title": "CONDITIONING BANK | reference + prompt"
+  }
+ },
+ "17012": {
+  "inputs": {
+   "source": [
+    "17011",
+    1
+   ]
+  },
+  "class_type": "PreviewAny",
+  "_meta": {
+   "title": "Bank status | HIT / MISS"
+  }
+ },
+ "17014": {
+  "inputs": {
+   "width": [
+    "63",
+    0
+   ],
+   "height": [
+    "63",
+    1
+   ],
+   "length": [
+    "1221",
+    1
+   ]
+  },
+  "class_type": "EmptyMiniMaxH3LatentAV",
+  "_meta": {
+   "title": "AV LATENT | resolution + duration"
+  }
+ },
+ "3709:61": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Video VAE"
+  }
+ },
+ "3709:62": {
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Audio VAE"
+  }
+ },
+ "3709:11": {
+  "inputs": {
+   "unet_name": "NoiraDEVIL_H3_FL2VA_Mixed_BF16-INT8.safetensors"
+  },
+  "class_type": "NoiraDEVILH3CurveLoader",
+  "_meta": {
+   "title": "MIXED FL2VA BF16+INT8 | NoiraDEVIL Curve Loader (pi-H3)"
+  }
+ },
+ "3709:12": {
+  "inputs": {
+   "attention": "comfy kitchen attention",
+   "model": [
+    "3709:11",
+    0
+   ]
+  },
+  "class_type": "ModelAttentionBackend",
+  "_meta": {
+   "title": "SHARED ATTENTION | Comfy Kitchen"
+  }
+ },
+ "3709:15": {
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "SHARED CLIP | Qwen3VL 32B INT8 ConvRot"
+  }
+ },
+ "3707:13": {
+  "inputs": {
+   "shift_video": 12,
+   "shift_audio": 3,
+   "model": [
+    "3707:90001",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3SigmaShift",
+  "_meta": {
+   "title": "MiniMaxH3SigmaShift"
+  }
+ },
+ "3707:1228": {
+  "inputs": {
+   "snap_window_down_to_available": true,
+   "freeze_audio": false,
+   "masked_audio_feather": 8,
+   "audio_denoise": 0,
+   "video_vae": [
+    "3709:61",
+    0
+   ],
+   "audio_vae": [
+    "3709:62",
+    0
+   ],
+   "conditioning": [
+    "17011",
+    0
+   ],
+   "latent": [
+    "17014",
+    0
+   ],
+   "pin_specs": [
+    "1221",
+    0
+   ]
+  },
+  "class_type": "H3MCtxApplyPins",
+  "_meta": {
+   "title": "CONTINUATION | preserves the pinned ending"
+  }
+ },
+ "3707:16": {
+  "inputs": {
+   "model": [
+    "3707:90002",
+    0
+   ],
+   "conditioning": [
+    "3707:1228",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "BasicGuider"
+  }
+ },
+ "3707:18": {
+  "inputs": {
+   "noise_seed": [
+    "765",
+    0
+   ]
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "3707:19": {
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "PASS 1 | Euler (full base)"
+  }
+ },
+ "3707:20": {
+  "inputs": {
+   "noise": [
+    "3707:18",
+    0
+   ],
+   "guider": [
+    "3707:16",
+    0
+   ],
+   "sampler": [
+    "3707:19",
+    0
+   ],
+   "sigmas": [
+    "3707:90003",
+    0
+   ],
+   "latent_image": [
+    "3707:1228",
+    1
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Generate next take"
+  }
+ },
+ "3707:21": {
+  "inputs": {
+   "av_latent": [
+    "3707:20",
+    0
+   ]
+  },
+  "class_type": "LTXVSeparateAVLatent",
+  "_meta": {
+   "title": "LTXVSeparateAVLatent"
+  }
+ },
+ "3707:23": {
+  "inputs": {
+   "samples": [
+    "3707:21",
+    1
+   ],
+   "vae": [
+    "3709:62",
+    0
+   ]
+  },
+  "class_type": "VAEDecodeAudio",
+  "_meta": {
+   "title": "VAEDecodeAudio"
+  }
+ },
+ "3707:1216": {
+  "inputs": {
+   "base_folder": [
+    "60",
+    0
+   ],
+   "filename_prefix": "clip",
+   "crf": 16,
+   "save_conditioning": true,
+   "metadata": "",
+   "samples": [
+    "3707:20",
+    0
+   ],
+   "images": [
+    "3707:3701",
+    0
+   ],
+   "audio": [
+    "3707:23",
+    0
+   ],
+   "pins": [
+    "3707:1228",
+    2
+   ],
+   "conditioning": [
+    "3707:1228",
+    0
+   ]
+  },
+  "class_type": "H3TrimAndSaveVideoWithMCtx",
+  "_meta": {
+   "title": "SAVE ORIGINAL | continuation source"
+  }
+ },
+ "3707:3624": {
+  "inputs": {
+   "fps": 24,
+   "bit_depth": 8,
+   "color_space": "sRGB",
+   "chroma_subsampling": "auto",
+   "codec": "none",
+   "images": [
+    "3707:1216",
+    1
+   ],
+   "audio": [
+    "3707:1216",
+    2
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "OUTPUT | 24 fps + original audio"
+  }
+ },
+ "3707:3700": {
+  "inputs": {
+   "model_name": "raft_large_C_T_SKHT_V2-ff5fadd5.pth"
+  },
+  "class_type": "OpticalFlowLoader",
+  "_meta": {
+   "title": "RAFT model for the deflicker (built-in loader)",
+   "cnr_id": "comfy-core"
+  }
+ },
+ "3707:3701": {
+  "inputs": {
+   "strength": 0.7,
+   "direction": "bidirectional",
+   "threshold": 0.1,
+   "optical_flow": [
+    "3707:3700",
+    0
+   ],
+   "images": [
+    "3707:90004",
+    0
+   ]
+  },
+  "class_type": "VideoDeflicker",
+  "_meta": {
+   "title": "DEFLICKER PASS 1 (built-in) – Ctrl+B to bypass",
+   "cnr_id": "comfy-core"
+  }
+ },
+ "3707:90001": {
+  "inputs": {
+   "adapter_name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+   "adapter_strength": 1,
+   "model": [
+    "3626",
+    0
+   ]
+  },
+  "class_type": "Load LakonLab Adapter",
+  "_meta": {
+   "title": "pi-H3 1.5 | 2-step DWD adapter"
+  }
+ },
+ "3707:90002": {
+  "inputs": {
+   "tau": 1,
+   "start_percent": 0,
+   "end_percent": 1,
+   "min_tokens": 0,
+   "int8_qk": false,
+   "sink_conditioning": "exact_kv_and_rows",
+   "morton": false,
+   "morton_curve": "2d_frame",
+   "verbose": false,
+   "model": [
+    "3707:13",
+    0
+   ]
+  },
+  "class_type": "SolAttnPatch",
+  "_meta": {
+   "title": "Sol-Attn (Kijai, BF16)"
+  }
+ },
+ "3707:90003": {
+  "inputs": {
+   "steps": [
+    "3711",
+    0
+   ],
+   "min_raw_t": 0,
+   "max_raw_t": 0.93,
+   "final_step_size_scale": 0.6,
+   "model": [
+    "3707:90002",
+    0
+   ]
+  },
+  "class_type": "pi-Flow Scheduler",
+  "_meta": {
+   "title": "pi-Flow Scheduler | 2 steps"
+  }
+ },
+ "3707:90004": {
+  "inputs": {
+   "samples": [
+    "3707:20",
+    0
+   ]
+  },
+  "class_type": "DWD Decode",
+  "_meta": {
+   "title": "DWD Decode | video pixels, no VAE"
+  }
+ }
 }
