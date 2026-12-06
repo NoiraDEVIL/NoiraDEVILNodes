@@ -44,14 +44,24 @@ LOG = logging.getLogger("NoiraDEVILNodes")
 _DT = {"F32": torch.float32, "F16": torch.float16, "BF16": torch.bfloat16}
 
 
+def _prefix(keys):
+    for p in ("model.diffusion_model.", "diffusion_model.", "model."):
+        if any(k.startswith(p + "blocks.") for k in keys):
+            return p
+    return ""
+
+
 class _Reader:
     """Reads single tensors with plain file reads (no mmap of the whole file)."""
 
     def __init__(self, path):
         self.f = open(path, "rb")
         n = struct.unpack("<Q", self.f.read(8))[0]
-        self.header = json.loads(self.f.read(n))
+        header = json.loads(self.f.read(n))
         self.base = 8 + n
+        # some checkpoints store keys as model.diffusion_model.blocks... ; work with bare names
+        self.prefix = _prefix(header)
+        self.header = {k[len(self.prefix):]: v for k, v in header.items() if k.startswith(self.prefix)}
 
     def get(self, key):
         e = self.header[key]
@@ -108,8 +118,6 @@ def build_curve_tensors(path):
     table = _load_table()
     r = _Reader(path)
     try:
-        if "adaln_t_table" in r.header:
-            raise RuntimeError("NoiraDEVIL Curve Loader: this checkpoint is already in curve form; use Load Diffusion Model")
         missing = [k for k in TE_KEYS if k not in r.header]
         if missing:
             raise RuntimeError(f"NoiraDEVIL Curve Loader: no time embedder in this checkpoint ({missing[0]})")
@@ -141,9 +149,36 @@ def build_curve_tensors(path):
     return out
 
 
+def _curve_form_trunk(path):
+    """None for a dense checkpoint; for one already in curve form, whether its table is the FL2VA one."""
+    r = _Reader(path)
+    try:
+        if "adaln_t_table" not in r.header:
+            return None
+        t = r.get("adaln_t_table").to(torch.float32).contiguous()
+        return "fl2va" if hashlib.sha256(t.numpy().tobytes()).hexdigest() == TABLE_SHA else "other"
+    finally:
+        r.close()
+
+
 def load_curve_model(path, model_options={}):
+    trunk = _curve_form_trunk(path)
+    if trunk is not None:
+        # pruned / curve-form checkpoints already have what pi-H3 needs: load them unchanged
+        if trunk != "fl2va":
+            LOG.warning("NoiraDEVIL Curve Loader: %s uses a different AdaLN curve table than MiniMax H3 FL2VA "
+                        "(for example a Ref2VA model). It loads, but pi-H3 adapters were trained on FL2VA "
+                        "and may give broken results with it.", os.path.basename(path))
+        else:
+            LOG.info("NoiraDEVIL Curve Loader: %s is already in curve form; loading it unchanged",
+                     os.path.basename(path))
+        model = comfy.sd.load_diffusion_model(path, model_options=model_options)
+        return model
     curve = build_curve_tensors(path)
     sd, metadata = comfy.utils.load_torch_file(path, return_metadata=True)
+    p = _prefix(sd.keys())
+    if p:
+        sd = {k[len(p):]: v for k, v in sd.items() if k.startswith(p)}
     for k in list(sd.keys()):
         if k.startswith("time_embedder.") or (k in curve):
             del sd[k]
@@ -163,7 +198,7 @@ class NoiraDEVILH3CurveLoader:
     def INPUT_TYPES(cls):
         return {"required": {
             "unet_name": (folder_paths.get_filename_list("diffusion_models"),
-                          {"tooltip": "Full (dense AdaLN) MiniMax H3 FL2VA checkpoint, e.g. NoiraDEVIL Mixed."}),
+                          {"tooltip": "MiniMax H3 checkpoint. Full (dense AdaLN) FL2VA files such as NoiraDEVIL Mixed are converted; pruned (curve-form) files load unchanged."}),
         }}
 
     RETURN_TYPES = ("MODEL",)
