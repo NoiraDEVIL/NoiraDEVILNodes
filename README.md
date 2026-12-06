@@ -14,6 +14,10 @@
 
 The native 32B workflow has completed text-to-video and reference-to-video runs on an RTX 4070 Ti SUPER with 16 GB VRAM and 32 GB system RAM. The package is a release candidate for a pinned ComfyUI stack. The optional Plato’s Key 9B workflow is experimental.
 
+## Quick install
+
+On ComfyUI portable, put [NoiraDEVIL_INSTALL.cmd](NoiraDEVIL_INSTALL.cmd) in your `ComfyUI_windows_portable` folder and double-click it: it installs the nodes, every node pack the workflows need, Triton and (if you want) the models, then tests that ComfyUI loads them. [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) only checks, [NoiraDEVIL_START.cmd](NoiraDEVIL_START.cmd) starts ComfyUI with the tested flags. Details in [INSTALL](INSTALL.md#quick-install-comfyui-portable).
+
 ## What's new: the NoiraDEVIL Mixed model
 
 NoiraDEVILNodes now ships with its own checkpoint: **NoiraDEVIL Mixed**, a MiniMax H3 FL2VA model that keeps the most sensitive layers in BF16 and the rest in INT8. It is available on [Hugging Face: NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed).

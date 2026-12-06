@@ -67,6 +67,15 @@
     "custom_nodes/H3-Optimizations/h3_optimizations/memory/linear.py": "6467163a5ea7ce269f152a7fdeaa26f7711be80b1cb4feed7727dfdc0ff4a4ba",
     "custom_nodes/H3-Optimizations/h3_optimizations/memory/chunks.py": "ace55d248ffaff180b0063322e1290001b35da148084c637496d340232447009"
   },
+  "also_reviewed_sha256": {
+    "nodes.py": [
+      "9d28b6c19328794c4692a8b33ea93d3e4d712ad40be23923322d413a49ae4d72"
+    ],
+    "comfy/model_management.py": [
+      "83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc"
+    ]
+  },
+  "also_reviewed_note": "ComfyUI 5df1b045e: accepted by the V74, V75 and V105 source checks",
   "model_bytes": 66280487368,
   "model_header_sha256": "dab9c152ce00a530290a4fff74eb7272bdd88e5925a472a13b5fa8609995faa2",
   "launch_flags": [
@@ -115,7 +124,8 @@
         "url": "https://github.com/Lakonik/ComfyUI-piFlow.git",
         "observed_package_version": "1.4.2",
         "nodes": "Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode",
-        "workflow": "turbo only"
+        "workflow": "turbo only",
+        "commit": "7fc5c0e15a63edae30de1519a0ecdf52a24bfc68"
       },
       {
         "directory": "ComfyUI-SolAttn_triton",
@@ -125,6 +135,6 @@
         "workflow": "turbo only; needs Triton (triton-windows)"
       }
     ],
-    "status": "tested on the RTX 4070 Ti SUPER 16 GB / 32 GB RAM workstation; not installed by setup_dependencies.py"
+    "status": "tested on the RTX 4070 Ti SUPER 16 GB / 32 GB RAM workstation; installed by NoiraDEVIL_INSTALL.cmd, not by setup_dependencies.py"
   }
 }

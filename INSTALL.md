@@ -2,6 +2,16 @@
 
 Use a **separate ComfyUI installation** for the pinned V105 stack. The dependency helper checks source revisions, runtime versions and model files against [the tested configuration](compatibility.json).
 
+## Quick install (ComfyUI portable)
+
+1. Download [NoiraDEVIL_INSTALL.cmd](NoiraDEVIL_INSTALL.cmd), [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) and [NoiraDEVIL_START.cmd](NoiraDEVIL_START.cmd) into your `ComfyUI_windows_portable` folder (the one with `python_embeded` and `ComfyUI`).
+2. Close ComfyUI and double-click **NoiraDEVIL_INSTALL.cmd**. It installs NoiraDEVILNodes and the node packs at their tested commits, `psutil`, `av`, Triton and `Python.h` if they are missing, offers to download the models for the workflow you choose (with resume), and then loads ComfyUI once to test every node pack. Git is used when installed; without it the packs are downloaded as zip files. Existing node folders, Torch, CUDA and ComfyUI itself are never changed.
+3. Start ComfyUI with **NoiraDEVIL_START.cmd** (the tested launch flags) and drag a workflow from `custom_nodes/NoiraDEVILNodes/workflows` onto the canvas.
+
+**NoiraDEVIL_CHECK.cmd** changes nothing: it lists what is missing or broken, including GPU, RAM, page file and whether your ComfyUI version is one the accelerated paths accept. The same files also work when started from `custom_nodes\NoiraDEVILNodes`.
+
+For a manual or non-portable install, follow the steps below.
+
 ## Prerequisites
 
 - Windows 11 x64, NVIDIA CUDA. Only the RTX 4070 Ti SUPER 16 GB / 32 GB system RAM configuration was benchmarked.
