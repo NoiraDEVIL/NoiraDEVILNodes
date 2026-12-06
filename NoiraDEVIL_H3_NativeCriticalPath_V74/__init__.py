@@ -43,6 +43,11 @@ EXPECTED = {
     mb: 'cf1fdb9e7daca838bcb807e0e3b00915cb98fc6503e9a12643677c596cf6bee5',
     pe: '382cbc42957b8523bea1196be04b1d97491c3b5a8da60b3e8fa894c2222f5de6',
 }
+# Also reviewed: ComfyUI 891844365 (Preserve active dynamic models during nested loads).
+# It moves the end-of-prompt reset of dynamic_pins['active'] from reset_cast_buffers
+# to execution.py and keeps active models loaded during nested loads; the pin state
+# seen while sampling is unchanged.
+ALSO_REVIEWED = {mm: frozenset({'83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc'})}
 H3_MEMORY = {
     'h3_optimizations.memory.forward': '74e4766d1694d0e5d41e3e1002d032921abcdbe8397dc972dd82b6ae820974b2',
     'h3_optimizations.memory.linear': '6467163a5ea7ce269f152a7fdeaa26f7711be80b1cb4feed7727dfdc0ff4a4ba',
@@ -111,9 +116,10 @@ class Audit:
                 raise RuntimeError('H3 memory module not loaded: ' + name)
             expected[module] = digest
         for module, digest in expected.items():
-            if sha(module.__file__) != digest:
+            live = sha(module.__file__)
+            if live != digest and live not in ALSO_REVIEWED.get(module, ()):
                 raise RuntimeError('source changed: ' + module.__name__)
-            self.verified[module.__name__] = digest
+            self.verified[module.__name__] = live
         v4_dir = Path(__file__).resolve().parent.parent/'NoiraDEVIL_H3_HyperDriveV4'
         for name, digest in V4_FILES.items():
             if sha(v4_dir/name) != digest:

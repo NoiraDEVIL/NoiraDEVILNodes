@@ -44,7 +44,12 @@ ROOT = Path(h3.__file__).resolve().parents[3]
 CKPT = ROOT/'models'/'diffusion_models'/NAME
 LOCK = threading.Lock()
 PROVENANCE = weakref.WeakKeyDictionary()
-V74_SHA = 'cf8c6b12a4e83452e0929d0b30af5d5031207acc90912efd226f09b40e7a7e2a'
+V74_SHA = 'fc0efa93ca4e56a72762b0faab808a680a9a09f6bd80955848f4ceee6e496384'
+# nodes.py also reviewed at ComfyUI 5df1b045e: only the 'ImageBlur' display name was removed.
+LOADER_ALSO_REVIEWED = {nodes: frozenset({'9d28b6c19328794c4692a8b33ea93d3e4d712ad40be23923322d413a49ae4d72'})}
+# cast_to_gathered calls read_tensor_file_slice_into on line 1627 of the reviewed
+# model_management.py and on line 1630 after ComfyUI 891844365 (3 lines added above it).
+GATHER_READ_LINES = frozenset({1627, 1630})
 LOADER_HASHES = {
     nodes:'f44a78e50d4df15b676af62a88cdd7015df4702fcad1ae1ffa7a47be25021b59',
     utils:'9a37b484d66f03a2f33e7c4bf1d6a38d6944a77cf09b6b8b149a26c179d69abd',
@@ -75,7 +80,8 @@ def v74_module():
 def check_loader():
     v74 = v74_module()
     for mod,digest in LOADER_HASHES.items():
-        need(hashlib.sha256(Path(mod.__file__).read_bytes()).hexdigest()==digest,
+        live=hashlib.sha256(Path(mod.__file__).read_bytes()).hexdigest()
+        need(live==digest or live in LOADER_ALSO_REVIEWED.get(mod,()),
              'reviewed loader source changed: '+mod.__name__)
     for fn,mod,sig in (
         (nodes.UNETLoader.load_unet,nodes,('self','unet_name','weight_dtype')),
@@ -607,7 +613,7 @@ class Session:
 
         def read(tensor,destination,stream=None,destination2=None):
             caller=sys._getframe(1)
-            if self.active_group is None or caller.f_code!=base.gather_code or caller.f_lineno!=1627:
+            if self.active_group is None or caller.f_code!=base.gather_code or caller.f_lineno not in GATHER_READ_LINES:
                 return old_read(tensor,destination,stream=stream,destination2=destination2)
             self.owner_check()
             group=self.prov['groups'][self.active_group]
@@ -689,7 +695,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         need(len(v75)==1 and hasattr(v75[0],'__self__'),'one V75 retirement wrapper required')
         owner=v75[0].__self__
         source=Path(v75[0].__func__.__code__.co_filename).resolve()
-        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='6b3e37c8ef12c2710b2f401ee904754a29f346760f9d67573049e81ca612363f' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
+        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='c694a7ea77f6c03fc215ce424bfcd3c768aed26f0876aacd143b063b8d109d34' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
         session=Session(diffusion,directory,owner)
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)

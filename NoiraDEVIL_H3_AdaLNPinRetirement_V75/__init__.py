@@ -62,6 +62,17 @@ def codes(code):
             yield from codes(value)
 
 
+# Also reviewed: ComfyUI 891844365 (Preserve active dynamic models during nested loads).
+# It moves the end-of-prompt reset of dynamic_pins['active'] from reset_cast_buffers
+# to execution.py and keeps active models loaded during nested loads; the pin state
+# seen while sampling is unchanged.
+ALSO_REVIEWED = {'comfy/model_management.py': frozenset({'83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc'})}
+
+
+def ok_source(path, digest):
+    return digest == EXPECTED[path] or digest in ALSO_REVIEWED.get(path, ())
+
+
 def reviewed(fn, path, qualname):
     fn = getattr(fn, '__func__', fn)
     need(isinstance(fn, types.FunctionType) and fn.__qualname__ == qualname,
@@ -69,7 +80,7 @@ def reviewed(fn, path, qualname):
     src = ROOT/path
     need(Path(fn.__code__.co_filename).resolve() == src.resolve(), 'Foreign code path: '+qualname)
     raw = src.read_bytes()
-    need(hashlib.sha256(raw).hexdigest() == EXPECTED[path], 'Source changed: '+path)
+    need(ok_source(path, hashlib.sha256(raw).hexdigest()), 'Source changed: '+path)
     code = compile(raw, fn.__code__.co_filename, 'exec', dont_inherit=True, optimize=sys.flags.optimize)
     need(any(c == fn.__code__ for c in codes(code)), 'Live code differs: '+qualname)
     return fn.__code__
@@ -111,7 +122,7 @@ class Session:
 
     def guard(self):
         for path,digest in EXPECTED.items():
-            need(hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,'Source changed: '+path)
+            need(ok_source(path, hashlib.sha256((ROOT/path).read_bytes()).hexdigest()),'Source changed: '+path)
         reviewed(self.v4.outer,V4+'__init__.py','Session.outer')
         reviewed(self.v4.diffusion,V4+'__init__.py','Session.diffusion')
         self.get_code = reviewed(self.cache.get,V4+'adaln_cache.py','AdaLNCache.get')
