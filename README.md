@@ -4,6 +4,7 @@
   <a href="#demonstrations">Watch demos</a> ·
   <a href="INSTALL.md">Install</a> ·
   <a href="#workflows">Workflows</a> ·
+  <a href="https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed">Our model on Hugging Face</a> ·
   <a href="VALIDATION.md">Benchmarks</a> ·
   <a href="CREDITS.md">Credits</a> ·
   <a href="LICENSE">GPL-3.0</a>
@@ -12,6 +13,18 @@
 **NoiraDEVILNodes** is a set of ComfyUI custom nodes for generating MiniMax H3 video with audio on a local Windows workstation. HyperDrive V105 runs the original 66.28 GB FL2VA BF16 diffusion checkpoint. It stages weights in host memory and reuses intermediate results on selected steps of the 50-interval Euler schedule.
 
 The native 32B workflow has completed text-to-video and reference-to-video runs on an RTX 4070 Ti SUPER with 16 GB VRAM and 32 GB system RAM. The package is a release candidate for a pinned ComfyUI stack. The optional Plato’s Key 9B workflow is experimental.
+
+## What's new: the NoiraDEVIL Mixed model
+
+NoiraDEVILNodes now ships with its own checkpoint: **NoiraDEVIL Mixed**, a MiniMax H3 FL2VA model that keeps the most sensitive layers in BF16 and the rest in INT8. It is available on [Hugging Face: NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed).
+
+- **NoiraDEVIL Mixed (50.3 GB).** Close to the original BF16 model and about 1.5 times faster on a 16 GB GPU: 6 to 7 minutes instead of about 9 minutes 15 seconds for a 5-second clip with audio.
+- **NoiraDEVIL Pruned Mixed (24.3 GB).** Half the size, with the same BF16 layers. It runs the **pi-H3 turbo** workflow: 2 steps, no video VAE decode, about 2 minutes per clip.
+- **New node: NoiraDEVILNodes | Cache V4 Curve.** The V4 residual cache now works with mixed BF16/INT8 and pruned checkpoints. It saves its AdaLN schedule table to disk, so later runs start faster.
+- **Any LoRA.** Both new workflows include the H3 Power LoRA Stack.
+- **Build it yourself.** [tools/make_mixed_fl2va.py](tools/make_mixed_fl2va.py) builds both files from the official Comfy-Org weights in about two minutes.
+
+Details, measurements and limits are in [NoiraDEVIL Mixed BF16 + INT8 model](#noiradevil-mixed-bf16--int8-model). Setup steps are in [INSTALL.md](INSTALL.md#noiradevil-mixed-and-pi-h3-turbo-workflows).
 
 ## Demonstrations
 
