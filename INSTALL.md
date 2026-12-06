@@ -88,6 +88,10 @@ cd models\diffusion_models
 
 Extra node packs, installed manually (`setup_dependencies.py` does not install them): [ComfyUI-H3-PowerLoraStack](https://github.com/cicalooo/ComfyUI-H3-PowerLoraStack) for both workflows; [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) v1.4.2 and [ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton) (needs [triton-windows](https://github.com/woct0rdho/triton-windows)) for the turbo workflow. The tested revisions are listed under `optional_mixed_and_turbo` in [compatibility.json](compatibility.json). After the first run, the Cache V4 Curve node stores its AdaLN schedule table (about 1 GB) in `NoiraDEVIL_H3_HyperDriveV4Curve/adaln_store/` and reuses it on later runs with the same schedule. The turbo workflow loads the same file with the **NoiraDEVILNodes | Curve Loader** node; its first load converts the AdaLN in about 30 seconds and stores the result (about 85 MB) in `NoiraDEVIL_H3_CurveLoader/curve_store/`.
 
+### RTX 30 series and smaller GPUs
+
+The mixed and turbo workflows need an NVIDIA GPU with compute capability 8.0 or newer (RTX 30, RTX 40 or RTX 50). They use no FP8. With 32 GB of system RAM, set the Windows page file to at least 32 GB on an SSD, because the weights and the Qwen3-VL 32B text encoder are streamed through RAM. The turbo workflow completed at full resolution with only 6.4 GB of free VRAM in a test that held the rest of the GPU memory (see [README](README.md#rtx-30-series-and-smaller-gpus)). If a run stops with an out-of-memory error, lower the megapixels on the RESOLUTION node or shorten the clip.
+
 ## Troubleshooting
 
 - Missing nodes: run the dependency helper, check pinned revisions/upstream requirements, restart ComfyUI and reload the UI workflow.

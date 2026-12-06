@@ -140,6 +140,19 @@ The pi-H3 adapters need the curve AdaLN form that pruned checkpoints use. The **
 
 The mixed model is not bit-identical to BF16. The same seed and prompt give a closely related take of the same scene, not the same pixels. Against the BF16 render of the rooftop scene it reached SSIM 0.78, compared with 0.75 for the full INT8 file and 0.73 for the pruned INT8 file. On a fast action scene its per-frame sharpness matched BF16 within 1 %. The 2-step pi-H3 version is the fastest option and works well for calm shots; with very fast motion, such as jumps, it shows motion smear, and the 50-step workflow stays clearly cleaner. The mixed checkpoint is deterministic: two runs with the same inputs produced identical video and audio latents.
 
+### RTX 30 series and smaller GPUs
+
+The mixed and turbo workflows do not depend on RTX 40 features. They use no FP8. The INT8 ConvRot and BF16 kernels need compute capability 8.0 (Ampere), and the Sol-Attn kernels use the same Triton pointer path on RTX 30 and RTX 40 cards. An RTX 3060 (sm_86) is therefore supported.
+
+ComfyUI streams the model weights from system RAM, so the GPU does not need to hold the 50 GB file. To check the VRAM needs, the pi-H3 turbo workflow ran on the test workstation while a second process held part of the GPU memory:
+
+| Free VRAM when the run started | Similar to | Resolution | Result |
+| --- | --- | --- | --- |
+| 10.5 GB | RTX 3060 12 GB | 1376 × 768, 124 frames | completed, normal output |
+| 6.4 GB | RTX 3060 8 GB | 1376 × 768, 124 frames | completed, normal output |
+
+These runs used the RTX 4070 Ti SUPER, so they show that the workflow fits in that memory, not how fast an RTX 3060 is. An RTX 3060 has roughly a third of the compute, so expect several minutes per turbo clip rather than about 1.5 minutes; this was not measured on a real RTX 3060. System RAM matters more than VRAM: use at least 32 GB of RAM and a large page file on an SSD.
+
 Both new workflows include an **H3 Power LoRA Stack** node for any H3 LoRA. Active LoRAs with the V4 cache were not benchmarked.
 
 ## Workflows
