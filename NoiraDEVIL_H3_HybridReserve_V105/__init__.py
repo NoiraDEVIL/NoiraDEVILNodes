@@ -26,6 +26,7 @@ import comfy.memory_management as mem
 import comfy.model_prefetch as pf
 import comfy.patcher_extension as pe
 import comfy.ldm.minimax.model as h3
+from .. import NoiraDEVIL_banner as _banner
 
 from .ring import (Ring, LockedFile, identity, plan, staging_groups, need, ALIGN, HOST_LIMIT, QUARANTINE)
 
@@ -361,7 +362,7 @@ class Session:
             need(self.prov is not None,'use V105 stock-provenance loader for this model')
             need(identity(self.prov['path'])==self.prov['identity'],'loaded checkpoint generation changed')
             self.v74 = check_loader()
-            LOG.info("\n============================================================\nLet's make open-source models leave closed-source models in the dust.\n                              - NoiraDEVIL\n============================================================")
+            _banner.show()
             result = executor(*args,**kwargs)
             need(self.calls>=2 and self.ring is not None and self.ring.counts['copies']>0 and self.native_counts['staged_direct_calls']==self.ring.counts['copies'] and self.native_counts['staged_direct_bytes']==self.ring.counts['copied_bytes'] and self.native_counts['file_calls']>0 and self.admission.denied>0 and self.native_counts['denied_direct_calls']==self.admission.denied and self.native_counts['denied_direct_bytes']==self.admission.denied_bytes,
                  'native admission/direct-file activation not witnessed')
@@ -693,6 +694,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)
         result.add_wrapper_with_key(pe.WrappersMP.APPLY_MODEL,KEY,session.apply)
+        _banner.attach(result)
         return (result,)
 
 

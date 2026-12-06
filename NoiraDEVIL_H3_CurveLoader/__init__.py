@@ -31,6 +31,8 @@ import comfy.sd
 import comfy.utils
 import folder_paths
 
+from .. import NoiraDEVIL_banner as _banner
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE_PATH = os.path.join(HERE, "fl2va_adaln_t_table.safetensors")
 TABLE_SHA = "ac8727cdec52137c73878d004de5bd2a0e19227e8311e29ab3b68f328310e34e"
@@ -172,4 +174,4 @@ class NoiraDEVILH3CurveLoader:
 
     def load(self, unet_name):
         path = folder_paths.get_full_path_or_raise("diffusion_models", unet_name)
-        return (load_curve_model(path),)
+        return (_banner.attach(load_curve_model(path)),)

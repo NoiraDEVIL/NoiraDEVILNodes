@@ -10,6 +10,7 @@ import comfy.model_prefetch
 import comfy.patcher_extension
 import comfy.ldm.minimax.model as h3
 from .cache_core import embedding_key, modulation_rows, swap_projections
+from .. import NoiraDEVIL_banner as _banner
 
 LOG=logging.getLogger("NoiraDEVIL.H3.ExactAdaLN")
 EXPECTED="16a9e6ed7a55e03492cdaef7c83eec395ac02b3fb9a64182565e0d036e570c1e"
@@ -160,6 +161,7 @@ class NoiraDEVILExactAdaLN:
         state=SampleState(cache_mib,verify_each_block)
         result.add_wrapper_with_key(comfy.patcher_extension.WrappersMP.OUTER_SAMPLE,KEY,state.outer)
         result.add_wrapper_with_key(comfy.patcher_extension.WrappersMP.DIFFUSION_MODEL,KEY,state.diffusion)
+        _banner.attach(result)
         return (result,)
 
 NODE_CLASS_MAPPINGS={"NoiraDEVILH3ExactAdaLN":NoiraDEVILExactAdaLN}

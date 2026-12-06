@@ -25,6 +25,7 @@ import comfy.pinned_memory as pm
 import comfy.ops as ops
 import comfy.memory_management as mem
 import folder_paths
+from .. import NoiraDEVIL_banner as _banner
 
 KEY = 'noiradevil_h3_adaln_pin_retirement_v75'
 V4_KEY = 'noiradevil_h3_hyperdrive_v4'
@@ -286,6 +287,7 @@ class NoiraDEVILH3AdaLNPinRetirementV75:
         session=Session(model.model,diffusion,outer[0].__self__,mode,directory)
         clone=model.clone()
         clone.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)
+        _banner.attach(clone)
         return (clone,)
 
 
