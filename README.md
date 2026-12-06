@@ -155,7 +155,7 @@ These runs used the RTX 4070 Ti SUPER, so they show that the workflow fits in th
 
 The turbo workflow needs **Triton** (`triton-windows`). On ComfyUI portable, Triton also needs `Python.h` and `python3XX.lib`, which the embedded Python does not include; if the console shows `include file 'Python.h' not found`, run [tools/fix_triton_python.bat](tools/fix_triton_python.bat). See [INSTALL](INSTALL.md#triton-needed-by-the-turbo-workflow) for everything the workflows need.
 
-Both new workflows include an **H3 Power LoRA Stack** node for any H3 LoRA. Active LoRAs with the V4 cache were not benchmarked. The BF16 + V105 workflow has its own optional style LoRA node; see [INSTALL](INSTALL.md).
+Both new workflows include an **H3 Power LoRA Stack** node for any H3 LoRA. Active LoRAs with the V4 cache were not benchmarked. The BF16 + V105 workflow has one too; keep `quantized_layers` = `auto` (see [INSTALL](INSTALL.md)).
 
 ## Workflows
 
@@ -165,7 +165,7 @@ Start with the [installation guide](INSTALL.md) to set up a separate ComfyUI env
 | --- | --- | --- |
 | [NoiraDEVIL Mixed, 50 steps](workflows/NoiraDEVILNodes_Mixed_50step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_50step_api.json)) | Qwen3VL 32B INT8 ConvRot | NoiraDEVIL Mixed BF16 + INT8 checkpoint, Cache V4 Curve and Power LoRA Stack. Close to BF16, about 1.5 times faster on the test machine. |
 | [NoiraDEVIL Mixed + pi-H3 turbo, 2 steps](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step.json) ([API JSON](workflows/NoiraDEVILNodes_Mixed_piH3_Turbo_2step_api.json)) | Qwen3VL 32B INT8 ConvRot | NoiraDEVIL Mixed through the Curve Loader, with the pi-H3 1.5 2-step DWD adapter, no video VAE decode, Kijai Sol-Attn and Power LoRA Stack. About 2 minutes. |
-| [Original BF16 + V105](workflows/NoiraDEVILNodes_V105_098_bf16.json) ([API JSON](workflows/NoiraDEVILNodes_V105_098_bf16_api.json)) | Qwen3VL 32B INT8 ConvRot | Full BF16 diffusion weights, V4 cache, integrated AdaLN, V75 retirement and V105 staging. Optional style LoRA node (bypassed by default): any H3 LoRA, merged at runtime. |
+| [Original BF16 + V105](workflows/NoiraDEVILNodes_V105_098_bf16.json) ([API JSON](workflows/NoiraDEVILNodes_V105_098_bf16_api.json)) | Qwen3VL 32B INT8 ConvRot | Full BF16 diffusion weights, V4 cache, integrated AdaLN, V75 retirement and V105 staging. Power LoRA Stack for any H3 LoRAs, merged at runtime (`quantized_layers` = `auto`). |
 | [Full INT8 ConvRot + V4](workflows/NoiraDEVILNodes_V4_098_int8.json) ([API JSON](workflows/NoiraDEVILNodes_V4_098_int8_api.json)) | Qwen3VL 32B INT8 ConvRot | Stock diffusion loader, V4 residual cache with native AdaLN fallback, no BF16-only staging or retirement. Tested execution path; experimental public template. |
 | [Native 32B (original layout)](workflows/NoiraDEVILNodes_V105_098_native.json) | Qwen3VL 32B INT8 ConvRot | Existing V105 workflow retained. |
 | [Plato’s Key 9B](workflows/NoiraDEVILNodes_V105_098_pk9b.json) | Qwen3.5 9B INT8 ConvRot with a vision adapter | Alternative conditioning experiment. Requires the optional encoder pack and its own conditioning bank. |

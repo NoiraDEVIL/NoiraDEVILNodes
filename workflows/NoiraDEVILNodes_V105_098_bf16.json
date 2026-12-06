@@ -1466,7 +1466,7 @@
         }
       },
       "widgets_values": [
-        "### Original BF16 + V105\nFresh conditioning by default. Change the prompt or add your own reference. Keyframe/mask continuation is not qualified. Original full BF16 weights; V105 read-ahead and integrated exact AdaLN.\n\nStyle LoRA: the STYLE LORA node above the loaders is bypassed by default. Select it, press Ctrl+B, pick any H3 LoRA and set its strength. Use LoraLoaderModelOnly (or H3 Power LoRA Stack with quantized_layers = auto); branch mode loses most of the LoRA. LoRAs on adaln_proj are not supported by V105."
+        "### Original BF16 + V105\nFresh conditioning by default. Change the prompt or add your own reference. Keyframe/mask continuation is not qualified. Original full BF16 weights; V105 read-ahead and integrated exact AdaLN.\n\nLoRAs: add any H3 LoRAs in the Power LoRA Stack above the loaders (empty = no LoRA). Keep quantized_layers = auto so the LoRAs are merged; branch mode loses most of the LoRA. LoRAs on adaln_proj are not supported by V105."
       ],
       "widgets_values_named": {
         "text": "### Original BF16 + V105\nFresh conditioning by default. Change the prompt or add your own reference. Keyframe/mask continuation is not qualified. Original full BF16 weights; V105 read-ahead and integrated exact AdaLN."
@@ -1624,24 +1624,36 @@
     },
     {
       "id": 83003,
-      "type": "LoraLoaderModelOnly",
+      "type": "H3PowerLoraStack",
       "pos": [
         1480,
-        -100
+        -300
       ],
       "size": [
         480,
-        82
+        246
       ],
       "flags": {},
       "order": 0,
-      "mode": 4,
-      "title": "STYLE LORA (optional) | enable with Ctrl+B, pick any LoRA",
+      "mode": 0,
       "inputs": [
         {
           "name": "model",
+          "shape": 7,
           "type": "MODEL",
           "link": 7
+        },
+        {
+          "name": "adaln_modality",
+          "shape": 7,
+          "type": "H3_MODALITY",
+          "link": null
+        },
+        {
+          "name": "schedule",
+          "shape": 7,
+          "type": "H3_SCHEDULE",
+          "link": null
         }
       ],
       "outputs": [
@@ -1651,15 +1663,30 @@
           "links": [
             111
           ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
         }
       ],
+      "title": "LoRAs | Power LoRA Stack (add any H3 LoRA, keep quantized_layers = auto)",
       "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
+        "Image Studio": "MiniMax H3",
+        "Node name for S&R": "H3PowerLoraStack",
+        "aux_id": "cicalooo/ComfyUI-H3-PowerLoraStack",
+        "h3Rows": []
       },
       "widgets_values": [
-        "your_style_lora.safetensors",
-        1.0
-      ]
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "quantized_layers": "auto",
+        "adaln_port": "auto"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     }
   ],
   "links": [
