@@ -153,6 +153,8 @@ ComfyUI streams the model weights from system RAM, so the GPU does not need to h
 
 These runs used the RTX 4070 Ti SUPER, so they show that the workflow fits in that memory, not how fast an RTX 3060 is. An RTX 3060 has roughly a third of the compute, so expect several minutes per turbo clip rather than about 1.5 minutes; this was not measured on a real RTX 3060. System RAM matters more than VRAM: use at least 32 GB of RAM and a large page file on an SSD.
 
+The turbo workflow needs **Triton** (`triton-windows`). On ComfyUI portable, Triton also needs `Python.h` and `python3XX.lib`, which the embedded Python does not include; if the console shows `include file 'Python.h' not found`, run [tools/fix_triton_python.bat](tools/fix_triton_python.bat). See [INSTALL](INSTALL.md#triton-needed-by-the-turbo-workflow) for everything the workflows need.
+
 Both new workflows include an **H3 Power LoRA Stack** node for any H3 LoRA. Active LoRAs with the V4 cache were not benchmarked.
 
 ## Workflows
