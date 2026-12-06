@@ -2341,7 +2341,7 @@
         "state": {
           "lastGroupId": 7,
           "lastNodeId": 83002,
-          "lastLinkId": 111,
+          "lastLinkId": 112,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -3252,14 +3252,14 @@
             ],
             "title": "SAVE ORIGINAL | continuation source",
             "widgets_values": [
-              "APC_H3_V91_MANUAL_50STEP",
+              "NOIRA_H3_MIXED_50STEP",
               "clip",
               16,
               true,
               ""
             ],
             "widgets_values_named": {
-              "base_folder": "APC_H3_V91_MANUAL_50STEP",
+              "base_folder": "NOIRA_H3_MIXED_50STEP",
               "filename_prefix": "clip",
               "crf": 16,
               "save_conditioning": true,
@@ -3564,7 +3564,7 @@
                 "name": "MODEL",
                 "type": "MODEL",
                 "links": [
-                  99
+                  112
                 ]
               }
             ],
@@ -3579,60 +3579,6 @@
             },
             "color": "#443066",
             "bgcolor": "#211635"
-          },
-          {
-            "id": 3831,
-            "type": "APCH3ExactAdaLN",
-            "pos": [
-              3750,
-              -520
-            ],
-            "size": [
-              370,
-              145
-            ],
-            "flags": {},
-            "order": 17,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "APCH3ExactAdaLN",
-              "ue_properties": {
-                "widget_ue_connectable": {},
-                "input_ue_unconnectable": {},
-                "version": "7.8"
-              }
-            },
-            "inputs": [
-              {
-                "localized_name": "model",
-                "name": "model",
-                "type": "MODEL",
-                "link": 99
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "MODEL",
-                "name": "MODEL",
-                "type": "MODEL",
-                "links": [
-                  100
-                ]
-              }
-            ],
-            "title": "APC | Exact AdaLN (standalone OFF)",
-            "widgets_values": [
-              false,
-              1200,
-              true
-            ],
-            "widgets_values_named": {
-              "enabled": false,
-              "cache_mib": 1200,
-              "verify_each_block": true
-            },
-            "color": "#2b5a2b",
-            "bgcolor": "#3c7a3c"
           },
           {
             "id": 3832,
@@ -3661,7 +3607,7 @@
                 "localized_name": "model",
                 "name": "model",
                 "type": "MODEL",
-                "link": 100
+                "link": 112
               }
             ],
             "outputs": [
@@ -3710,7 +3656,7 @@
           },
           {
             "id": 7,
-            "title": "APC H3 | protected optimization chain / automatic run ID",
+            "title": "NoiraDEVIL | optimization chain",
             "bounding": [
               2880,
               -800,
@@ -3875,22 +3821,6 @@
             "type": "MODEL"
           },
           {
-            "id": 99,
-            "origin_id": 3830,
-            "origin_slot": 0,
-            "target_id": 3831,
-            "target_slot": 0,
-            "type": "MODEL"
-          },
-          {
-            "id": 100,
-            "origin_id": 3831,
-            "origin_slot": 0,
-            "target_id": 3832,
-            "target_slot": 0,
-            "type": "MODEL"
-          },
-          {
             "id": 90,
             "origin_id": 23,
             "origin_slot": 0,
@@ -4015,6 +3945,14 @@
             "origin_id": 3832,
             "origin_slot": 0,
             "target_id": 16,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 112,
+            "origin_id": 3830,
+            "origin_slot": 0,
+            "target_id": 3832,
             "target_slot": 0,
             "type": "MODEL"
           }
@@ -4409,7 +4347,6 @@
     "links_added_by_ue": [],
     "ue_links": [],
     "layout_source": "FULL_BF16_20STEP_MAX_SPEED.json",
-    "recipe_source": "APC_H3_V91_FASTEST_50STEP_AUTO_098.json",
     "validation": "Structural API graph equivalence; no full rendering test."
   },
   "extensions": {

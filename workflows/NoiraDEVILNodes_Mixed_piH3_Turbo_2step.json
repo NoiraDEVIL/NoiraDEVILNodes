@@ -1,5 +1,5 @@
 {
-  "id": "21975c4d-e9ba-4dea-b9be-178266c5a001",
+  "id": "21975c4d-e9ba-4dea-b9be-178266c5a002",
   "revision": 0,
   "last_node_id": 83002,
   "last_link_id": 110,
@@ -3120,14 +3120,14 @@
             ],
             "title": "SAVE ORIGINAL | continuation source",
             "widgets_values": [
-              "APC_H3_V91_MANUAL_50STEP",
+              "NOIRA_H3_MIXED_PIH3_TURBO_2STEP",
               "clip",
               16,
               true,
               ""
             ],
             "widgets_values_named": {
-              "base_folder": "APC_H3_V91_MANUAL_50STEP",
+              "base_folder": "NOIRA_H3_MIXED_PIH3_TURBO_2STEP",
               "filename_prefix": "clip",
               "crf": 16,
               "save_conditioning": true,
@@ -3684,7 +3684,7 @@
           },
           {
             "id": 7,
-            "title": "APC H3 | protected optimization chain / automatic run ID",
+            "title": "NoiraDEVIL | optimization chain",
             "bounding": [
               2880,
               -800,
@@ -4359,7 +4359,6 @@
     "links_added_by_ue": [],
     "ue_links": [],
     "layout_source": "FULL_BF16_20STEP_MAX_SPEED.json",
-    "recipe_source": "APC_H3_V91_FASTEST_50STEP_AUTO_098.json",
     "validation": "Structural API graph equivalence; no full rendering test."
   },
   "extensions": {

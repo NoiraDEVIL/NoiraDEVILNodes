@@ -22,6 +22,15 @@ NoiraDEVILNodes now ships with its own checkpoint: **NoiraDEVIL Mixed**, a MiniM
 - **NoiraDEVIL Pruned Mixed (24.3 GB).** Half the size, with the same BF16 layers. It runs the **pi-H3 turbo** workflow: 2 steps, no video VAE decode, about 2 minutes per clip.
 - **New node: NoiraDEVILNodes | Cache V4 Curve.** The V4 residual cache now works with mixed BF16/INT8 and pruned checkpoints. It saves its AdaLN schedule table to disk, so later runs start faster.
 - **Any LoRA.** Both new workflows include the H3 Power LoRA Stack.
+- **Every model version is accelerated.** Each workflow pairs a model with its own speed-up:
+
+  | Model | Workflow | Speed-up |
+  | --- | --- | --- |
+  | Original BF16 | V105 | weight staging plus V4 cache |
+  | Official full INT8 ConvRot | V4 INT8 | V4 cache |
+  | NoiraDEVIL Mixed BF16 + INT8 | Mixed 50-step | Cache V4 Curve |
+  | NoiraDEVIL Pruned Mixed | pi-H3 turbo | 2 steps |
+
 - **Build it yourself.** [tools/make_mixed_fl2va.py](tools/make_mixed_fl2va.py) builds both files from the official Comfy-Org weights in about two minutes.
 
 Details, measurements and limits are in [NoiraDEVIL Mixed BF16 + INT8 model](#noiradevil-mixed-bf16--int8-model). Setup steps are in [INSTALL.md](INSTALL.md#noiradevil-mixed-and-pi-h3-turbo-workflows).

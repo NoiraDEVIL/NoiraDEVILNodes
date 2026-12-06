@@ -760,21 +760,6 @@
       "ver": "0.2.27"
     }
   },
-  "3707:3831": {
-    "inputs": {
-      "enabled": false,
-      "cache_mib": 1200,
-      "verify_each_block": true,
-      "model": [
-        "3707:3830",
-        0
-      ]
-    },
-    "class_type": "APCH3ExactAdaLN",
-    "_meta": {
-      "title": "APC | Exact AdaLN (standalone OFF)"
-    }
-  },
   "3707:3832": {
     "inputs": {
       "threshold": 0.15,
@@ -784,7 +769,7 @@
       "temporal_guard": true,
       "verbose": true,
       "model": [
-        "3707:3831",
+        "3707:3830",
         0
       ]
     },
