@@ -289,8 +289,10 @@ class Session:
 
     def predicted(self,index):
         # A previous FULL interval witnessed all four exact denied reads.
+        # In the first FULL interval the frozen admission denies every request,
+        # so a group without any native pin takes the same direct reads.
         # Check current storage/pin ownership again; never assume residency.
-        if self.stage_disabled or not self.admission.frozen or index not in self.learned:
+        if self.stage_disabled or not self.admission.frozen or (self.calls>1 and index not in self.learned):
             return False
         _,state=self.v75.state()
         for spec in self.prov['groups'][index].specs:
