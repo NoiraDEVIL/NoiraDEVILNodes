@@ -52,7 +52,7 @@ ROOT = Path(h3.__file__).resolve().parents[3]
 CKPT = ROOT/'models'/'diffusion_models'/NAME
 LOCK = threading.Lock()
 PROVENANCE = weakref.WeakKeyDictionary()
-V74_SHA = '7cdedb66d600090179eda6a79a494e6f1d2610f50e2a8d51c83b385565006498'
+V74_SHA = '28a1508d97a4ed9f609cdae3c7d1b49ede67286c5663712fcfd0d1628f68b55c'
 # The loader files are checked function by function (NoiraDEVIL_reviewed.py): only the
 # functions the load path reaches must match the reviewed sources.
 LOADER_MODULES = (nodes, utils, storage, sd)
@@ -697,7 +697,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         need(len(v75)==1 and hasattr(v75[0],'__self__'),'one V75 retirement wrapper required')
         owner=v75[0].__self__
         source=Path(v75[0].__func__.__code__.co_filename).resolve()
-        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='27173578b55f7b14aded4285f147ca0b80db655ad17d9714303de8418d574926' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
+        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='f3ce7e73b654342c88767b2f049f8bbce4f278fbfcdd9ca3879a8cea5ddc117d' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
         session=Session(diffusion,directory,owner)
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)

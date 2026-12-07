@@ -44,11 +44,13 @@ EXPECTED = {
     'comfy/patcher_extension.py': '382cbc42957b8523bea1196be04b1d97491c3b5a8da60b3e8fa894c2222f5de6',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/__init__.py': '5c69541d7fc2ba3924c165ba938f4e220762995913dcd73191b25abbba31249a',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/cache_core.py': '0f438117ff8e19ea599bd1da11d25ba725b6c17fb55701d776e5cee953f7255b',
-    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_cache.py': '6803e12e0dab1c361fd3793fbb9e724fd7f1346fc2819d6ea7c3598f60898b88',
+    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_cache.py': 'ebc619eb113feb1634f838e0cf5d9ccf0e92356548e466a8839200b7e845731b',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_core.py': 'bdb49816478dd036aaa1d754ca4db9f3a65549f3fb78d64676148562811a625c',
 }
 V4 = 'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/'
 SUBSETS = ('weights-fast', 'weights-loaded', 'weights')
+# AdaLNCache.get calls build on the 5th line after its def line (V4 adaln_cache.py).
+GET_BUILD_LINE = 5
 
 
 def need(condition, message):
@@ -185,7 +187,7 @@ class Session:
 
     def build(self, original, model,t_emb,layout,opts):
         caller=sys._getframe(2)
-        need(threading.get_ident()==self.owner and caller.f_code==self.get_code and caller.f_lineno==95,'Foreign AdaLN build caller')
+        need(threading.get_ident()==self.owner and caller.f_code==self.get_code and caller.f_lineno-caller.f_code.co_firstlineno==GET_BUILD_LINE,'Foreign AdaLN build caller')
         need(model is self.diffusion and self.v4.owner==self.owner and len(self.builds)<2,'Unexpected cache build scope')
         need(t_emb.device.type=='cuda' and t_emb.dtype==torch.bfloat16 and not pf.malloc_graph_recording(),'Native CUDA BF16 non-graph path required')
         patcher,state=self.state()
@@ -254,7 +256,7 @@ class Session:
             original=self.cache.build
             def scoped(model,t_emb,layout,opts):
                 caller=sys._getframe(1)
-                need(caller.f_code==self.get_code and caller.f_lineno==95,'Unreviewed AdaLN get caller')
+                need(caller.f_code==self.get_code and caller.f_lineno-caller.f_code.co_firstlineno==GET_BUILD_LINE,'Unreviewed AdaLN get caller')
                 return self.build(original,model,t_emb,layout,opts)
             wrapper=scoped
             self.cache.build=wrapper

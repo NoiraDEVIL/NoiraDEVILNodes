@@ -1,6 +1,16 @@
-"""Native-shape, schedule-keyed, CPU-resident exact modulation rows."""
+"""Native-shape, schedule-keyed, CPU-resident exact modulation rows.
+
+The rows of a schedule are saved to adaln_store/ after the first build and loaded on later runs
+(same weights, sigmas, shifts, Torch, CUDA and GPU). A loaded table is used only if its rows are
+bit-identical to the native projection on three blocks; otherwise it is rebuilt.
+"""
+import hashlib
+import json
 import logging
+import os
+import threading
 import time
+from pathlib import Path
 import torch
 import comfy.ops
 import comfy.model_prefetch as pf
@@ -8,6 +18,8 @@ import comfy.ldm.minimax.model as h3
 from .adaln_core import embedding_key,packed_projection
 
 LOG=logging.getLogger("NoiraDEVIL.H3.HyperDriveV4")
+STORE=Path(__file__).resolve().parent/"adaln_store"
+FINGERPRINT_BLOCKS=(0,25,49)
 
 class AdaLNCache:
     def __init__(self,max_mib=1200):
@@ -49,6 +61,14 @@ class AdaLNCache:
                 raise ValueError(f"patched or combined projection {i}")
             if hasattr(block,"_v"):
                 raise ValueError(f"block {i} has direct VBAR slot")
+        started=time.perf_counter()
+        fingerprint,native=_fingerprint(model,t_emb)
+        path=STORE/(_store_key(model,t_emb,opts,fingerprint)+".pt")
+        stored=_load_checked(path,t_emb,native)
+        if stored is not None:
+            LOG.info("NoiraDEVIL V4 AdaLN loaded %d schedule keys from disk in %.2fs; bitwise parity on blocks %s",
+                     len(stored),time.perf_counter()-started,list(FINGERPRINT_BLOCKS))
+            return stored
         embeddings={}
         with torch.no_grad():
             for sigma in sigmas[:-1]:
@@ -85,6 +105,7 @@ class AdaLNCache:
             torch.cuda.synchronize(t_emb.device)
             LOG.info("NoiraDEVIL V4 AdaLN prepared %d schedule keys, %.1f MiB, %.2fs; native parity 50/50",
                      len(cache),total/1024**2,time.perf_counter()-started)
+            threading.Thread(target=_save,args=(path,dict(cache)),name="NoiraDEVIL-adaln-store",daemon=False).start()
             return cache
 
     def get(self,model,t_emb,layout,opts):
@@ -103,3 +124,58 @@ class AdaLNCache:
         else:
             self.hits+=1
         return packed
+
+
+def _store_key(model,t_emb,opts,fingerprint):
+    sigmas=opts["sample_sigmas"].detach().to("cpu",torch.float32).contiguous()
+    parts=dict(fmt=1,sigmas=sigmas.numpy().tobytes().hex(),
+               shift_v=float(opts.get("minimax_h3_sigma_shift_video",model.sigma_shift_video)),
+               shift_a=float(opts.get("minimax_h3_sigma_shift_audio",model.sigma_shift_audio)),
+               t_emb=[str(t_emb.dtype),list(t_emb.shape)],weights=fingerprint,
+               time_embedding=h3.MiniMaxH3Model._time_embedding.__code__.co_code.hex(),
+               torch=str(torch.__version__),cuda=str(torch.version.cuda),gpu=torch.cuda.get_device_name(t_emb.device))
+    return hashlib.sha256(json.dumps(parts,sort_keys=True).encode()).hexdigest()
+
+
+def _fingerprint(model,t_emb):
+    """sha256 of the AdaLN weight and bias of three blocks, and their native rows for the parity check."""
+    h=hashlib.sha256()
+    native={}
+    with torch.no_grad():
+        for i in FINGERPRINT_BLOCKS:
+            proj=model.blocks[i].adaln_proj
+            with comfy.ops.CastBiasWeightContext(proj.linear,t_emb,offloadable=True) as (weight,bias):
+                h.update(weight.detach().contiguous().view(torch.uint8).cpu().numpy().tobytes())
+                if bias is not None:
+                    h.update(bias.detach().contiguous().view(torch.uint8).cpu().numpy().tobytes())
+            del weight,bias
+            native[i]=[x.detach().cpu() for x in proj(t_emb)]
+    return h.hexdigest(),native
+
+
+def _save(path,cache):
+    try:
+        STORE.mkdir(exist_ok=True)
+        tmp=path.with_suffix(".tmp")
+        torch.save(dict(keys=[[k[0],list(k[1]),k[2].hex()] for k in cache],tensors=[cache[k] for k in cache]),tmp)
+        os.replace(tmp,path)
+    except Exception as exc:
+        LOG.warning("NoiraDEVIL V4 AdaLN table not saved: %s",exc)
+
+
+def _load_checked(path,t_emb,native):
+    if not path.is_file():
+        return None
+    try:
+        d=torch.load(path,map_location="cpu",weights_only=True)
+        cache={(dt,tuple(sh),bytes.fromhex(hx)):t for (dt,sh,hx),t in zip(d["keys"],d["tensors"],strict=True)}
+        rows=cache.get(embedding_key(t_emb))
+        if rows is None or any(t.dtype!=torch.bfloat16 or t.shape[0]!=50 for t in cache.values()):
+            raise ValueError("stored table does not match this schedule")
+        for i,orig in native.items():
+            if any(not torch.equal(a,b) for a,b in zip(orig,rows[i].chunk(6,dim=-1),strict=True)):
+                raise ValueError(f"stored table differs from the native projection in block {i}")
+        return cache
+    except Exception as exc:
+        LOG.warning("NoiraDEVIL V4 AdaLN stored table ignored (%s); rebuilding",exc)
+        return None
