@@ -50,6 +50,8 @@ Details, measurements and limits are in [NoiraDEVIL Mixed BF16 + INT8 model](#no
 
 Noira leaps from a collapsing skybridge and intercepts a mechanical dragon in a single reference-to-video shot.
 
+https://github.com/user-attachments/assets/258459f5-8152-4cf1-873e-b73f7e9a2929
+
 [Watch MP4](examples/skyfall-dragon/demo.mp4) · [Run record](examples/skyfall-dragon/benchmark.json) · [Prompt](examples/skyfall-dragon/prompt.txt)
 
 **538.21 s end to end (8 min 58.21 s)** · MiniMax H3 FL2VA BF16 + HyperDrive V105 · RTX 4070 Ti SUPER (16 GB) · 1344 × 768 · 124 frames at 24 FPS · AAC stereo
@@ -218,3 +220,5 @@ Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load
 Built by **NoiraDEVIL** on the work of MiniMaxAI, ComfyUI / Comfy-Org, Zironic, Adudeguyman, ethanfel, obvpm, chanon, MatlowAI and the upstream contributors. The optional workflow uses Plato’s Key by alisson-anjos and contributors. See the [full credits and upstream projects](CREDITS.md).
 
 To support development and follow new demos, [subscribe to NoiraDEVIL on YouTube](https://www.youtube.com/@NoiraDEVIL) or star this repository.
+
+
