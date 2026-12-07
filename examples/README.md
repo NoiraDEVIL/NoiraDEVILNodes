@@ -1,6 +1,12 @@
 # Demonstration gallery
 
-All eight standalone demo clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Demon Titan, Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox, Rain-soaked City and Zero Gravity. Neon Coffee Robot comes from the earlier local V105 implementation.
+All nine standalone demo clips are local MiniMax H3 renders. Each runs for 5.167 seconds at 1344 × 768 and 24 FPS, with AAC stereo audio. The public V105 package produced Skyfall Dragon, Demon Titan, Sword Dash, Rooftop Sprint, The Wayward Shadow, Clockwork Fox, Rain-soaked City and Zero Gravity. Neon Coffee Robot comes from the earlier local V105 implementation.
+
+## Skyfall Dragon
+
+Noira leaps from a collapsing skybridge, runs along falling debris and cuts through a mechanical dragon's plasma jaw in midair. This reference-to-video render keeps her face and outfit from a single photo through one continuous shot.
+
+[MP4](skyfall-dragon/demo.mp4) · [Run record](skyfall-dragon/benchmark.json) · [Prompt](skyfall-dragon/prompt.txt) · Native 32B · 538.210 s end to end
 
 ## Demon Titan
 

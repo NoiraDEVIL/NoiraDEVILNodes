@@ -1,0 +1,23 @@
+{
+  "demo": "Skyfall Dragon",
+  "workflow": "Public V105 raw-only package, native 32B, reference to video",
+  "e2e_s": 538.21,
+  "full_count": 18,
+  "hit_count": 32,
+  "full_s": 447.98,
+  "hit_s": 17.13,
+  "other_s": 73.1,
+  "staged_direct_calls": 3524,
+  "resolution": [
+    1344,
+    768
+  ],
+  "frames": 124,
+  "fps": 24,
+  "seed": 314162,
+  "video": "H.264",
+  "audio": "AAC stereo 32000 Hz",
+  "export": "SaveVideo master, remuxed for web playback with the original encoded video and audio tracks",
+  "bytes": 5807006,
+  "sha256": "d60f8bde1440aa1853820bd0289c4e63fbce4fb81f7fd06f116e91d372557c86"
+}
