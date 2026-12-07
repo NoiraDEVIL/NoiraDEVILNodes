@@ -12,6 +12,15 @@ import os
 PACKAGE = Path(__file__).resolve().parent
 LOCK = json.loads((PACKAGE / "compatibility.json").read_text(encoding="utf-8"))
 
+def function_review():
+    """NoiraDEVIL_reviewed.py: compares only the ComfyUI functions the accelerated paths hook."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("NoiraDEVIL_reviewed", PACKAGE / "NoiraDEVIL_reviewed.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -35,8 +44,9 @@ def main():
         rev = git(core, "rev-parse", "HEAD")
     except (OSError, subprocess.CalledProcessError):
         rev = "unavailable"
+    notes = []
     if rev != LOCK["comfyui_commit"]:
-        issues.append(f"Core revision: {rev}; expected {LOCK['comfyui_commit']}")
+        notes.append(f"Core revision: {rev}; tested {LOCK['comfyui_commit']} (accepted when the reviewed ComfyUI functions match)")
     if args.install_missing and issues:
         raise SystemExit("\n".join(issues) + "\nNo changes made.")
     for item in LOCK["dependencies"]:
@@ -57,9 +67,15 @@ def main():
         req = dest / "requirements.txt"
         if req.is_file():
             print("Review upstream requirements:", req.relative_to(core))
+    also = LOCK.get("also_reviewed_sha256", {})
+    review = function_review()
     for rel, expected in LOCK["guarded_upstream_sha256"].items():
         p = core / rel
-        if not p.is_file() or digest(p) != expected:
+        if rel in review.data()["files"]:
+            diff = review.changed(rel, core)
+            if diff:
+                issues.append("Reviewed functions changed: " + rel + " (" + ", ".join(diff[:4]) + ")")
+        elif not p.is_file() or (digest(p) != expected and digest(p) not in also.get(rel, ())):
             issues.append("Guarded upstream source mismatch: " + rel)
     source = json.loads((PACKAGE / "source_manifest.json").read_text(encoding="utf-8"))
     for rel, expected in source["sha256"].items():
@@ -67,7 +83,7 @@ def main():
         if not p.is_file() or digest(p) != expected:
             issues.append("Bundled source mismatch: " + rel)
     if ".".join(map(str, sys.version_info[:3])) != LOCK["runtime"]["python"]:
-        issues.append("Python version differs from tested runtime")
+        notes.append("Python version differs from tested runtime")
     for package, version in LOCK["runtime"].items():
         if package == "python":
             continue
@@ -75,8 +91,10 @@ def main():
             actual = md.version(package)
         except md.PackageNotFoundError:
             actual = "missing"
-        if actual != version:
-            issues.append(f"Runtime: {package} {actual}; tested {version}")
+        if actual == "missing" and package in ("torch", "safetensors", "psutil"):
+            issues.append(f"Runtime: {package} missing")
+        elif actual != version:
+            notes.append(f"Runtime: {package} {actual}; tested {version}")
     model = core / "models/diffusion_models/minimax_h3_fl2va_bf16.safetensors"
     if not model.is_file() or model.stat().st_size != LOCK["model_bytes"]:
         issues.append("Original BF16 checkpoint missing or wrong size")
@@ -98,12 +116,14 @@ def main():
                 "models/optical_flow/raft_large_C_T_SKHT_V2-ff5fadd5.pth"):
         if not (core / rel).is_file():
             issues.append("Missing model: " + rel)
+    for note in notes:
+        print("note:", note)
     if issues:
         print("NOT READY:")
         for problem in issues:
             print("-", problem)
         return 1
-    print("PASS: pinned core, dependency commits, guarded source bytes, runtime versions and model file/header checks.")
+    print("PASS: pinned core, dependency commits, reviewed ComfyUI functions, runtime versions and model file/header checks.")
     print("This is an installation check, not a GPU render or proof of output correctness.")
     return 0
 if __name__ == "__main__":

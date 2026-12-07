@@ -21,7 +21,7 @@ For a manual or non-portable install, follow the steps below.
 
 ## Core and node packs
 
-Tested ComfyUI commit: 84cae57637451eb1f5001605fb502ea823167b80. Guarded upstream files must match the measured CRLF working-tree bytes (the test machine used core.autocrlf=true). The package preserves its own Python file bytes using .gitattributes.
+Tested ComfyUI commit: 84cae57637451eb1f5001605fb502ea823167b80. Later ComfyUI versions keep the acceleration as long as the functions the accelerated paths hook and call are unchanged: they are compared one by one with the reviewed sources ([reviewed_functions.json](reviewed_functions.json), line endings ignored), so changes elsewhere in the same files do not matter. When a reviewed function changes, the nodes run at stock ComfyUI speed with the same result. The package preserves its own Python file bytes using .gitattributes.
 
 Example for a new checkout in PowerShell, from a parent directory:
 
@@ -119,8 +119,7 @@ The mixed and turbo workflows need an NVIDIA GPU with compute capability 8.0 or 
 - `include file 'Python.h' not found` or `[sol_attn] kernel failed`: run [tools/fix_triton_python.bat](tools/fix_triton_python.bat) with ComfyUI closed (see Triton above).
 - ComfyUI-Manager "Nodes requiring reinstallation": shown for packs not installed through the Manager. It is only a notice; do not reinstall them there, because that deletes the folder and installs a different revision.
 - Missing nodes: run the dependency helper, check pinned revisions/upstream requirements, restart ComfyUI and reload the UI workflow.
-- Source changed / live code differs: check core and H3-Optimizations commits and CRLF bytes. Never edit guards.
-- V105 source checks also accept ComfyUI 5df1b045e (`nodes.py`, and `comfy/model_management.py` from commit 891844365), which was reviewed: during sampling the pin state V75 and V105 rely on is unchanged.
+- Stock mode after a ComfyUI update / reviewed functions changed / live code differs: the update changed a ComfyUI function the accelerated paths hook. NoiraDEVIL_CHECK.cmd names it. The workflow still renders at stock speed; the acceleration returns once that function is reviewed in a NoiraDEVILNodes update. Check the H3-Optimizations commit as well. Never edit guards.
 - Unexpected source path: use the exact BF16 file and documented package directory.
 - Native admission/direct-file activation not witnessed: the required V105 raw-only candidate path was not exercised; inspect RAM and offload configuration. A prior dynamic-prompt run did not activate staging; this limitation remains.
 - Quarantined buffers / cleanup failure: stop queueing and restart the idle ComfyUI process. Never force-free live buffers.

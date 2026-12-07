@@ -28,6 +28,7 @@ import comfy.model_patcher as mp
 import comfy.model_base as mb
 import comfy.patcher_extension as pe
 import folder_paths
+from .. import NoiraDEVIL_reviewed as reviewed
 
 LOG = logging.getLogger('NoiraDEVIL.H3.NativeCriticalPath.V74')
 LOCK = threading.Lock()
@@ -54,7 +55,7 @@ H3_MEMORY = {
     'h3_optimizations.memory.chunks': 'ace55d248ffaff180b0063322e1290001b35da148084c637496d340232447009',
 }
 V4_FILES = {
-    '__init__.py': 'c246d1e970ecc99fd7fd9153571e8eba60ec7f3463a846956a9d8732294d9ea7',
+    '__init__.py': '5c69541d7fc2ba3924c165ba938f4e220762995913dcd73191b25abbba31249a',
     'cache_core.py': '0f438117ff8e19ea599bd1da11d25ba725b6c17fb55701d776e5cee953f7255b',
     'adaln_cache.py': '6803e12e0dab1c361fd3793fbb9e724fd7f1346fc2819d6ea7c3598f60898b88',
     'adaln_core.py': 'bdb49816478dd036aaa1d754ca4db9f3a65549f3fb78d64676148562811a625c',
@@ -117,7 +118,10 @@ class Audit:
             expected[module] = digest
         for module, digest in expected.items():
             live = sha(module.__file__)
-            if live != digest and live not in ALSO_REVIEWED.get(module, ()):
+            # ComfyUI files: the reviewed functions must match (an update elsewhere in the file is fine)
+            if module in EXPECTED and not reviewed.module_ok(module):
+                raise RuntimeError('reviewed functions changed: ' + module.__name__ + ' ' + ', '.join(reviewed.changed(reviewed.module_rel(module))[:4]))
+            if module not in EXPECTED and live != digest:
                 raise RuntimeError('source changed: ' + module.__name__)
             self.verified[module.__name__] = live
         v4_dir = Path(__file__).resolve().parent.parent/'NoiraDEVIL_H3_HyperDriveV4'
@@ -239,7 +243,7 @@ class Audit:
                 ids = [self.modules.get(id(m)) for m in comfy_modules]
                 if not any(x is not None for x in ids):
                     return old(comfy_modules, device, dtype)
-                if any(x is None for x in ids) or len({x[0] for x in ids}) != 1 or self.group is not None or sys._getframe(1).f_code != self.pop_code or sys._getframe(1).f_lineno != 309:
+                if any(x is None for x in ids) or len({x[0] for x in ids}) != 1 or self.group is not None or sys._getframe(1).f_code != self.pop_code or not reviewed.line('pf.prefetch_queue_pop->pin_modules', sys._getframe(1)):
                     raise RuntimeError('unexpected prefetch group/caller')
                 caller = sys._getframe(2)
                 if caller.f_code != self.v4_group_code or caller.f_lineno != 123:
@@ -261,7 +265,7 @@ class Audit:
                 if self.group is None:
                     return old(comfy_modules, dtype, device, bias_dtype, non_blocking, return_faulted)
                 caller = sys._getframe(1)
-                if caller.f_code != self.pin_code or caller.f_lineno != 121:
+                if caller.f_code != self.pin_code or not reviewed.line('pf.pin_modules->cast_modules_with_vbar', caller):
                     raise RuntimeError('unexpected cast caller')
                 r = self.row('cast_group', module_count=len(comfy_modules))
                 out = self.invoke(r, old, comfy_modules, dtype, device, bias_dtype, non_blocking, return_faulted)
@@ -273,7 +277,7 @@ class Audit:
             @functools.wraps(old)
             def wrap(tensor, destination, stream=None, destination2=None):
                 caller = sys._getframe(1)
-                if self.group is None or caller.f_code != self.gather_code or caller.f_lineno != 1627:
+                if self.group is None or caller.f_code != self.gather_code or not reviewed.line('mm.cast_to_gathered->read_tensor_file_slice_into', caller):
                     return old(tensor, destination, stream=stream, destination2=destination2)
                 info = getattr(tensor.untyped_storage(), '_comfy_tensor_file_slice', None)
                 r = self.row('file_slice', source=metadata(tensor), destination=metadata(destination), destination2=metadata(destination2), file_bytes=None if info is None else int(info.size), file_offset=None if info is None else int(info.offset), stream_ptr=None if stream is None else int(stream.cuda_stream))

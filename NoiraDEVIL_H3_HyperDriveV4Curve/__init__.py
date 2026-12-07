@@ -173,8 +173,9 @@ class NoiraDEVILH3HyperDriveV4Curve:
     def apply(self,model,threshold,start_percent,end_percent,max_consecutive_hits,temporal_guard,verbose):
         if start_percent>=end_percent:
             raise ValueError("Cache start must precede end")
+        from .. import NoiraDEVIL_reviewed as reviewed  # only the H3 and prefetch functions V4 hooks must match
         for module,expected in EXPECTED.items():
-            if hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()!=expected:
+            if hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()!=expected and not reviewed.module_ok(module):
                 raise RuntimeError("NoiraDEVIL V4 source changed; revalidation required")
         opts=model.model_options.get("transformer_options",{})
         if opts.get("patches_replace",{}).get("dit",{}):

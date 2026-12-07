@@ -1,0 +1,1780 @@
+{
+ "comment": "Built by tools/build_reviewed_functions.py; see NoiraDEVIL_reviewed.py",
+ "revisions": [
+  "84cae57637451eb1f5001605fb502ea823167b80",
+  "891844365",
+  "5df1b045e"
+ ],
+ "files": {
+  "nodes.py": {
+   "file_sha256": [
+    "9d28b6c19328794c4692a8b33ea93d3e4d712ad40be23923322d413a49ae4d72",
+    "f44a78e50d4df15b676af62a88cdd7015df4702fcad1ae1ffa7a47be25021b59"
+   ],
+   "units": {
+    "UNETLoader": [
+     "7ce99293f4b231c533bafaf8b44e865f89cf16f8d0c73dfcf6e405dfff015bfe"
+    ],
+    "UNETLoader.INPUT_TYPES": [
+     "a4d387ddcbafaee34e0de60f5b9dc6fc3b3750c0cc7aa9ed02f7b984740f34c3"
+    ],
+    "UNETLoader.load_unet": [
+     "97aa4d049b1b6fe272e636b5bc1efba7658232f1192376d7e577aa0c6e1d7796"
+    ]
+   }
+  },
+  "comfy/utils.py": {
+   "file_sha256": [
+    "9a37b484d66f03a2f33e7c4bf1d6a38d6944a77cf09b6b8b149a26c179d69abd"
+   ],
+   "units": {
+    "ATTR_UNSET": [
+     "65849d5d42247c122982b3d5b372c57197c29d09387a1cbaa1fd47a401a95dcb"
+    ],
+    "DISABLE_MMAP": [
+     "49617b81a8fa1e9da2dd16cd6641e6881d3ccf09b424ee44d65dcd7d7265a965"
+    ],
+    "MMAP_TORCH_FILES": [
+     "ff3b77b710d96e944ba9795cc4f095bb1ff5bed7da52ebe52108f87deec088f6"
+    ],
+    "TRANSFORMER_BLOCKS": [
+     "84a47751dea0483f0a9a503eec4f91aeb97e3e72dc36529d49a6290fe4575d9e"
+    ],
+    "UNET_MAP_ATTENTIONS": [
+     "438c862d20470746bcb4017fc8bbf39db496617bf15c1eb9b8507f8d12ec8968"
+    ],
+    "UNET_MAP_BASIC": [
+     "1c52452c0e9d258cc09a4192304ee726f401ec7e5a080b0d8e2c6200e12a5660"
+    ],
+    "UNET_MAP_RESNET": [
+     "1d33c587a65f0b01e6be3032f2008963466c030aaf611cf46b37ca37c648ea40"
+    ],
+    "_SAFETENSORS_MAX_HEADER_SIZE": [
+     "081ec8b257053a7da34d9260f0afe6daf73419b87f11f14cf5eff3ab5be4a4c0"
+    ],
+    "_TYPES": [
+     "4dd2a33bdf98ebeaca286211496911ab58b62202c9a36dd28fb74a19e75c4ffa"
+    ],
+    "_incomplete_safetensors_error": [
+     "181d35b2fb6d031ba00e60084be7ce95c08ee9b27d0b8a8c0acccfb06d882b1f"
+    ],
+    "_invalid_safetensors_error": [
+     "be25b75e06825569104b350972713ee3737207ab953b36921fcfce6a510b2531"
+    ],
+    "bit_reverse_range": [
+     "4047d3da2559e77e872fbd70e18c33331b93f5c7597ef004f8c077a9c5a91ddd"
+    ],
+    "calculate_parameters": [
+     "9db20cb38f8954bbeb2a36cf2d22400ef23ff63dc991073f823266a21dba60c8"
+    ],
+    "convert_old_quants": [
+     "58d5013a0932e78ffe0cf2f1ed01a3e886dd3626da84c5be57a26b49f5bbea93"
+    ],
+    "copy_to_param": [
+     "3bf50bb52d2574cb75224374de3e210a747ade3d033e67b977ede6a1a7db17e9"
+    ],
+    "deepcopy_list_dict": [
+     "5278cb256eb08e87bfdaf56396d2327af0d961c0a3cdffa3b29bb2ecb59cacd9"
+    ],
+    "get_attr": [
+     "2057c2abf3ca46110961ef98838bb3f4e2bc17acdda1f4f71b743064744c0b96"
+    ],
+    "load_safetensors": [
+     "57a223fa60364e96af53ef9bdbd444c32bf64dca9d535d21d1dfdee7520dd6cf"
+    ],
+    "load_torch_file": [
+     "e845a4bcf37c1c5c126c1784531b2726e86182d4cbcc88015449918dbdcd82c0"
+    ],
+    "resolve_attr": [
+     "7bdcb760fcfdf54147dea031e14a59e3549acfe03ddfff81affb17452b004062"
+    ],
+    "set_attr": [
+     "792fc1b93b42de0c6b0e204aa1078a620d06f0f5198a8438b335f92e5617ee18"
+    ],
+    "set_attr_buffer": [
+     "60a223ad324e18a77db37dbe4ad19b2fd078dc3a5ca03dcc78da4d449662d61d"
+    ],
+    "set_attr_param": [
+     "31142e8a47cf5f6b1250a0b3a8c0689477794b18ffc5d0917078b0ef6cd43eb1"
+    ],
+    "state_dict_prefix_replace": [
+     "09a35481e7a5d4ee8cb418bb915c8886f2b4d929a2524c4bb8b9a4b2c1d262d0"
+    ],
+    "string_to_seed": [
+     "41ac7d03d126012b398441f1766f6a102685ed202b6385c6dcc5628a533e3780"
+    ],
+    "unet_to_diffusers": [
+     "59297611ed60555fa39c78f72efa1cfdd6a6b9beb8bad142f50b38a5c063de3d"
+    ],
+    "weight_dtype": [
+     "ae12efa048f07088da5955cfb79b245ada4308bb84b09d892611e97886360e50"
+    ]
+   }
+  },
+  "comfy/storage.py": {
+   "file_sha256": [
+    "9ff40a3c7f7659834148ddfc6e7cce2a9d87c1dba00c2aa0bb32154c4dcdc35f"
+   ],
+   "units": {
+    "_NVME_NAMESPACE": [
+     "dc42db0ab5fcad325de4ed07161a5d84e287f6389b85d0a5c44cd1bba0f92f73"
+    ],
+    "_fast_nvme": [
+     "730ea4d924582ad9958b548e5ce1cdc8363f61ecde0fa47091e5bb61a88faef6"
+    ],
+    "_linux_fast_storage": [
+     "6144d07379a3691b47e2ff117eb933058b69ffe3957c154f9bb925980202bed4"
+    ],
+    "_physical_block_devices": [
+     "62d54e5c9ddc237e07895432f9841e98e007bcc627e6920b6bc045b444f1b667"
+    ],
+    "_read": [
+     "59ed94ee0b422529bb3969bcc851320d856430b7227b194131f63549f2efe6af"
+    ],
+    "annotate_state_dict": [
+     "737806f4af7a07fc56cc5ef070258e5aad4130c4e4569b0f8437ab4770fff9ac"
+    ],
+    "fast_storage": [
+     "911632f6d7755d8addff3ab89b4b78b87ce4d3f49aa8cccd3d8230f584123c77"
+    ],
+    "model_fast_disk": [
+     "7fc95cfed84bde5b75ae7aed1e7873e56784ec51aff4a66adffbe9e00a829d3c"
+    ],
+    "state_dict_fast_disk": [
+     "ade641f9dc93ea97f6f6c72fecf70decede07b48695f6d902ba19d4846a1c5e1"
+    ]
+   }
+  },
+  "comfy/sd.py": {
+   "file_sha256": [
+    "ae7fbf2dc1df26b8cfb867d840edb1a442eeb2b529dd91980f7f21b5317a05de"
+   ],
+   "units": {
+    "load_diffusion_model": [
+     "a67250dbb9a704f326e1b82e7f802d70a8c858868db7927d434bcc538140f05a"
+    ],
+    "load_diffusion_model_state_dict": [
+     "88cc5ddfd6f751f1edd6bb156e7f24d506eb22fcbb80f61a448287167fa552d4"
+    ],
+    "model_detection_error_hint": [
+     "955435ec2c2e077d19169afa683ec7e63550c80d6c5189a3babec7559708a86f"
+    ]
+   }
+  },
+  "comfy/model_prefetch.py": {
+   "file_sha256": [
+    "9926ed6bb5af187ddefa7cc5532305571425d1e347949fa878c6b99fe9cad825"
+   ],
+   "units": {
+    "GRAPH_CAPTURE_STREAMS": [
+     "0e90732c59a58955a0ef2b14ab2f6f5f202f1e6f158170c66f9591d012d823cb"
+    ],
+    "GRAPH_WARMED_MODULES": [
+     "8793cf415d30d76d751bd5930207e0a7e7f17dac8dff8cd2ffbfdbe19a9c2c47"
+    ],
+    "MALLOC_GRAPHS": [
+     "996a70b7b8e793a21d7ba0c1ada83804e15b3f25af4e411fdcace8b54986ec46"
+    ],
+    "MALLOC_GRAPH_BREAKS": [
+     "de753c709b517fd778f02053ec61239580f2e7f3c35f3170edb36de48294a3ab"
+    ],
+    "MALLOC_GRAPH_USED": [
+     "3b60c8d36d4abae2fd29d06a4315477b9bb64e2d8326cdb6cd754f8184634268"
+    ],
+    "PREFETCH_QUEUES": [
+     "3da19900fb7e1175dbc5b29564acb4e0114bd18d391ba16be2d4e149d30c56d1"
+    ],
+    "_PauseMallocGraph": [
+     "935d0c9ed7c2e444d4f5d0da3f690c240bf739efe8c9819a8005b813df77d1f9"
+    ],
+    "_drop_graph": [
+     "d34b6e84b7f56a5a797235fbe7eb3ce26767c5956197a5d9b314a7750ed21ea2"
+    ],
+    "_malloc_graph_break": [
+     "ba9cfcd1db276692d8644f09c3c07005e1ed1b88d43d242e07ce11bc6f15b5ad"
+    ],
+    "cleanup_prefetched_modules": [
+     "f1d4a5db6d10a37e633da7e876129dc5dbfc702d373544aaf9e13364fbd66bc6"
+    ],
+    "fault_graph_blocks": [
+     "83250941152525cae41a716a83660903b1220d333b6c6b51f3e2dec253dddfc1"
+    ],
+    "make_prefetch_queue": [
+     "f17643260621abadef74df0e87bf78943899cb53b6f13592b545586665129550"
+    ],
+    "malloc_graph_begin": [
+     "6dc766201276e0ee4424fac6484c35e75e1baa24bbc4aee44738bcee1a457021"
+    ],
+    "malloc_graph_enabled": [
+     "70574e7a8a6dcb89dc1a3ea8db947dc9a192a66d23cca3ff4a34236847f60ca7"
+    ],
+    "malloc_graph_end": [
+     "482260b84fc314c90cd56229885dc0b4be9a077b4c212a8cc40088e85a8928b3"
+    ],
+    "malloc_graph_recording": [
+     "3e10f5941a89c0646c47f789c32424af31d269eeda14ed305806fc2363cd0045"
+    ],
+    "pause_malloc_graph": [
+     "87776b31ba9bc3633fb735cfb137caee3374aa2aaa35db21923e9875538a604c"
+    ],
+    "pin_modules": [
+     "5c05a09802ebb98f61f255f2f33f07c43a105c9433401a0effbb0d2900c2897d"
+    ],
+    "prefetch_queue_pop": [
+     "977273cc538070f2d7bd051ff830790135efdcd3485bc93c68b75a9dd636f37c"
+    ]
+   }
+  },
+  "comfy/patcher_extension.py": {
+   "file_sha256": [
+    "382cbc42957b8523bea1196be04b1d97491c3b5a8da60b3e8fa894c2222f5de6"
+   ],
+   "units": {
+    "CallbacksMP": [
+     "bd8a8faca498630e37e054611a4111bb3fd30f6915048112e72aaf434819e380"
+    ],
+    "CallbacksMP.init_callbacks": [
+     "930044dcd9d0638e1a8d5a82fef1dfe5fe5d01e44f33f4153e4b6dcfcf1b66d3"
+    ],
+    "PatcherInjection": [
+     "8bca1caa36f0f28a0519e91a3ef1842adf03142f6d2b0fbf9631b6633b5c79c0"
+    ],
+    "WrapperExecutor": [
+     "0b9593f47121ea95dd8de8c59ae3a10e8a0ae00b6ea9ff4f03fc2fe2ef5510ea"
+    ],
+    "WrapperExecutor.__call__": [
+     "671bc78eb4c3f0f1fff7e8e0f73c886938c4fb3da8275502597271de57842f62"
+    ],
+    "WrapperExecutor.__init__": [
+     "7fce309f9a149ea895349a29644a4e263407c8540843610b9933528a5e4a3c1d"
+    ],
+    "WrapperExecutor._create_next_executor": [
+     "1bcba5aab38172939a4edbbf9875e044f4802c7137a8da2f3e58da8fa3b3f826"
+    ],
+    "WrapperExecutor.execute": [
+     "1e1792a1ee5a305e865c3bf4438807ea734cbc75a88e7ec048c7d55975c1c50a"
+    ],
+    "WrapperExecutor.new_class_executor": [
+     "51337c012dcb11620ed661bc9b90cb3e2b99c71718b9d66a6daa87abe447a081"
+    ],
+    "WrapperExecutor.new_executor": [
+     "e33b1fb46ef2fbd2fbf264fe83ab7f2022f6c1e0cfdc2566e2c423564cd745c3"
+    ],
+    "WrappersMP": [
+     "bf403347033d2f6d282ed05c47361b171481f9c180e2520e4801bb8401510b47"
+    ],
+    "WrappersMP.init_wrappers": [
+     "241922b6921e455ebb867bb67d6abf4e14af8e461bdfe121424df9d9143fc7c5"
+    ],
+    "copy_nested_dicts": [
+     "e5796280c32b1fd8053fa4dad22b543410590b71f987a96b8fbfe2bb45ade2e2"
+    ],
+    "get_all_wrappers": [
+     "b8ee152a32cb08cd33578d486ac6f9cfde4e7bb29df0cb3de235e4b43b4d1839"
+    ]
+   }
+  },
+  "comfy/pinned_memory.py": {
+   "file_sha256": [
+    "9a8059fb1f1ecdcb2e2a457875179da6e8c11a346dde092215c520b99c0c8277"
+   ],
+   "units": {
+    "_add_to_bucket": [
+     "82c95c7b5c81ee1d47191a1c4c70f6a1689fe92d67a5e25b43235f7284fc4f7c"
+    ],
+    "_steal_pin": [
+     "4b51bcd88e42982ab65f2ac84e89eb69cf9328ff6e6ee8faa2f19439bb745968"
+    ],
+    "flush_pin": [
+     "6a1553e642a47e8be85fb11aa86ffefbf59230ccd3ceb6d4bdae9d87a3844921"
+    ],
+    "get_pin": [
+     "b0eddb8d1966580322bfc66e1f3a91bc9463c5341b8379a752dc819aeb9c4320"
+    ],
+    "pin_memory": [
+     "bdd4b27b11705131185a5d91f2d85c8895e08c0c2313a89d97a76737d680be0f"
+    ]
+   }
+  },
+  "comfy/ops.py": {
+   "file_sha256": [
+    "88a815fbacb03adff5cafeeb8b6c92d68a81b1b281e0c7dd1764d9b0751be3a2"
+   ],
+   "units": {
+    "CUBLAS_IS_AVAILABLE": [
+     "681dac3de902e5221ae5633c578cb2301d91d2e4f5b238a527b94fe87ec1c2d8"
+    ],
+    "CastBiasWeightContext": [
+     "1bbbe443e27e339ef6ecdd2ab40897066a60f0387c0864e70d1430e143004f8a"
+    ],
+    "CastBiasWeightContext.__enter__": [
+     "fc6808c141bdb0a7143520530c776c28e024bbf3db60b3d7af1c9bc224609601"
+    ],
+    "CastBiasWeightContext.__exit__": [
+     "64699b9aed184181eaecc2546212dd4775f7f65bf635e98150f999b7e674a378"
+    ],
+    "CastBiasWeightContext.__init__": [
+     "0510ce39a099a8188676bf47bb8018682153a838d205c14e0316724cc45baf4b"
+    ],
+    "CastWeightBiasOp": [
+     "b31eda0f278ff7853684d824084df62b77f9b9f7c563f35cf3e1c651c4835dfd"
+    ],
+    "CombinedLinear": [
+     "571b53e8fb5d5eb3759c8913a6b10d97a6deb4087e648a2ca1ee68f7741ab153"
+    ],
+    "CombinedLinear.__init__": [
+     "b7c53ab0dcea7cc570279a851d94d00162308df2de339abc8b6fc5bd5e2fd9b7"
+    ],
+    "CombinedLinear._full_precision_mm": [
+     "c0b67433ac35eccf042ec3690dac2ffbb2aa49b08baa731a73d9bd24802cbf94"
+    ],
+    "CombinedLinear.forward": [
+     "de53c7d5cbc93e2859f6801ec9cd137f3fa583b5171ef40c46a0f28e0744aa49"
+    ],
+    "CombinedLinear.linear_input_act": [
+     "48b2cb01c2d7b4702e985ed427f837c4db5a6d7255f056812f881e92ef3ea1f6"
+    ],
+    "CombinedLinear.prepare": [
+     "87fd4e91712ad0c202dbc6a858df686d8d7c6939a83edcea1b6f69af3af78669"
+    ],
+    "INPUT_ACT_EAGER": [
+     "f47b3a7e93d36113502fa6747687375e98d9d1a47afbc9bb945d799353ea5572"
+    ],
+    "MixedPrecisionOp": [
+     "c90b09305c0475317886c7afd86290bc31e06bbc6c8ea80a1b94f358dca8f159"
+    ],
+    "MixedPrecisionOp.can_use_quantized_matmul": [
+     "660305ce45f2ffac888fa914cb470e4fe0d141e25ac1c6fd87c697e936179090"
+    ],
+    "QuantLinearFunc": [
+     "b59ebf0f85c21053defc8fd9b6fa5c6120bbf6f24f907041c472eacb53c33001"
+    ],
+    "QuantLinearFunc.forward": [
+     "22f2f12b0745d80a70351a71d8e8405cee03090e93f552e59f3df3ca69d351b9"
+    ],
+    "SDPA_BACKEND_PRIORITY": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "SDPA_CONTIGUOUS_KV_L2_SIZE": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "WritableWeight": [
+     "58fcd7303dec885394dd18423abf919410621cf07d4d576c82285aa6272d28bc"
+    ],
+    "WritableWeight.__init__": [
+     "8ec8fdc41b0c8f7b916ed529bd68e35b65894b162188e72a43eb3efc663c1263"
+    ],
+    "_GROUPED_INT8_FORMATS": [
+     "084706b0f7bc0eccae41d3021c49cf992f0fb676b900421e1af0eac01b0fa499"
+    ],
+    "_INT8_COMPUTE_FORMATS": [
+     "63cd8c0b23ae872b5ca05b305a5f9f2301f78f95ac0e63b440eb445f2498e008"
+    ],
+    "_eager_input_act": [
+     "6478656f1194271c01707505965c3fc90f796d73fa428cf905ce57d5c2a21fe2"
+    ],
+    "_input_act_weight": [
+     "4ed73521ac32cee311a0db0c98e5ff377d211c43f25b317f017f9b2c17d3e027"
+    ],
+    "_linear_residual": [
+     "8e74bd588b1a7b9ecd159adf455ad7fc1443c027b877dfe26458068c0a04e72d"
+    ],
+    "_load_quantized_module": [
+     "5eb324dca4effa661c0cae28e91fe1e0b5825e1bd646a9f536d5a13f060cdb0c"
+    ],
+    "_quantized_apply": [
+     "ba856f28995ce5e3d9637de97ecc8edddf94fb2acbd7b300b7c289c740622daa"
+    ],
+    "_quantized_weight_state_dict": [
+     "19b87468701d8b3a3d1b7d4e689c44ccc837878cacc83f5a6bf081a23e0d0054"
+    ],
+    "_situ_eager": [
+     "2749b0309ecf270f7b1a78f099a03f6178a2abf8a59e2cdf3e3f0126e0abd084"
+    ],
+    "_swiglu_eager": [
+     "2b605fc7d2923eba72cdff434c4b8d3e3f725413f44e742353b10ee2da5f2270"
+    ],
+    "_try_quantized_linear_input_act": [
+     "06a005d7cb090b418f9b0beb147e92364939bfc7b6d5ac5bc0c5cc471a41be81"
+    ],
+    "attn_mask": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "bias": [
+     "a5ec3d41f7dfe7fc684407337533e1283477b2a543a0df868e400e4257e2860a"
+    ],
+    "cast_bias_weight": [
+     "98239e02e35d82325d0671df805822d0a4b899e1bf26bb61f9e90fd9f8b653d1"
+    ],
+    "cast_modules_with_vbar": [
+     "bf6499c841cdd0b8a953a3b4d24137df85daabeb13a5124d0a8fd14765cbb9ab"
+    ],
+    "cast_to_input": [
+     "040e0cd246e8db7fc4fb55b48aef1afed71c77ae6b212c527002e5ffa690e2d2"
+    ],
+    "cublas_ops": [
+     "1769a466939c20a787221c3a8dbfd1135fc10e3f2f6e13be4778e1dd5da48215"
+    ],
+    "cublas_ops.Linear": [
+     "3adf2f7a4b42d6a8ae481aeebf639511d6945c9adbaa317fab6c765a2b102fa9"
+    ],
+    "cublas_ops.Linear.forward": [
+     "507e61df37711beb719d3588883ce6cbc55544dc5bac7493723cf4caa0e0e274"
+    ],
+    "cublas_ops.Linear.forward_comfy_cast_weights": [
+     "c0607d9fd7fa35db97a2207182d9a01919b1125d0470998c7f416f5b48e1c3fe"
+    ],
+    "disable_weight_init": [
+     "b4e8c36c7a576bc6df3d12be5af17ef81fcf620b6c31135b64221cae29d4aba1"
+    ],
+    "disable_weight_init.Embedding": [
+     "804893ed08897e51077de43824f5d65d7e1f36c77d4020d0d733a65d98506b95"
+    ],
+    "disable_weight_init.Embedding.__init__": [
+     "319b2b45b5f6fc23104671af18183063bdf5cf656241a9dd437654030c53cfcb"
+    ],
+    "disable_weight_init.Embedding._load_from_state_dict": [
+     "55a293729c1fa2a4fe8db71a1a25de7ad3a956cc7d0ccb1d2386fc0a7674c75e"
+    ],
+    "disable_weight_init.Embedding.forward": [
+     "1f57bd88582dda4f4d9c6b782a85a47138934a8351eb9fe26d80285351001df6"
+    ],
+    "disable_weight_init.Embedding.forward_comfy_cast_weights": [
+     "2c2a28325b5f8136f4c05a8f1e143142c3e4ddf1d628357236f27be04348e44d"
+    ],
+    "disable_weight_init.Embedding.host_rows": [
+     "19ac6b0586a4147e133af1a20b339d2d3e4c64c1c027c156eef20d577dcb0045"
+    ],
+    "disable_weight_init.Linear": [
+     "1a818a074bea7ff44a2e9ad4354cd9820a0361914ed2f3e16120ada36b122ad6"
+    ],
+    "disable_weight_init.Linear.__init__": [
+     "bf14dbfbad9a2d64be04a46d3fda0b80f0a6532c3985cc6eadd0d8ccb9a5bf42"
+    ],
+    "disable_weight_init.Linear._load_from_state_dict": [
+     "4cd76ab1fe61a3983d10170bdb6dd9f6bd593bebc438310a658bb6671b962b95"
+    ],
+    "disable_weight_init.Linear.forward": [
+     "507e61df37711beb719d3588883ce6cbc55544dc5bac7493723cf4caa0e0e274"
+    ],
+    "disable_weight_init.Linear.forward_comfy_cast_weights": [
+     "35e8a76cb6dfb702d5a27ef0c64d5677c2b949ccd6b078fd963e28af34e7561b"
+    ],
+    "disable_weight_init._lazy_load_from_state_dict": [
+     "f9067ae90e92ad3c0881b33cf25c541591340941affc3cbff15a339b8811cf8d"
+    ],
+    "dropout_p": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "fp8_linear": [
+     "a599c32de42632e5aefc189c902ff7091b39efafc1024e2f6db0deb6455fc9d4"
+    ],
+    "fp8_ops": [
+     "40fc422faff19ae2654e35aa1b7a9c70bd5cc6793a3f71a78245d7699f6a177d"
+    ],
+    "fp8_ops.Linear": [
+     "6fc460acdbe64fc8ea14a182bbc79572649b5686fca1069177b0b8aafc7bbcf2"
+    ],
+    "fp8_ops.Linear.forward_comfy_cast_weights": [
+     "6add145413c7fb15382ef74e7c56c4a709269541d1ff1c155cf12843a727225f"
+    ],
+    "get_disabled_quant_formats": [
+     "fafd0bce68953af7bf820c414915e33025f9079ae64a993b0d829e36080ea77b"
+    ],
+    "gqa_repeat_factor": [
+     "5d997014bf758ab63c89a864159b212d16d8f54efb77e3c9fce850841162f092"
+    ],
+    "is_causal": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "k": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "manual_cast": [
+     "b85cb582fb10a23054bc785244bc7e9bfc5be707fd47d114415dae125e2e30b2"
+    ],
+    "manual_cast.Embedding": [
+     "74b12674f5812565e6f17113c0850e7300db21a48143acbff5b99f826af6097d"
+    ],
+    "manual_cast.Linear": [
+     "4b0b49a4803d0621326cc717832f032ad9385ed42dec7e8e841bf9b32525b3c8"
+    ],
+    "materialize_meta_param": [
+     "3361bf0419d03ef9cecc58db4ea726b6314b5c2531d1c0ba623f6e172b36419c"
+    ],
+    "mixed_precision_ops": [
+     "66cde630a3cb4c1a942d7f3fc914e1c78c82064abaa40c1e3dcd3f20a1eca866"
+    ],
+    "params": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "pick_operations": [
+     "5a2e74d0755bb29d3c8c23f3c62e3a5e43230ad130224d58a8b0b437cda70137"
+    ],
+    "props": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "repeat_kv_for_gqa": [
+     "b61bea71bc43cb5f2c72a902d1b1675eb2c5c873f5a00484c1cb82f9431c4b62"
+    ],
+    "resolve_cast_module_with_vbar": [
+     "9133e225229c3b982596bf746164c05db71434e047e845d7f7578797179ed161"
+    ],
+    "run_every_op": [
+     "5eeec36a5c6f83fc44f61c621888c1b0564b9b8194984759477046d2878b51cf"
+    ],
+    "supports_native_gqa": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "t": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "uncast_bias_weight": [
+     "fe5c6c599d15da384b8832ed56f89b09d7917d22443aad0f5410b6e919e25821"
+    ],
+    "v": [
+     "d1d7a0b968c33fec2a30341d647c348dbeb72192cb9f643ef2e56f583ac2a27c"
+    ],
+    "weight": [
+     "a5ec3d41f7dfe7fc684407337533e1283477b2a543a0df868e400e4257e2860a"
+    ]
+   }
+  },
+  "comfy/model_management.py": {
+   "file_sha256": [
+    "3ba44ecd998b2aff06b45acd9591b29c9f15f12d8f1dbed55ffba423578b5ba6",
+    "83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc"
+   ],
+   "units": {
+    "AMD_ENABLE_MIOPEN_ENV": [
+     "77e26caae7bd3d2151e550678abe54b1f84fa35c9f7adf99260e418436e6c247"
+    ],
+    "AMD_RDNA2_AND_OLDER_ARCH": [
+     "8a43fb8b93ed242f1b7f48180c3e311249cf8219a045e88b5cbade729daf30e1"
+    ],
+    "CPUState": [
+     "90ef8e86cd386baad89e9ef62701c0786b8f4b5e7860eadbde387e402b896850"
+    ],
+    "DEFAULT_AIMDO_CAST_BUFFER_RESERVATION_SIZE": [
+     "d000c5127f62e0d66186aaffcd32ec9ca10935e17e8c739c23aca7111bbd4d2b"
+    ],
+    "DIRTY_MMAPS": [
+     "8ea196a8706e607907ed161ea3c339601a699d1b01a5aaab8eb0db728d899dbd"
+    ],
+    "DISABLE_PINNED_MEMORY": [
+     "75989d2d7bd9202ebc51e405718222af75743b074c12397753c2662846fae4c9"
+    ],
+    "DISABLE_SMART_MEMORY": [
+     "1dfc6c4376da85e8c40f168735a4051bb1131278be6a07712f612e5d3fa3de6f"
+    ],
+    "ENABLE_PYTORCH_ATTENTION": [
+     "852f5e8e2eddf0675bcde333f409bc3e3ee050d7cd13c416d172ea832b295330"
+    ],
+    "EXTRA_RESERVED_VRAM": [
+     "0e51054972a898516d408a259a4d996b1e0d23f46c97358655c08e7438a79dd8"
+    ],
+    "FAST_PIN_SUBSETS": [
+     "69084ccfb092f26717e0431480554dcec3bc98e912c78834e47f4b5db5677658"
+    ],
+    "FORCE_FP32": [
+     "b782c02c9068b85dd1590d4b27ffe59f619ff42abe45955bafb93b70bd3edf1a"
+    ],
+    "InterruptProcessingException": [
+     "b709636f275af03d0a7b92d24fb6d47e22773035d15f5bb062f93496d8a1eb80"
+    ],
+    "LARGEST_AIMDO_CASTED_WEIGHT": [
+     "890c9236afb4120c64ce07a75ab3e2c490516d3e06da09e064ec14ff152c5dbe"
+    ],
+    "LARGEST_CASTED_WEIGHT": [
+     "cb44765f73dfa0228b1241b44bbf85816528403955601fa94ad91d99c6865271"
+    ],
+    "LOADED_PIN_SUBSETS": [
+     "2f326efea43ae396471ba73479012295d69e0ea07c685ad4317eab6802de26c4"
+    ],
+    "LORA_COMPUTE_DTYPES": [
+     "37889edfd8ba2b3280034ea2f309a038639613bb7055f4b7f22ed18653746690"
+    ],
+    "LoadedModel": [
+     "90c5bb20f4c7257dd6032d3fcb6c9a6159d29989ac0609d9cf7d7de1fd8ee21f"
+    ],
+    "LoadedModel.is_dead": [
+     "3f1fd506778d1e02c66de145e26a67e239e9ea4e49a810ae2ffb4ce5446649a1"
+    ],
+    "LoadedModel.model": [
+     "a01a5ad1f3dd5a44e6d0e44714956a39379dc8430f01666d69a394ac2589fe4e"
+    ],
+    "LoadedModel.model_memory": [
+     "c4eaf02d6883af925e297a7007d73baafe04b54a27ab80c3e38115554a09d943"
+    ],
+    "LoadedModel.model_offloaded_memory": [
+     "101384de390ba07f367cb46359570a1974e6b800c1486a729311c3c84ee20cd3"
+    ],
+    "LoadedModel.model_unload": [
+     "296b6c29e0f26dc281572f8fc6a0d66274c17e213a5738adc6d70cfe81be35b5"
+    ],
+    "MAX_PINNED_MEMORY": [
+     "b172c3a5bd143774be3021fda009d161c4aa50cd72cbaaed525832e9ecc30af7"
+    ],
+    "NUM_STREAMS": [
+     "780f75068ecaddf095f2a17d96ef30c08b18a2dff23eeeafa103356cdf708022"
+    ],
+    "PENDING_VBAR_CASTS": [
+     "7d96e0c880e630dfc379e01f97ec21fcaf6330ec4f29df672b811fc455a946d5"
+    ],
+    "PINNED_MEMORY": [
+     "4463345f5e5dda618f9f4bd9f4d72bb99da0c6bc4e31641e321eb6bbdc339641"
+    ],
+    "PINNING_ALLOWED_TYPES": [
+     "c895b5a5321095a8ff3f293cb8e24074a5f2707ad12c489cdefa203d6a11151d"
+    ],
+    "PIN_PRESSURE_HYSTERESIS": [
+     "becbd4c296719c6a35a8f5d74946557a20a68fd2d0bc0986e7a26f8be5528bea"
+    ],
+    "PIN_SUBSETS": [
+     "9422b4fef9c6d35e9d27683e46cd062bd3038288b85c2c47594dc29c1b8defda"
+    ],
+    "REGISTERABLE_PIN_HYSTERESIS": [
+     "e31424828af5696daab9125649da58ec2e59db24f4c7dcdc5cbbfa2dc38f3d6d"
+    ],
+    "STREAMS": [
+     "c403a0e529f0c3c1ea9836b3f3402c589914f13f05fd1b26c5158cf1dee059a8"
+    ],
+    "STREAM_AIMDO_CAST_BUFFERS": [
+     "ce9201b2710fb2cae6755f70aa8ee45f6069ccae82bb3c90a22ff202b3805b1e"
+    ],
+    "STREAM_CAST_BUFFERS": [
+     "e1405d63edeb9b32bc16f853367175108ab8b881ffb151070d3b4c614c06bcf0"
+    ],
+    "SUPPORT_FP8_OPS": [
+     "8450d99486734a2762612af2c202295b19fe6df8f36be40c32ea02b0ada760da"
+    ],
+    "TOTAL_PINNED_MEMORY": [
+     "7e3b10ed014b7455ffba2ef74e5b2be51eaa5fea5c8b00f385a9656199966d49"
+    ],
+    "VRAMState": [
+     "cef14bb5df9b98b91d388fa45f2d07a7f4ee0f2f4c5a2a56b549934657ecb63a"
+    ],
+    "WINDOWS": [
+     "4c00d040d703e711a1f34eada77081710ecbdffa1f26e100845f28df5a3fea81"
+    ],
+    "XFORMERS_ENABLED_VAE": [
+     "557c282d841eb6a0ee2aed3ef0e33dddf4008d0911dba17ed7399a6d2e6150ec"
+    ],
+    "XFORMERS_IS_AVAILABLE": [
+     "037b1adcc85ccb4c1d7495136360a8e5b7e53cfb0519ab81caa807c2e334de73"
+    ],
+    "XFORMERS_VERSION": [
+     "8f29916e6bebc9e102894e64859d3e471102fa20d1fd9ea36475f290c282be88"
+    ],
+    "_": [
+     "e5f51adaf62a59e68e6aaa403fac9af9a92f89d819a804020663d6bf1f6d4a87"
+    ],
+    "a": [
+     "57e030ad37d0cc49909a857af46aa445b19eea0e64044c65f74e6d5729a1ffd3"
+    ],
+    "aotriton_supported": [
+     "57e030ad37d0cc49909a857af46aa445b19eea0e64044c65f74e6d5729a1ffd3"
+    ],
+    "arch": [
+     "57e030ad37d0cc49909a857af46aa445b19eea0e64044c65f74e6d5729a1ffd3"
+    ],
+    "archive_model_dtypes": [
+     "a0f0ed615003d8ac2c8ccf3cdd0722e2c70f2441b4908bfd892f44ea0ea6360f"
+    ],
+    "cast_to": [
+     "271302319537f74b038079db828c941cb8f86548461684caee60219639bc4fc7"
+    ],
+    "cast_to_device": [
+     "596686bea42beaf3f14ca42c793e07a79ec75551d9cd60c2c2fc34087089c8a8"
+    ],
+    "cast_to_gathered": [
+     "8c5f02f1e32824dbd8d782e6f8f3b7cd228f5c675306b491ee8c22b0bf025548"
+    ],
+    "cleanup_cast_module": [
+     "7a2795ad0d93dba07e68478bda9942e6577a59dc882bf12f10653fbb7ef9f431"
+    ],
+    "cleanup_models_gc": [
+     "dfa87d085ec0e15be267152bcde976c70128af9b4f6f57f410c45da61e8b12e9"
+    ],
+    "cpu_mode": [
+     "1d0af7788e4bdab6dd00d497e6a0ecbc6cc522a3e5cc9b3f7a415086b335f539"
+    ],
+    "cpu_state": [
+     "44d2e2535df8b32ffb249d5533902c3dbb7170b1ec8dc0ff13e2e84fc190565d"
+    ],
+    "cuda_device_context": [
+     "f544c0b5e176b390c3e56689e018be62267f349811e02eca6f73af1829eb9372"
+    ],
+    "current_loaded_models": [
+     "bc18a83d40fcc1607d77aaa9ec8b63fe6ffc161c77ae2f14e359ab444d41b27e"
+    ],
+    "current_stream": [
+     "e92e9d9b8ce3a8fafd22b1527587a2e74d6e775c28b2e397c1609f1848be595c"
+    ],
+    "device": [
+     "b33e06e8646b953d8474240b47d84ee11483cf6ef5d8df1784da867c2feabdae"
+    ],
+    "device_supports_non_blocking": [
+     "23aad7c37865d8dcff159266cbad846d33ea58181a762fdd08a11f3c2de9faeb"
+    ],
+    "discard_cuda_async_error": [
+     "bb4d096c0e061b0e85c2ce8022478a5b6363a4ced94ed0b37bc91b45fb677159"
+    ],
+    "ensure_pin_budget": [
+     "bf04ac635692e9d8b2b59dc58a20183eade82617521ecfbf468d027fd06fe2de"
+    ],
+    "ensure_pin_registerable": [
+     "23e4795321cf0d61e409c0191450849f153ef3d646ce9d6b77a716d7f2e79f95"
+    ],
+    "extra_reserved_memory": [
+     "cccf85e6fdfe604d78070f8195048660ed6a25a503f072d9e1722182927d10a4"
+    ],
+    "force_channels_last": [
+     "7ccee7f319eb5f5d27b2688ff6ae0f38e62b3aaebe799b3483798e2add06b11f"
+    ],
+    "free_memory": [
+     "80ea11a1b6a61a9b83155b7f925bc99ef453e2a89e2e9574f6cde400d1a65de7",
+     "93eacc947318a56760a1515288e73fb7dda3b5d466fb5e511a8b005148315e0a"
+    ],
+    "free_model_pins": [
+     "c51a364715b9175b1e0c5992c673e55662172cb8f943be9e1ee08c3a159f4e7f"
+    ],
+    "free_pins": [
+     "a6d91b6c953cefc4d3b2c224110f92b8afe84b1c3efd831531fcc6fc51b13ce4"
+    ],
+    "free_registrations": [
+     "d305062a52e6fadd70de80c94e00033b49613782591e7cf9124bfc9d99ef0559"
+    ],
+    "get_aimdo_cast_buffer": [
+     "7d8e819c00684f730e55c0f20ea8e136835a5f2eb20c7bf1b8948cc8c0e89154"
+    ],
+    "get_all_torch_devices": [
+     "47dc4a2ed21facde3256962347fb4aa80a04d6486b11c54d97fe653b15230ade"
+    ],
+    "get_cast_buffer": [
+     "3854407e0d9537e737fcec79e72dda7ea0041b2c1501e8e88aca69bb1350fc9b"
+    ],
+    "get_disk_swap_total": [
+     "ea8066dd18479760ce0bfbed2fa175d0f3332174f58b5d4ae341909a6c9ee169"
+    ],
+    "get_free_memory": [
+     "b898fc14fc7159d48fcf695e40698f9b5d1aa096ab102e2901abbfd46ef821ca"
+    ],
+    "get_offload_stream": [
+     "5e6dc1c4a31e2fb6b767b25a0bb65b6ce7f86d5590dccc104f53f5e01ff0c1c0"
+    ],
+    "get_torch_device": [
+     "b52df98642b25df51435ad81e869d4808fd263dcf9aa322809140477912d9f97"
+    ],
+    "get_torch_device_name": [
+     "cecc04b06a530c6ec9ed7803c00f3c75dfb123d9df6fb739118a585cafa46078"
+    ],
+    "get_total_memory": [
+     "2f0ddf2c78e9b41305388e8edbdcd188b6970ae1d8396c4ae248665945f31e7c"
+    ],
+    "in_training": [
+     "df3cefbc61d0b1bcfb2804d52e59ba10882dd2eb1b6d026284f08629794e5647"
+    ],
+    "interrupt_processing": [
+     "a3c968a6f3061682e7ed3d627968e491d38e1914b6b91cea6168e71e816ebc9e"
+    ],
+    "interrupt_processing_mutex": [
+     "9ad048f65b0c34daed8ee55c1c171591bdbb08f017ebdc6bb5e48a75b00b53fe"
+    ],
+    "is_amd": [
+     "281623ae510ba8fc61acd9c432f3832502d24387ed007d1f250d4f4cf3c7a637"
+    ],
+    "is_ascend_npu": [
+     "8ab1fc1fee2aeee049d74a3f13bc535b9fdf3768b84613eb4944ea00ed121f3f"
+    ],
+    "is_device_cpu": [
+     "0f304bb06e81ab9e5e46a0572f420a817af938a8e8168d66fd0dc096946251af"
+    ],
+    "is_device_cuda": [
+     "a98fdc8d534015279514bf032b782b13ff16679525ab00c05e7546307d9274b8"
+    ],
+    "is_device_mps": [
+     "02a6acbe68c9bb4a9afd9ff0e5610cbe43d6a8873b578f685d55665b2857703a"
+    ],
+    "is_device_npu": [
+     "8f286135a0ddc73cfee1391630665b96921c37f29a08a8dcf52f535ec5977fa9"
+    ],
+    "is_device_type": [
+     "34b13141502c40392c2fba026d5109d1b7f5b79f4ccb1781524e0b93a0a5fd29"
+    ],
+    "is_device_xpu": [
+     "99cfa823a4ce3bdcefe7687404895698094080e425823b5c8998369e701952c4"
+    ],
+    "is_integrated_gpu": [
+     "ec0c1575c37f0a00423c0b77cc8f4f0d7b68c60e6ab56269fcea00096cab44b8"
+    ],
+    "is_intel_xpu": [
+     "54b2fe5a82f01de282d9bd1a989986a1ac9881a933b5a270bc5155d156f6a60b"
+    ],
+    "is_ixuca": [
+     "b4fdc529409f473b2c34fa47ff5c38f3a27089e77d9124000131dbc5b94dac50"
+    ],
+    "is_mlu": [
+     "f6f5f0e5d87f8f438f741245ca2689e653f1893f97447eb07d0965225632e8d6"
+    ],
+    "is_nvidia": [
+     "74fd67c5008a4b0fc9993425ba352d137710f97f1fa0c16a90ba6eb5210d1084"
+    ],
+    "ixuca_available": [
+     "0cf6f986671b88bf231eef9e4aae4795ea63877b362133ce49cfe8373915a31c"
+    ],
+    "lora_compute_dtype": [
+     "fb592c4d45e91b502dc66216175b9b3a43eedc8ae737308c0b120742b1d2ecb0"
+    ],
+    "mark_mmap_dirty": [
+     "a2ad1d28cc24341439061d84c084b1b59e2cbf947be91bed0c3ad452176790b0"
+    ],
+    "maximum_vram_for_weights": [
+     "0a1d746d9428da20f7880c723eb31f7cd2e1af54e80d3f3104a884c725ebb5a5"
+    ],
+    "minimum_inference_memory": [
+     "63a5d1589aa1cc9de41d53053b5f8128442821b6342dec9c8bf3acee11f850bd"
+    ],
+    "mlu_available": [
+     "1ca67a3bd022818da5a12c28f911c833fdc741364ff7e4561ac27248c89717a0"
+    ],
+    "models_for_pin_eviction": [
+     "26e3a1b8a90c41870ec101317c951658aec448caad6c166bd9b7e312e3f62400"
+    ],
+    "module_size": [
+     "86e3548d4596f328a616595a5194c93bb9915cfeba1034131053f2cd006d766b"
+    ],
+    "mps_mode": [
+     "b530e3a56e1828a23b699656b197f27c3e8054f21be2275b797d53cec345448d"
+    ],
+    "new_stream": [
+     "11a2f247ea29ceb4dcbbb9d658aad465cb5a6c7b99d458447c3003989ce442b6"
+    ],
+    "npu_available": [
+     "5caea1916f8c8952ebfe50f867a966e5eb0e8d9771c7e9ad5f5c2a93eb9517f2"
+    ],
+    "params": [
+     "57e030ad37d0cc49909a857af46aa445b19eea0e64044c65f74e6d5729a1ffd3"
+    ],
+    "pin_eviction_tiers": [
+     "72dafcb25865d788f5b332f67d6835a6f513d7b51826ad81af919bccbf702692"
+    ],
+    "pin_memory": [
+     "f83e8c7c48789e61ba994cb830a3b1b02453a34c2f0ea8130e216fadfe6deaae"
+    ],
+    "pinned_hostbuf_size": [
+     "faeb396f6f336b1d8c20ca3406a7946e4030c083359d1749e0e2cf510aed2949"
+    ],
+    "q": [
+     "57e030ad37d0cc49909a857af46aa445b19eea0e64044c65f74e6d5729a1ffd3"
+    ],
+    "ram": [
+     "95bc3aa5e391eb90d8875675902f6e567c74a9fdeb0de11eba8fb6fe5f7492df"
+    ],
+    "registration_eviction_tiers": [
+     "fbccf8abe1fbf619d7dc90b44676a3c5a3918adaea30b00997fbe4f004ed08be"
+    ],
+    "rocm_version": [
+     "57e030ad37d0cc49909a857af46aa445b19eea0e64044c65f74e6d5729a1ffd3"
+    ],
+    "set_vram_to": [
+     "fe4e3e651910f72f43c737def258bcabd16bdc8fa6e9a4b3379aa21dc7d722f1"
+    ],
+    "should_use_fp16": [
+     "9871f674eb8b059d6dd854d95c93d349d12178253e625e1361bab74d860ad578"
+    ],
+    "slow_int8_compute": [
+     "97ccdc74286e2053951edbb2dbbd32872802d8085b2e5f5d3599df952b59742d"
+    ],
+    "soft_empty_cache": [
+     "1d0d3c468dba6a57b4661434191d621b7d7035b40a8f5c3a3db8723965275f49"
+    ],
+    "stream_counters": [
+     "43c45ca39969977de6791a9e2a0616efb95a815d1f4e348f50c13a8284df19a5"
+    ],
+    "supports_fp8_compute": [
+     "9c9bb673aaf329e767a3f906122e69f3dc1b8e01bb4d5adb76c7c1347fff74af"
+    ],
+    "supports_int8_compute": [
+     "25bb93f0590c7f3bb63593832b91a5c09246a0f5818b207efd7e3bdde74407ec"
+    ],
+    "supports_mxfp8_compute": [
+     "684bca5a7a3a1b65f4244eb3ab94317b7fd2f42f200aaf096ef71f91445c08aa"
+    ],
+    "supports_nvfp4_compute": [
+     "b8beb5f344da4632629c7fd34a5d278880bf5f8d474876d1d9c7bf6a88e2b2fa"
+    ],
+    "swap": [
+     "95bc3aa5e391eb90d8875675902f6e567c74a9fdeb0de11eba8fb6fe5f7492df"
+    ],
+    "sync_all_offload_streams": [
+     "edc6fc0e058ac9fd19d189992f96d7a23f7a37bd83a9fcef24c089f9863e4a8d"
+    ],
+    "sync_stream": [
+     "09b448b3d31591e628db8eb6f8259a231ea4269d036560f31d848e50295c43a7"
+    ],
+    "synchronize": [
+     "adc3fa62884bbc63bf50b3e222b05eb5be3c97025529733ab639fc40d37511b1"
+    ],
+    "temp": [
+     "f53389559ed66b1d8656fb65a1832c71731325e5d980ec8120138d09042bd73a"
+    ],
+    "throw_exception_if_processing_interrupted": [
+     "52d008cbf89c043173e3077f4e3bf7bc408729bf8ae33609539f7e0a6b0f574c"
+    ],
+    "torch_version": [
+     "807c5242348c954251c6ac5aecf9ec5cc5fe60178fb8fab137a1c72f3252f08a"
+    ],
+    "torch_version_numeric": [
+     "f53389559ed66b1d8656fb65a1832c71731325e5d980ec8120138d09042bd73a"
+    ],
+    "total_vram": [
+     "e72e8917017f7c01b15d404394bf5e1e00cc49b6344b77381f6eff7b83997b09"
+    ],
+    "training_fp8_bwd": [
+     "5645a99be65bcf16d0baeebe59fef6ddeb2d97ab75ff59b31f39161d9fd1fab6"
+    ],
+    "uncast_weights": [
+     "b3978181f122241c8349875afe02017b73699630d728a6bf87f7e5310f48c80d"
+    ],
+    "unload_model_and_clones": [
+     "bc3c53e8c412f7645a3adef86500ff71fbf234f09f731314ee3658a887560feb"
+    ],
+    "unpin_memory": [
+     "55217aa5f44966fb24c0f45aa51578795e8e85e2045a7597eb5c0690ab8c0f48"
+    ],
+    "vram_state": [
+     "f108b5c66ed1024e709aa5d687517d5fc00c6d7de07c8615abf95a7f83cb7691"
+    ],
+    "xpu_available": [
+     "cb7e8f279355935a3c2b97163edad034202f8b0086a04d5bd5808d3369ec893e"
+    ]
+   }
+  },
+  "comfy/memory_management.py": {
+   "file_sha256": [
+    "7849836992b1bb77e127567a2577bdfd9321e83ead14b53c8db0bf42323ee406"
+   ],
+   "units": {
+    "RAM_CACHE_HEADROOM": [
+     "1ddcd4dc299ff4bed8421cd241bb1f0f48cb2c552fc3cc36bcdc56b3a5ffb710"
+    ],
+    "TensorFileSlice": [
+     "683e71ccb63e367de63b0f24cff04bf6a9b46f29b0f15d894c31f82daa3fa6b5"
+    ],
+    "TensorGeometry": [
+     "47b4cbd2a43b729588efdc0e10f1b9d7a167e4e682c63c506f628ca09a597101"
+    ],
+    "TensorGeometry.element_size": [
+     "5de07c4d75876626d7757558bb68ff9dbbc8ff747ac1dbab8d6da875b64ed62c"
+    ],
+    "TensorGeometry.numel": [
+     "89ea2fd73a7a5efdf6fbe916339484333017230f85fa5887a88688bc2137d47a"
+    ],
+    "aimdo_enabled": [
+     "b5f6057bacb522b197587b7afbd30f02ca5901308f367f6929157714906c0f34"
+    ],
+    "cat_gathered": [
+     "0e02fe0fc18e07bbcc86017853100f1c42bde3e416db312a2796c6204767b1d9"
+    ],
+    "extra_ram_release": [
+     "815842a431d50783a63d69ce7cad2e0f779b38c303cc6cb61a169b7019ec88a3"
+    ],
+    "extra_ram_release_callback": [
+     "2d56a1540a84736d395c6d70d5de4977875465c64d156ce2083c0fcf980bb6b9"
+    ],
+    "interpret_gathered_like": [
+     "5c24dd0e44ab7b334dd9882de87196014e5d8eba9fd68358d9d30f70e3b33b1a"
+    ],
+    "read_tensor_file_slice_into": [
+     "d262c6b38af921504ed5d0ed886d9f3d907f4d28078f6ef0173b308d981bc1d9"
+    ],
+    "tensors_to_geometries": [
+     "d5c781df1c7de0f74557f0dc495f551a8863f0d321e024739925d5aa9d1bb813"
+    ],
+    "vram_aligned_size": [
+     "89a110347811c0cc1fe3c1cfc60ab501af6fabf3a06ea7eb537d189cd64b9f7d"
+    ],
+    "write_tensor_file_slice": [
+     "706adf18411ba7aa35889d94e28bef7193ba956ada7479e962ba59f31f1065b3"
+    ]
+   }
+  },
+  "comfy/model_patcher.py": {
+   "file_sha256": [
+    "4e8a7261150aef9d4a091bd5bedfd3cae55e4e6087c23b7803f79283462f3b5d"
+   ],
+   "units": {
+    "AutoPatcherEjector": [
+     "56da11161f85216132dd907e4ae5fb27235b8a9cb4e7abc6f74ca5094dd3c587"
+    ],
+    "AutoPatcherEjector.__init__": [
+     "b23e2d4b86c78bcaed1d1c5a1acb1179b6a573d8c16732b9c9f483645919623e"
+    ],
+    "CoreModelPatcher": [
+     "6aee970770fac8305eb34723b38b157fe66c82e7e03dd48cb42283b68ec047f3"
+    ],
+    "CustomTorchDevice": [
+     "a2f3225ec91a65f2ccbaef858cd02145a6503e77b2797d4af95e1823767f21ce"
+    ],
+    "LOWVRAM_PATCH_ESTIMATE_MATH_FACTOR": [
+     "825fda4fe858d08c40c7bc907cab74f59edb5afda366e63610afac8a975a4bcb"
+    ],
+    "LazyCastingParam": [
+     "b284173ba8aab63cb2aa3efeef4690f44cb6e98f41f3a15ed2cecef5517509da"
+    ],
+    "LazyCastingParam.__init__": [
+     "af703a80c235e1ea03987aa6c7ccc59e7faa8f527726dfad463181567795518d"
+    ],
+    "LazyCastingParam.__new__": [
+     "e0f55386cb849a0e97254a3a87b5519786905aa9bc8beafe48f5993013907e94"
+    ],
+    "LazyCastingParam.device": [
+     "967258348e4b73e8f9e4e4217bc6871aaf0fe5ff421e84c624c5678d8d249259"
+    ],
+    "LazyCastingParam.to": [
+     "a9232c0a79f665cc7350739f15afe74d00a852ec5781f9b680f8265e7096653e"
+    ],
+    "LazyCastingParamPiece": [
+     "184e38754da6e27b05ad88fd0888c66031fff46ca09b30cbb0a829c3070e4568"
+    ],
+    "LazyCastingParamPiece.__init__": [
+     "c77217652e8af0e9732eeff3967d4905af8087f918b4895ad5abfaa762e2c58f"
+    ],
+    "LazyCastingParamPiece.__new__": [
+     "2451eb58bd9fbbff65ccca8ad6a5128b33601b7b2e28e7a7c319970f8b67f7a5"
+    ],
+    "LazyCastingParamPiece.device": [
+     "967258348e4b73e8f9e4e4217bc6871aaf0fe5ff421e84c624c5678d8d249259"
+    ],
+    "LazyCastingParamPiece.to": [
+     "877491ade39e71ea4422cac8d17cb2e446baa14fec69663f8b50b583f4a23794"
+    ],
+    "LazyCastingQuantizedParam": [
+     "4c57879c2e997b0fb41627da000c644e37663cc65ec5ed38d5bb92d3cf2bf141"
+    ],
+    "LazyCastingQuantizedParam.__init__": [
+     "a6df9c5fd3848d551c46d6eca918ed003f4f55d1603e8d5bf7b143845f78e6c2"
+    ],
+    "LazyCastingQuantizedParam.state_dict_tensor": [
+     "95132ca85d3ae2fef0b535e08769baf241acb89be8dda3d86348ead63d855a3f"
+    ],
+    "LowVramPatch": [
+     "50550ef08669835340270ae0a92aaf47be57fa33d00c0ac38fc4c0294d4d3188"
+    ],
+    "LowVramPatch.__call__": [
+     "57a9e17a12ef3d501ddee0667c4124a58421db8368ce225e7d12dd742d2c11fd"
+    ],
+    "LowVramPatch.__init__": [
+     "677dd1248bab358141abd2f6be31a6adbf9ff7b089c8a280caf99b85bcaa92e7"
+    ],
+    "LowVramPatch.clear_prepared": [
+     "4f0a9d20e2351cdb579d85bb96dbb75569a62ed7168faac3e3c40b9bee35bf15"
+    ],
+    "LowVramPatch.memory_required": [
+     "49e5a3509454b1a913d34dfeedf5e40d0cea7970e9d30f59e39567550b434f58"
+    ],
+    "LowVramPatch.prepare": [
+     "a9324f09d67fcecf987aebb87e7eec04376b0dbfff039e749729ec44532963e7"
+    ],
+    "MemoryCounter": [
+     "8c707df03a0a258335d24c2dff6c7ac953edaf5f4c5a99e09ec1661b5ea7f26f"
+    ],
+    "MemoryCounter.__init__": [
+     "e69dd6bc9fba35bbde247d3f9cde3603bf3673d4990d9dfcabda50f7030e2fde"
+    ],
+    "MemoryCounter.decrement": [
+     "0734107637733e4d704d4885140a1749ee787a456e3f926814f9de515e36c141"
+    ],
+    "MemoryCounter.is_useable": [
+     "7e522e498aa2e1f11e330c489eb7b3821f28ed6f9d67d673cfe8af311537ee5f"
+    ],
+    "MemoryCounter.use": [
+     "89b534dc3dfcb54e59d098197497bfcbbe62458ab0cc27bf926728db4213ce9c"
+    ],
+    "ModelPatcher": [
+     "abd1534d96fbd6a331d47aaf295dd42fabbfa8dde0c7643c6792682b1932788d"
+    ],
+    "ModelPatcher.__del__": [
+     "fb0ae849c25b5e3fa26eaaf12e4df26fe58e3e572f38cea0f698f61d5f83b2e1"
+    ],
+    "ModelPatcher.__init__": [
+     "e85dff8a37a9fd7f0954ea57062488bbcaf8d0ce3905d0c2455d22ead1e41a1f"
+    ],
+    "ModelPatcher._handle_changed_hook_keyframes": [
+     "a6713d12c1a8cfccc6634f77e8b733f185f7db64154e635f7540560fc9770493"
+    ],
+    "ModelPatcher._load_list": [
+     "28e324d01d58cfc8b2e34d63fec7f1824a2839ef33addd9d7feb47ce288a3856"
+    ],
+    "ModelPatcher.add_callback": [
+     "cb1abc689e1f85eed68b6c59f23a821b29dc1614e3215e0550da2de27c373c58"
+    ],
+    "ModelPatcher.add_callback_with_key": [
+     "3699256f21caf5d345c6533d61b9fa852cd4f5472538da3e68a8492d4e98f670"
+    ],
+    "ModelPatcher.add_hook_patches": [
+     "5dd3ef7026de23577a195999ce52327f3e20e31df57eff531068a4498fd17cfa"
+    ],
+    "ModelPatcher.add_object_patch": [
+     "66ee6e512c1cf9e6db2ba0a57f6f18d2c061592adcb65e71bbf960413b734fe1"
+    ],
+    "ModelPatcher.add_patches": [
+     "23dfd01db419b1907f927b56e15b07e2e4e2b2dbf8a605d3f39276660b23b98d"
+    ],
+    "ModelPatcher.add_weight_wrapper": [
+     "26b9e3700918fa6d074a80f5377a039522d9fe46c92da797616eef7fc6e88329"
+    ],
+    "ModelPatcher.add_wrapper": [
+     "59ded366d2d59981ecf6ebf3fd008ad5dc728431504e04ec365cd096cdcfc73c"
+    ],
+    "ModelPatcher.add_wrapper_with_key": [
+     "4d5500ec3702dbb656646881312b395305a4929256c06868b6b781cac0f6c4df"
+    ],
+    "ModelPatcher.apply_hooks": [
+     "5f94014f991bdd74c57e750e1943c36b1d11d90ea68147f804e89d1a71589298"
+    ],
+    "ModelPatcher.calculate_weight": [
+     "b7c72c07b6033210edbc51cc2473ae3af768f8da4fc802fc969d7467c8ddd2d8"
+    ],
+    "ModelPatcher.clean_hooks": [
+     "360a883c2108b9837a5eb527e3555903eb8d9fa92a894fac1bd45c810b642d19"
+    ],
+    "ModelPatcher.cleanup": [
+     "b1b79471388c627bb6e5f13dcf70f9859401d51d8d3fc72195cd1efc212d368c"
+    ],
+    "ModelPatcher.clear_cached_hook_weights": [
+     "d565ef6deecdb7628bcb9bbc9c0232d670c43228894ee1a2a423f3e6e8c9f410"
+    ],
+    "ModelPatcher.clone": [
+     "5e329a5573ac24262af98e60336632901b5695bb00ffe99271a2909fdc6eb6d8"
+    ],
+    "ModelPatcher.clone_has_same_weights": [
+     "bfa72f054300475f5c2ec2efcd59b4fb28da2e5596985b4ac5e34ae33ef2fa6c"
+    ],
+    "ModelPatcher.current_loaded_device": [
+     "24de14b1ba24e1c051773cd719f94ba8bdebc1c3a53eb27103efe2b4c6df80e8"
+    ],
+    "ModelPatcher.deepclone_multigpu": [
+     "fe0404e0bd708b7efa7548a042e74a84b259f99a36bdc7457c52e40af8e592e7"
+    ],
+    "ModelPatcher.detach": [
+     "ea914a9f93b57bf01fe50901345a4709591d8b4ef691bee6cc744bd26e48a0cb"
+    ],
+    "ModelPatcher.disable_model_cfg1_optimization": [
+     "63a83e49534f1eef0685b085432c029144c0ef6f7b7f6f7290488fe33aa63d25"
+    ],
+    "ModelPatcher.eject_model": [
+     "d78365199f5b8beb2a1d02429f9591a30999e05dedd40161b0c411484b785251"
+    ],
+    "ModelPatcher.get_additional_models": [
+     "f6eea9c0b7d83d6bbcfc9ee2529d61a4cc7fe73f1cb042d4920db7a947f9bedd"
+    ],
+    "ModelPatcher.get_additional_models_with_key": [
+     "5b2ec1d1e062dd8e2fdd1ff9771837da7dcba6beb1a31c2333e35d984ac7a884"
+    ],
+    "ModelPatcher.get_all_callbacks": [
+     "d5fd557332e0ce4e2d3ef77ccad35c4c26103c96d314d6d0d8fcc0a9fc3a0312"
+    ],
+    "ModelPatcher.get_all_wrappers": [
+     "2bac6671d71869bb1d1bb4816ab7246d103adaec61c6c1d4b6da62c154cf7fcf"
+    ],
+    "ModelPatcher.get_attachment": [
+     "c4e9f5a4e5cbfbde995a5263b569b9714061cd5e4d3189ca0cb023725af22f7a"
+    ],
+    "ModelPatcher.get_callbacks": [
+     "e9330cc72a89e828f5a7b2a7c620ad9aee9553858737a90267d2c396b156973d"
+    ],
+    "ModelPatcher.get_clone_model_override": [
+     "a05d96c254e9621ef66e36fa359bf552e58a8655b082422b6cfc1a1e57ca1cc4"
+    ],
+    "ModelPatcher.get_combined_hook_patches": [
+     "a26005dd10999a0e250c1f6a8421423cb44442229fe87a75f7cbdb0fd8942f77"
+    ],
+    "ModelPatcher.get_free_memory": [
+     "f058d74129ac8200ffe015fd0e2ee8d143f986289d157fcd872fed9dc6c0d9bb"
+    ],
+    "ModelPatcher.get_injections": [
+     "0f2865ecb8c95317492440e191a80b009c1c5e9830a2eb009cb390faa65b321f"
+    ],
+    "ModelPatcher.get_key_patches": [
+     "4efe7f2378ecc297c4f6e686432d2ae9a288e68ba4217b4d72137419bf43113c"
+    ],
+    "ModelPatcher.get_model_object": [
+     "889ff4b7037d628bbd363327f28641887b9d4f746e06e043f0cd0398c293f2fb"
+    ],
+    "ModelPatcher.get_nested_additional_models": [
+     "328193ece853963effaae131468fc32d7e946ed627e391887a9f34d221dfff90"
+    ],
+    "ModelPatcher.get_wrappers": [
+     "781ccd029a13da4a0f37aa1c2b4b4206e50a9b75199cc3eb19caea8d1b6b90bb"
+    ],
+    "ModelPatcher.inject_model": [
+     "58c776f8f4b852f49774032ba9f0c80fbe05c0cd1a5fa29c703b6ad4f8dbf522"
+    ],
+    "ModelPatcher.is_clone": [
+     "5c6d8b44e059150d5d1464b41d217badf2d6bb90557509dbbcd545b4123ec1db"
+    ],
+    "ModelPatcher.is_dynamic": [
+     "4c56304d34a98ffb02b9a1d6597e672f32800b0ead489a554802c11b34dee7b3"
+    ],
+    "ModelPatcher.load": [
+     "9780907029294fde44f404f3c1a94f1459f96ed4158135623c4c52dbebfe2839"
+    ],
+    "ModelPatcher.loaded_ram_size": [
+     "d6e22935c78b8139983fd655087a8f42165e143f29a197423a2e9d3561380c6a"
+    ],
+    "ModelPatcher.loaded_size": [
+     "50007809fc52f114ee22de9da9e6c8ada7ada7ce3c0d7d64176573d522035b42"
+    ],
+    "ModelPatcher.lowvram_patch_counter": [
+     "43c3f327e1b20b73fa5ee29adbc8288492435e9144bdd373e400333c56b2c8be"
+    ],
+    "ModelPatcher.match_multigpu_clones": [
+     "70bee7c6bf72cd314481b1e71e47a1959aed3e8645fd9acd6c3ee8a70227f644"
+    ],
+    "ModelPatcher.memory_required": [
+     "dd0fbc827606631c1157de06ef24167274ed56f21dd73aa3296ce1353b695eae"
+    ],
+    "ModelPatcher.model_dtype": [
+     "6df9483d9ba1340a5bda63e3122f9fb930fef017924a2585569b22a9d8a97f7c"
+    ],
+    "ModelPatcher.model_patches_call_function": [
+     "0c953746760955db3deb8f8b1cd85f44575ebb5a2a69a7b2bd0aa71c944683cb"
+    ],
+    "ModelPatcher.model_patches_models": [
+     "7a9cf682a811d7787516debb582f70b88dc3f011d589aa17f133bd655bd9c3fa"
+    ],
+    "ModelPatcher.model_patches_to": [
+     "ff6d3b07379d6c25f052608c53ecc5119f95ad0ac169915a57445f014141f5ae"
+    ],
+    "ModelPatcher.model_size": [
+     "3db286eda4ad21ff972ed2353f935a25c62cf3e78e57319fe996980a5f73949d"
+    ],
+    "ModelPatcher.model_state_dict": [
+     "e57002e57c4447b9198b16796bb76db5b0d0b7d50b46acbcd923ac4cf9fbb041"
+    ],
+    "ModelPatcher.model_state_dict_for_saving": [
+     "0c94cd3d70718ee2eb4d1818a820f30e88ecadb5a2f823bbc6cbb7da6101c3a4"
+    ],
+    "ModelPatcher.partially_load": [
+     "8bfae52a11333d53bfbb458b1846f014147ba32500f22da0e266879d31e529be"
+    ],
+    "ModelPatcher.partially_unload": [
+     "639461cce6bb6174f32cde165f8ddd497164056cde5d525a40678c5fa2846997"
+    ],
+    "ModelPatcher.partially_unload_ram": [
+     "5ef66c962ae96f999a14aebaf1b32a1a3876e0d2085318ed22277aee3684b652"
+    ],
+    "ModelPatcher.patch_cached_hook_weights": [
+     "58b903c3d5a0b0f53abb178e05aaf3e4f92153baa3a1e33fbb0fe858bdc2c157"
+    ],
+    "ModelPatcher.patch_hook_weight_to_device": [
+     "12cd63a7a0be3072e122e154ec96d3a29b97b33ad771eae2883eefbf1c0daf45"
+    ],
+    "ModelPatcher.patch_hooks": [
+     "56e2683189a0318bca8a155e7689613d338bf01a82d88aca1dc99be4b0d88d65"
+    ],
+    "ModelPatcher.patch_model": [
+     "e9c5979c815191fb34f6317f28d9bb43c2e94fef13a64836c417bd654e3307ba"
+    ],
+    "ModelPatcher.patch_weight_to_device": [
+     "cc07c7d5834021298e2922c46bd11241448598d2fbbe861fdd19598874b03dd1"
+    ],
+    "ModelPatcher.pin_weight_to_device": [
+     "aa356ba25d957c58afaf1927920579f894c5aba4a96416f3822f29fe40c8ea47"
+    ],
+    "ModelPatcher.pinned_memory_size": [
+     "292e42c0f7dc322b5b588e4812bc10bfbf61900ee05d2503b5c01757e70b72e7"
+    ],
+    "ModelPatcher.pre_run": [
+     "2a0b7f566f0d227eb3c3f48e982c4550b06b220f37bef699e2ddda52de3b1f52"
+    ],
+    "ModelPatcher.prepare_hook_patches_current_keyframe": [
+     "1e849bceaad6bddfd0289cbf7906feb4b898f1905c06851d9263caf12953220e"
+    ],
+    "ModelPatcher.prepare_state": [
+     "5061c193002ed6fb1ff14c422520e216a5931acc255969d05a3804eaf409be25"
+    ],
+    "ModelPatcher.register_all_hook_patches": [
+     "5e89ebc7dca92bb3bae590c0c8fbb6ce041d3a0bf094465d7f93c29142f7dea9"
+    ],
+    "ModelPatcher.remove_additional_models": [
+     "25234538a977bfa242c70bf3a61e1ea46e99dc2a7047c2dda8be5fc382e86627"
+    ],
+    "ModelPatcher.remove_attachments": [
+     "e02eef0f974b1a575ba88e14ae2179930276a79cef1a8b9ea079842923e1260b"
+    ],
+    "ModelPatcher.remove_callbacks_with_key": [
+     "a381fe93c0790e0c6b8c751a424fe6f4fde5fca3ec9bd56f1a7fced9f9c372d8"
+    ],
+    "ModelPatcher.remove_injections": [
+     "53e97b267fe9f0fe7a52d6e405fae44e3561e8f2b35d3a82389b4e9d53b922f8"
+    ],
+    "ModelPatcher.remove_wrappers_with_key": [
+     "0aea846482a0c760ca5305c65fe318548790586da694e448395e4acd506fe66a"
+    ],
+    "ModelPatcher.restore_hook_patches": [
+     "ef0ff87a99c24ae1837a71f859144e666c5cd092ee6988c14fb3974d8741271b"
+    ],
+    "ModelPatcher.set_additional_models": [
+     "733d6058a5b6f223645a038c9c81e9334be88b72cc01271a7c63fae5eccd5515"
+    ],
+    "ModelPatcher.set_attachments": [
+     "96c572d4992c17c95d546d3d6d73bfd2399a2f54e233ebfcd6013aedeafb6fc6"
+    ],
+    "ModelPatcher.set_hook_mode": [
+     "d4092da052ed8ecd1e4e2a029bbe9db2e6f5c8253e1e795f96f3915fcbb74816"
+    ],
+    "ModelPatcher.set_injections": [
+     "c03a4e4cc809070f19ab804651efcd47fe5d57f27b7082fd6b776f836253bf05"
+    ],
+    "ModelPatcher.set_model_attn1_output_patch": [
+     "1f4dd6cd76dbc52a229941f1be5d8f0a543e2477a1395d0f392fc7cdc04d526a"
+    ],
+    "ModelPatcher.set_model_attn1_patch": [
+     "fab9dc6ede744488f44722237e618e6a1c00760cfdad071fdd1e01148fc4ef46"
+    ],
+    "ModelPatcher.set_model_attn1_replace": [
+     "169c707450e313502a3b1fb2f335dc7c3b6ff459e884f8d110c3cb1f36b17e53"
+    ],
+    "ModelPatcher.set_model_attn2_output_patch": [
+     "32bc054c9bd908a64e0246d88c926ca9b95f893e80dd62465d9cda0003d92522"
+    ],
+    "ModelPatcher.set_model_attn2_patch": [
+     "06a1d43005b65180e8c10380114d47302f09877176fde6ae2b1bbeb76178508b"
+    ],
+    "ModelPatcher.set_model_attn2_replace": [
+     "6952215f2cf239b2f18b86e08586cc019bae562f43418aa65635a40fa337a61d"
+    ],
+    "ModelPatcher.set_model_compute_dtype": [
+     "29dc1409205b224f7ebe832142dfa89e129ac8a6d8b6433b8335b8b211b465d4"
+    ],
+    "ModelPatcher.set_model_denoise_mask_function": [
+     "628bb57172c36cca54cc659f17e001c3b38a13f21077df916d8d27c5700d8f16"
+    ],
+    "ModelPatcher.set_model_double_block_patch": [
+     "ae2c9727946f617473d25385ef0751dc30ac89c5135853ff47b8789a36620e6e"
+    ],
+    "ModelPatcher.set_model_emb_patch": [
+     "e905125204445ecff526493aac7236e5f97ea3a02227e35c977c0a531d158e27"
+    ],
+    "ModelPatcher.set_model_forward_timestep_embed_patch": [
+     "a76c8c3bfd58aa660864c3e86f116c3818e7a205b001495b64c032e797672195"
+    ],
+    "ModelPatcher.set_model_input_block_patch": [
+     "ed8711e35df5179fd3e55e3a367394a59ba0213316ac6af1bf549d7503469116"
+    ],
+    "ModelPatcher.set_model_input_block_patch_after_skip": [
+     "905ec9d404fbccda315e2110b0687e4b0e4c8c3c559892b9e15983840f40fd13"
+    ],
+    "ModelPatcher.set_model_middle_block_after_patch": [
+     "3a2f46d46258b54e5debd82dd184d8208d0e34975f39e8fb114d3397f79411ae"
+    ],
+    "ModelPatcher.set_model_noise_refiner_patch": [
+     "cdd76310a19a071f16b18738fcb65830e9e016eac2bd47e87e99e20509548340"
+    ],
+    "ModelPatcher.set_model_optimized_attention": [
+     "d9f26132d7bfa3f63f1a36306d615f71d91a9461a20e434dbcfda2b0c2cee738"
+    ],
+    "ModelPatcher.set_model_output_block_patch": [
+     "541246c623b002ddcc0777db0386d3a702c600ba80cb925c5b4e0102cc6221bf"
+    ],
+    "ModelPatcher.set_model_patch": [
+     "b3996698bca16815b725951637da243d59e9a5da43e40aea86e34f5dbdb12595"
+    ],
+    "ModelPatcher.set_model_patch_replace": [
+     "3e398310d5bee21fa869c4d488d6cae7e355bc46d4e8a4dd7c3d8ed71e056818"
+    ],
+    "ModelPatcher.set_model_post_input_patch": [
+     "99f28c9572a8a927d5b05e091f0cee2840c675feaf1ac9c9f45d5676e73b29cd"
+    ],
+    "ModelPatcher.set_model_rope_options": [
+     "eb70a892081022f641cb4ce0a8756b1af94975d8d67a65197103c50a382b6dbb"
+    ],
+    "ModelPatcher.set_model_sampler_calc_cond_batch_function": [
+     "00e346c9ce69464b863491edbb2ed6b7501a9408d5a11b4022e98d811f4ae0be"
+    ],
+    "ModelPatcher.set_model_sampler_cfg_function": [
+     "b2cce5e21457824a690fb2b0e64416b05b6f3ca8f6d35a4ea249e161986190ed"
+    ],
+    "ModelPatcher.set_model_sampler_post_cfg_function": [
+     "52ea26ffaa56fc04a126baea613133813d41649f06716fdc00f7f58196bba4d9"
+    ],
+    "ModelPatcher.set_model_sampler_pre_cfg_function": [
+     "4781addc13d828dedaefa059f081ccf88bfc539343e89d96578654ce0d3f802d"
+    ],
+    "ModelPatcher.set_model_unet_function_wrapper": [
+     "839f4528f660d6fc2fa2e32ad17babf2e180410123d45f316e2f76e04e89c7b6"
+    ],
+    "ModelPatcher.state_dict_for_saving": [
+     "de23d08abe01f6b4666118cdc5781bb7fa6020a5cfc5c21ba54e7e50d1d11b0b"
+    ],
+    "ModelPatcher.unpatch_hooks": [
+     "f63ed80d7e97134b442d3348c178a8819709780971fb2d3a54a26e1b57a1af23"
+    ],
+    "ModelPatcher.unpatch_model": [
+     "ee503c237c721c75dee5186813b5e59ef09d776be639988dfbe6a2abb476889c"
+    ],
+    "ModelPatcher.unpin_all_weights": [
+     "bec5d9db7ad68f2ef7aa036d65f6dec9367b0d75dbedd9a743c0de1f7419b18a"
+    ],
+    "ModelPatcher.unpin_weight": [
+     "7ffedf1a6e9c4a98ca7d8a59d5c1c3abafb6160318d1e2809776ce7bac7e587d"
+    ],
+    "ModelPatcher.use_ejected": [
+     "8bbbe377719b8b9ad0e68c175955a80223ce862fdaff47104d7832814311e7fd"
+    ],
+    "ModelPatcherDynamic": [
+     "a6d1faffbee669aa223041a0848d98fa0d49714030e36c9a345eab0d042ff75c"
+    ],
+    "ModelPatcherDynamic.__del__": [
+     "b0c76f149c848d6ef0711c32a3e9e98de471c89d3bc89e3eed16c8c41c4d56e2"
+    ],
+    "ModelPatcherDynamic.__init__": [
+     "40f616a237f4831c5dc9e0400f2ca45dca368c9c7ab2092f2545d1e635c67f0f"
+    ],
+    "ModelPatcherDynamic.__new__": [
+     "8ec22e4c2167eabb0d6040b843fd5a9b9a043615e8c8eda5a4a5a4977ef1eafd"
+    ],
+    "ModelPatcherDynamic._vbar_get": [
+     "134fcd65322c3e98d85a51b39e8efc7e045dbe2ba829454a13de0c4809f20bfa"
+    ],
+    "ModelPatcherDynamic.discard_writes": [
+     "e24b5d898ed355b345d2377f2827aba3cc0b4600a3e10f735fd6aa77609830c2"
+    ],
+    "ModelPatcherDynamic.flush_writes": [
+     "029777b570f7e715ef8c1513c2fcfc564db04805c71ecdcaaeb6c6ebf3ebf266"
+    ],
+    "ModelPatcherDynamic.get_non_dynamic_delegate": [
+     "f85d73381908a8c1dd8ab0c401fc336d089da854faf90a2a78384fbaa37907fd"
+    ],
+    "ModelPatcherDynamic.is_dynamic": [
+     "bbd6594d8c831fc9a2d5146818a2372af1c9dc939ea80cc8c939bac962d83965"
+    ],
+    "ModelPatcherDynamic.load": [
+     "40fa56a1520c8f787411175be4685900ba0daa57fe80cd62ca9c29d605f052f3"
+    ],
+    "ModelPatcherDynamic.loaded_ram_size": [
+     "2ac010ff175dcb8f043e05d693b3d7158ce0ad56847faca97ba6e4de8a6ab256"
+    ],
+    "ModelPatcherDynamic.loaded_size": [
+     "fc6a03fa86b7eae12a6ce31f0d4d7fa0a9d9c8f6cf1d8f149f750b3551155139"
+    ],
+    "ModelPatcherDynamic.memory_required": [
+     "f27353a7e4b324ee2b720e2270e6e9c882e6298a7d1218eb6b3f93bd1dce6c17"
+    ],
+    "ModelPatcherDynamic.partially_load": [
+     "77ce49b300147095dd52d767bba32d9e26aa0f58ecf3607fac606a902eeca7c5"
+    ],
+    "ModelPatcherDynamic.partially_unload": [
+     "cac955005adee92aaa55c80aaec6c0659ecd52dee949bfc453ca58cfcd2aa36f"
+    ],
+    "ModelPatcherDynamic.partially_unload_ram": [
+     "0780ceeefcd668f5b66e3f24c0da9c03e6f55772f9e7604515ac89b3b5f45314"
+    ],
+    "ModelPatcherDynamic.patch_cached_hook_weights": [
+     "d78e9ff88bb628e29cb59ca23c3e7a1860136370d6536d3fbb814b248448f07c"
+    ],
+    "ModelPatcherDynamic.patch_hook_weight_to_device": [
+     "7a58b14f4975ad0c425d487438e4220a251949c013ca5d9bbc8da21e730e064b"
+    ],
+    "ModelPatcherDynamic.patch_model": [
+     "01488f6b04cd608773fe000be0ea402e14099778bd35ca16d26dc18a278d9217"
+    ],
+    "ModelPatcherDynamic.pin_weight_to_device": [
+     "45bc252dcabd329f6b9ebdaca4b71378fb981441ffb5f31a0a6edbdd9e25e1c4"
+    ],
+    "ModelPatcherDynamic.pinned_memory_size": [
+     "42f2ef088edf8ab50dd88b2d828c928bf1b54de41b56eef04c2e47bd358cff13"
+    ],
+    "ModelPatcherDynamic.register_load_device": [
+     "084a47204f25fa5f5702b1492e85ff28e3e44834889ef8abc8f7711518b8dbdd"
+    ],
+    "ModelPatcherDynamic.restore_loaded_backups": [
+     "f50abb6ce7686cc360721ab7e297cbe25b345136c8b891a29131cfa9839e2635"
+    ],
+    "ModelPatcherDynamic.set_in_use_by_current_prompt": [
+     "f9f1374a2d5ca3205903fc7585074aec73d9cc80f11798de0cd6e761e28195fb"
+    ],
+    "ModelPatcherDynamic.unpatch_hooks": [
+     "7019597aab4350fb0bee34a80b4eb349f1a5591b0e69cb3f4e2faccb235aa9f1"
+    ],
+    "ModelPatcherDynamic.unpatch_model": [
+     "aa9bb7232b051f9f83454a4afddb0aecc9568881f6cdd6a505ca1978367d5a99"
+    ],
+    "ModelPatcherDynamic.unpin_all_weights": [
+     "f266c786c79a4bee27dd55fd9f6a4e3f7b2625d0befee3e6244b3f6bacc3d30e"
+    ],
+    "ModelPatcherDynamic.unpin_weight": [
+     "72546808dac93ecf9a1d272d27f4e293c15c77d2457abef876773f0a42629936"
+    ],
+    "ModelPatcherDynamic.unregister_inactive_pins": [
+     "6fb8983090da55a0cecc40f220375863426bcc21ed21774a8b5c58e035ed19f2"
+    ],
+    "create_hook_patches_clone": [
+     "bc588346fc50cd5b7af2bb8506580051d28ce44caf0d6672101f76e47cff18a8"
+    ],
+    "get_key_weight": [
+     "eb0e73f63d862818d409a23c151b236714c5475ba3ce77a278265e1a007508cc"
+    ],
+    "key_param_name_to_key": [
+     "c0322751c388d3766cc06d585237fcf9bcc026a8cfdddc45343ab70f427695bf"
+    ],
+    "low_vram_patch_estimate_vram": [
+     "b135afd26600c47e127c7924118a7efb96c019935a3a6a8225ae2ee012d4c286"
+    ],
+    "move_weight_functions": [
+     "369116a1d8ce863f10cb3e9a99d555aecfc8f0a37bb36273adb10313e80b37a6"
+    ],
+    "set_model_options_patch_replace": [
+     "920de994dfe041d54c151b5eb039488d635f36bc796746bfaaaa8ae85592da56"
+    ],
+    "set_model_options_post_cfg_function": [
+     "e7215e085eba7364b0a55d249c4b49aa5e6a9e48eef1752cfac01cc682df01b0"
+    ],
+    "set_model_options_pre_cfg_function": [
+     "a13d4fb2efa55561e3b216439175220f294307d417fa74ccce043ebac0f50030"
+    ],
+    "wipe_lowvram_weight": [
+     "7234673c7c8a29887132ccaafc989c71dfb78120787248ce6a2984b7b8c48a5f"
+    ]
+   }
+  },
+  "comfy/model_base.py": {
+   "file_sha256": [
+    "cf1fdb9e7daca838bcb807e0e3b00915cb98fc6503e9a12643677c596cf6bee5"
+   ],
+   "units": {
+    "BaseModel": [
+     "17981b1cd5d459eb3d6ddc28e6fd10a162e016dd1634b8611e2343722ddaaeb3"
+    ],
+    "BaseModel.__init__": [
+     "11947e6259b9480e85b1ff7be512c5d2d75eb64e9adee1587e60ba2e05d48306"
+    ],
+    "BaseModel._apply_model": [
+     "265765cf187c62341a7bb8851e1997e2de3977895d3de82da6973afedebe8056"
+    ],
+    "BaseModel.apply_model": [
+     "bee232ed2d181b169f15c4b1cfdbe119289a91a6c1bdd9352f022263c6ca6b41"
+    ],
+    "BaseModel.get_dtype": [
+     "5da9009c7de229d05580b76c2c986d625223e0492472c1bda732f9af23eb165c"
+    ],
+    "BaseModel.get_dtype_inference": [
+     "abf565e5e5920500b9fba7ed2e0478dcf166a4e0d77aa70afce4a2d769e85749"
+    ],
+    "BaseModel.process_timestep": [
+     "797b55f2e974c2db654cf416347960c94b5d1cda97cca22dbcca727763271e60"
+    ],
+    "MiniMaxH3": [
+     "24ad070654e41e95e7f09c23d145c2f2aca6f683467c8782fe632586bcf9e2f2"
+    ],
+    "MiniMaxH3.__init__": [
+     "fe6e6af0298f057345b669d1024ebb0b49697e9de494c3f746dcb0933d540337"
+    ],
+    "ModelType": [
+     "efece6c2bf2226e6cb8e774356e3d7d8e0f17c3506bd179889993310f7a1c9bd"
+    ],
+    "convert_tensor": [
+     "d37073dd08ef1c0dd3c0aff62759c6bd31abc4fc3c38305f130e5f2ca67e7ec6"
+    ],
+    "model_sampling": [
+     "b269963a99e76168ccc049cf76a97b3ad0b8abd0b49afeb2be4a705a20d144a4"
+    ]
+   }
+  },
+  "comfy/ldm/minimax/model.py": {
+   "file_sha256": [
+    "16a9e6ed7a55e03492cdaef7c83eec395ac02b3fb9a64182565e0d036e570c1e"
+   ],
+   "units": {
+    "AUDIO_COND_TIMESTEP": [
+     "3709d4be8880b8594a089722408bf11333dd7c042835f4936f4b3e94d99a91ac"
+    ],
+    "AdalnProj": [
+     "7733fb3733e37cfffe94ee8276b50018404ab4950efc0f6aa2b1d2386218375d"
+    ],
+    "AdalnProj.__init__": [
+     "ba06a9a1dbe5c9fe403c2bca118b9d70a0d34764d307cfb8958b5359ab2e3ad4"
+    ],
+    "AdalnProj.forward": [
+     "764d14ff51498e889b1e63cf94e1787dcbb33a0daa5d2b355924702b44aaa888"
+    ],
+    "Attention": [
+     "3c488511c49a2fba0c89ea8193ced5d653fc8cfa4fb7963a596bf10fc6b1ac7c"
+    ],
+    "Attention.__init__": [
+     "4fd5e8d8659a73eafeea24b770c41e101a222aa96f30d6abac80b705b3ab60f5"
+    ],
+    "DiTBlock": [
+     "96a96af93fbe64dd1c66da293a8308eed11baada098938125c023f3a1b369ef9"
+    ],
+    "DiTBlock.__init__": [
+     "9346f1d5e3ed52802461e774108e646267fb4a930c1a327191ada87c725d3aca"
+    ],
+    "DiTBlock.forward": [
+     "ca90247f13b6f25e2d94d12e39989f5dd948effc4a5258264bf3adb140470cec"
+    ],
+    "FRAME_PER_TOKEN": [
+     "8f646d98b622097c982ba8100b48ed2ad2133b21cce637df978141a5c3473492"
+    ],
+    "FRAME_RESCALE": [
+     "d20d312c2b136b50b4b5f636925ed2198fcb98b4598b58c841792af5695f3028"
+    ],
+    "FinalLayer": [
+     "812404731789d899f554b74d89e606acf8492adf656cd67e719057b281570580"
+    ],
+    "FinalLayer.__init__": [
+     "dfcc87c34314de525853bfc5202cb0ccfd5182e43000a4fb9cae40b8866f1222"
+    ],
+    "FinalLayer.pdd_steps": [
+     "272ecfd13d284a46f0698d06ff5f13330993dcf40aceca5498313ef75ec9ad1e"
+    ],
+    "MLP": [
+     "3ad666a10b5e0084116a018e2010d5f11a49e68d03c0f3a83afdf88b33e12932"
+    ],
+    "MLP.__init__": [
+     "75ca4e884e4d55d49a19ff82b191724c079ca86b8b902f39d8028deb292f978c"
+    ],
+    "MiniMaxH3Model": [
+     "6c92873141394c56130e55a5d329edccfe49f0410d0aeda70246b555d3e7d6f0"
+    ],
+    "MiniMaxH3Model.__init__": [
+     "8c806bfe14f1b617dcb0e5682da0fac488f07c16786e1afe57404baf43cfc53b"
+    ],
+    "MiniMaxH3Model._cond_audio_rows": [
+     "0ccb8217cfce32fd5ac7af8d0121760fda7ea3c6b8d48ee4e4c331ebc93fbc0b"
+    ],
+    "MiniMaxH3Model._cond_video_rows": [
+     "83f3b970a5e848d4e3a9a4514f927a023e4c7a12cc685bea05572f0502ad9033"
+    ],
+    "MiniMaxH3Model._embed_and_pack": [
+     "9ffd5fcf53f2d0098ffdaa93b60b45506616640b7ea7bacafe976965e062077c"
+    ],
+    "MiniMaxH3Model._forward": [
+     "41f1eaed48ead721123fe1305f0a200bd9e59cd548cf0b30ec14b9667d0f4761"
+    ],
+    "MiniMaxH3Model._run_blocks": [
+     "c38a5daaebd9ea4623f9c9eb49afc04f99a71cf6a5ad5e573e310fb09d54127e"
+    ],
+    "MiniMaxH3Model._time_embedding": [
+     "2a045971c8c43dd0bad7b0d14d3f63490fde467a6515c91a46acb768c0efc900"
+    ],
+    "MiniMaxH3Model.forward": [
+     "22a87b8ba438f78c7dfb8b5310b708d73e401d9dbda27d416e2ce15e69f40994"
+    ],
+    "MiniMaxH3Model.preprocess_text_embeds": [
+     "feb5e81d4e7282e1abce45aac30cc310e4f6ba60b19bbf43832f35b31743a715"
+    ],
+    "MiniMaxH3Model.rope_freqs": [
+     "cb0dfa756dd2a907f5db428117cf408bcc5e2d909ce3d2bc09303511dfa1e6a9"
+    ],
+    "PackedLayout": [
+     "b7a6e15b7d5a49d947d5a82da7cc5344e8db26d3ca0c398952d91f80a24483cb"
+    ],
+    "PackedLayout.__init__": [
+     "461285c4c9707f922265d185eaf6c427fa00920925c89f4bc89b9d4330686739"
+    ],
+    "RefinerBlock": [
+     "de343709aecdfc3c193fe201a54bf41d579e643dbe6fef63c5400738a2540d6e"
+    ],
+    "RefinerBlock.__init__": [
+     "63de0c0489d6daf464a37a55258f654bc957a01d439f3b835fa889fa2b13a682"
+    ],
+    "SEG_TAG": [
+     "cd00e4aecc6ee2158247bb6a641e7f48e36b6054b2d665e9882461491f00d52f"
+    ],
+    "TimeEmbedder": [
+     "743374bbc46fbcf8ccec3cb78f2b4aa9618047f2ecba587b03a5426bca8cf616"
+    ],
+    "TimeEmbedder.__init__": [
+     "b43f40e358be76e03cec11975284cc27532c4767a619ba9ac303d0bb7d3f5f66"
+    ],
+    "TokenRefiner": [
+     "de9610005de672b5a3fdc7a3b84140718182bc1bc3db863f3f1fab0876d46568"
+    ],
+    "TokenRefiner.__init__": [
+     "f68ade9f4bba89a2d58a7c13bef9954b4591a7c1623674c58517a7a846e88e86"
+    ],
+    "VISUAL_COND_TIMESTEP": [
+     "b3881ece6a7e6d9e9f0ae80a0057fc7edde378b263d546b208982fe68130d40b"
+    ],
+    "_audio_grid": [
+     "199f0e6231f9ce82f0004b975ffc5f3e7bc0691639b58872d1ead547d6880575"
+    ],
+    "_axis_from_sqrt_area": [
+     "31a1a19c7af617f087c3c3c001fc7e89b6ed54d6084a471d6cfb45900205f8e1"
+    ],
+    "_frame_grid": [
+     "6ffad751d615bafea82219042998cce0f16410561d9d3a621612b096c001ed37"
+    ],
+    "_mod_gate": [
+     "86c863cea1c91ae805b937c92344c97af1b3b5bcbf68daf0951958c8514234a9"
+    ],
+    "_mod_row": [
+     "d9cd4124898e7633ab355e450b5a531b038626be50c896446384a36b56a8c487"
+    ],
+    "_mod_scale_shift": [
+     "9def862ff4b846d0a3b23afa6a21433113dd462921b9efae2592d2e00bc4449e"
+    ],
+    "_ref_t_span": [
+     "23d363c1686a53afb69fb16981aa10d05790f292e3db22403623ccab8a3d8d9a"
+    ],
+    "_tag_runs": [
+     "164d2748274c81ee7a2527c58469d6aa8b2226f4b4ec1851c5f2d9b1013db581"
+    ],
+    "_video_grid": [
+     "be30e0d7fd64bcddb7852254eaf1d00fa043f04b23ad3575369761e3e8767b51"
+    ],
+    "_video_t_grid": [
+     "db468e75daa7cd2ac18a8ae354f3f70bc2af6b27ee4dbd40054735c5bcafb311"
+    ],
+    "_video_t_spans": [
+     "048bd634bdf7e883e33311747a3ddc29485e9a5103136212572b504a0d29d3fb"
+    ],
+    "mask_row_values": [
+     "883510d134fb23def521348610dab11623638938ad5b6d2c60e0253d2868bf8d"
+    ],
+    "pack_audio": [
+     "41afe51f700070af1d56a2eeede007815d153221c50f7befd5c9a5a9209992f5"
+    ],
+    "patchify_video": [
+     "4ee53bf6c77752abf3548314a6fc1f133cd72ba23ab0515dd92d28c0673da5dd"
+    ],
+    "pdd_grid": [
+     "fc4c2681b526f0bac71626fd6c3702fc973d442c239ff88161519669e3c1ec07"
+    ],
+    "rope_rotation_table": [
+     "88eb542a2d88e5732b2b1b25aa73cc7dc879f2e9fff1cb6fc7af082c0d85f98d"
+    ],
+    "time_shift_sigma": [
+     "820b083bd049b0083d6f64d0a56fa03feef6d41ff5d4a164637c6ba4b9b09e96"
+    ],
+    "unpack_audio": [
+     "ad81e682634527cc6afae9492aeea932864a94207ce9944937418ecea0633634"
+    ],
+    "unpatchify_video": [
+     "98fb4dbe5f5c28d0442cf838a4f4ab90a1f2ad120da897b07c3ec6f905ba4829"
+    ]
+   }
+  }
+ },
+ "lines": {
+  "pf.prefetch_queue_pop->pin_modules": [
+   66
+  ],
+  "pf.pin_modules->cast_modules_with_vbar": [
+   9
+  ],
+  "ops.handle_pin->pin_memory": [
+   5
+  ],
+  "ops.cast_modules_with_vbar->handle_pin": [
+   140
+  ],
+  "mm.cast_to_gathered->read_tensor_file_slice_into": [
+   15
+  ]
+ }
+}

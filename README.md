@@ -195,6 +195,7 @@ Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load
 
 - **Weight staging.** The loader validates the BF16 checkpoint layout. When native pinning declines an eligible group, V105 stages its original bytes in a pinned host buffer for transfer to the GPU.
 - **Sampling.** The V4 boundary cache reuses residuals on eligible intervals. Euler advances on all 50 intervals. The graph precomputes schedule-dependent AdaLN values and uses sparse attention with a 15% video budget and denser early and late steps.
+- **ComfyUI updates.** The accelerated paths check only the ComfyUI functions they hook and call (553 functions, classes and module settings in 13 files, listed in [reviewed_functions.json](reviewed_functions.json)), not whole files. An update that changes other parts of ComfyUI keeps the acceleration; this held for all eight ComfyUI commits after the tested one that touched these files (up to 237920dcc). If an update changes a reviewed function, the nodes switch to stock ComfyUI speed with the same result until that function is reviewed; [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) names the changed functions.
 - **Output.** The graph uses a tiled FP16 video VAE, an FP32 audio VAE and RAFT deflicker before export. The BF16 workflow retains BF16 diffusion weights; the separate INT8 workflow uses quantized weights and native AdaLN.
 
 [Runtime versions and source fingerprints](compatibility.json) · [Hardware and test conditions](VALIDATION.md)

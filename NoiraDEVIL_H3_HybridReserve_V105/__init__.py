@@ -27,6 +27,7 @@ import comfy.model_prefetch as pf
 import comfy.patcher_extension as pe
 import comfy.ldm.minimax.model as h3
 from .. import NoiraDEVIL_banner as _banner
+from .. import NoiraDEVIL_reviewed as reviewed
 
 from .ring import (Ring, LockedFile, identity, plan, staging_groups, need, ALIGN, HOST_LIMIT, QUARANTINE)
 
@@ -51,18 +52,10 @@ ROOT = Path(h3.__file__).resolve().parents[3]
 CKPT = ROOT/'models'/'diffusion_models'/NAME
 LOCK = threading.Lock()
 PROVENANCE = weakref.WeakKeyDictionary()
-V74_SHA = 'fc0efa93ca4e56a72762b0faab808a680a9a09f6bd80955848f4ceee6e496384'
-# nodes.py also reviewed at ComfyUI 5df1b045e: only the 'ImageBlur' display name was removed.
-LOADER_ALSO_REVIEWED = {nodes: frozenset({'9d28b6c19328794c4692a8b33ea93d3e4d712ad40be23923322d413a49ae4d72'})}
-# cast_to_gathered calls read_tensor_file_slice_into on line 1627 of the reviewed
-# model_management.py and on line 1630 after ComfyUI 891844365 (3 lines added above it).
-GATHER_READ_LINES = frozenset({1627, 1630})
-LOADER_HASHES = {
-    nodes:'f44a78e50d4df15b676af62a88cdd7015df4702fcad1ae1ffa7a47be25021b59',
-    utils:'9a37b484d66f03a2f33e7c4bf1d6a38d6944a77cf09b6b8b149a26c179d69abd',
-    storage:'9ff40a3c7f7659834148ddfc6e7cce2a9d87c1dbA00c2aa0bb32154c4dcdc35f'.lower(),
-    sd:'ae7fbf2dc1df26b8cfb867d840edb1a442eeb2b529dd91980f7f21b5317a05de',
-}
+V74_SHA = '7cdedb66d600090179eda6a79a494e6f1d2610f50e2a8d51c83b385565006498'
+# The loader files are checked function by function (NoiraDEVIL_reviewed.py): only the
+# functions the load path reaches must match the reviewed sources.
+LOADER_MODULES = (nodes, utils, storage, sd)
 RAM_RESERVE = 1536 * 1024**2
 STAGE_FREE = 4 * 1024**3
 PAIR_LIMIT = 512 * 1024**2
@@ -86,10 +79,9 @@ def v74_module():
 
 def check_loader():
     v74 = v74_module()
-    for mod,digest in LOADER_HASHES.items():
-        live=hashlib.sha256(Path(mod.__file__).read_bytes()).hexdigest()
-        need(live==digest or live in LOADER_ALSO_REVIEWED.get(mod,()),
-             'reviewed loader source changed: '+mod.__name__)
+    for mod in LOADER_MODULES:
+        need(reviewed.module_ok(mod),'reviewed loader functions changed: '+mod.__name__+' '+
+             ', '.join(reviewed.changed(reviewed.module_rel(mod))[:4]))
     for fn,mod,sig in (
         (nodes.UNETLoader.load_unet,nodes,('self','unet_name','weight_dtype')),
         (utils.load_torch_file,utils,('ckpt','safe_load','device','return_metadata')),
@@ -503,7 +495,7 @@ class Session:
 
         def pin(comfy_modules, device, dtype=None):
             caller = sys._getframe(1)
-            if caller.f_code!=base.pop_code or caller.f_lineno!=309:
+            if caller.f_code!=base.pop_code or not reviewed.line('pf.prefetch_queue_pop->pin_modules',caller):
                 return old_pin(comfy_modules,device,dtype)
             group_caller = caller.f_back
             if group_caller is None or group_caller.f_code!=base.v4_group_code or group_caller.f_lineno!=123:
@@ -581,14 +573,14 @@ class Session:
 
         def allocate_pin(module,subset='weights',size=None):
             caller = sys._getframe(1)
-            if self.active_group is None or caller.f_code is not self.handle_code or caller.f_lineno!=279:
+            if self.active_group is None or caller.f_code is not self.handle_code or not reviewed.line('ops.handle_pin->pin_memory',caller):
                 return old_allocate(module,subset=subset,size=size)
             if type(module) is mp.LowVramPatch and subset in ('patches-fast','patches','patches-loaded'):
                 # LoRA patch pins stay fully native; only raw projection pins are admitted here.
                 return old_allocate(module,subset=subset,size=size)
             self.owner_check()
             caller_parent = caller.f_back
-            need(caller_parent is not None and caller_parent.f_code is self.cast_code and caller_parent.f_lineno==284,'unreviewed native admission parent')
+            need(caller_parent is not None and caller_parent.f_code is self.cast_code and reviewed.line('ops.cast_modules_with_vbar->handle_pin',caller_parent),'unreviewed native admission parent')
             where = modules.get(id(module))
             need(where is not None and where[0]==self.active_group and subset=='weights-fast','foreign native admission owner/subset')
             group = self.prov['groups'][self.active_group]
@@ -623,7 +615,7 @@ class Session:
 
         def read(tensor,destination,stream=None,destination2=None):
             caller=sys._getframe(1)
-            if self.active_group is None or caller.f_code!=base.gather_code or caller.f_lineno not in GATHER_READ_LINES:
+            if self.active_group is None or caller.f_code!=base.gather_code or not reviewed.line('mm.cast_to_gathered->read_tensor_file_slice_into',caller):
                 return old_read(tensor,destination,stream=stream,destination2=destination2)
             self.owner_check()
             group=self.prov['groups'][self.active_group]
@@ -705,7 +697,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         need(len(v75)==1 and hasattr(v75[0],'__self__'),'one V75 retirement wrapper required')
         owner=v75[0].__self__
         source=Path(v75[0].__func__.__code__.co_filename).resolve()
-        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='981aad49e6080bf844f701e0470cc9b8b7b82021d1b743f5f06f60fd5d083621' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
+        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='27173578b55f7b14aded4285f147ca0b80db655ad17d9714303de8418d574926' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
         session=Session(diffusion,directory,owner)
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)

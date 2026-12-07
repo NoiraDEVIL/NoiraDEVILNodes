@@ -25,6 +25,15 @@ COMFY = PKG.parent.parent
 PORTABLE = COMFY.parent
 EMBED = PORTABLE / 'python_embeded'
 LOCK = json.loads((PKG / 'compatibility.json').read_text(encoding='utf-8'))
+
+
+def function_review():
+    """NoiraDEVIL_reviewed.py: compares only the ComfyUI functions the accelerated paths hook."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("NoiraDEVIL_reviewed", PKG / "NoiraDEVIL_reviewed.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 GB = 1024 ** 3
 
 HF = 'https://huggingface.co/{}/resolve/main/{}'
@@ -301,7 +310,7 @@ def step_system():
         ok(f'{ram:.0f} GB RAM')
         if ram < 60:
             swap = page_file_gb()
-            if swap is not None and swap < 32:
+            if swap is not None and swap < 30:  # page file size reads ~1 GB low
                 notes.append(f'{ram:.0f} GB RAM and a {swap:.0f} GB page file: set the Windows page file to at least 32 GB on an SSD')
     except Exception:
         pass
@@ -322,7 +331,8 @@ def step_core():
     info('ComfyUI ' + rev)
     also = LOCK.get('also_reviewed_sha256', {})
     v4_files = ('comfy/ldm/minimax/model.py', 'comfy/model_prefetch.py')
-    changed, line_endings = [], []
+    review = function_review()
+    changed, line_endings, functions = [], [], []
     for rel, expected in LOCK['guarded_upstream_sha256'].items():
         path = COMFY / rel
         if not path.is_file():
@@ -331,21 +341,31 @@ def step_core():
         digest = sha(path)
         if digest == expected or digest in also.get(rel, ()):
             continue
+        if rel in review.data()['files']:
+            diff = review.changed(rel, COMFY)
+            if diff:
+                changed.append(rel)
+                functions.append(f"{rel}: {', '.join(diff[:4])}" + (' ...' if len(diff) > 4 else ''))
+            continue
         if hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')).hexdigest() == expected:
             line_endings.append(rel)
         else:
             changed.append(rel)
     for rel in line_endings:
         notes.append(f'{rel} has the reviewed content with LF line endings; check out ComfyUI with core.autocrlf=true')
+    for text in functions:
+        notes.append('changed reviewed functions: ' + text)
     if not changed and not line_endings:
-        ok('reviewed source files match: V4 cache and BF16 + V105 can run')
+        ok('the ComfyUI functions the acceleration hooks are unchanged: V4 cache and BF16 + V105 can run')
         return
     if any(r in changed + line_endings for r in v4_files):
-        bad('comfy/ldm/minimax/model.py or comfy/model_prefetch.py differs from the reviewed ComfyUI: the V4 cache refuses to run')
+        notes.append('comfy/ldm/minimax/model.py or comfy/model_prefetch.py differs from the reviewed ComfyUI: the V4 cache switches itself off (stock speed, same result)')
+        info('V4 cache: stock mode on this ComfyUI')
     v105 = [r for r in changed + line_endings if r not in v4_files]
     if v105:
-        bad('BF16 + V105 accelerated path refuses this ComfyUI (' + ', '.join(v105[:3]) + (' ...' if len(v105) > 3 else '') + '); '
-            f"tested ComfyUI commit {LOCK['comfyui_commit'][:9]} and 5df1b045e")
+        notes.append('BF16 + V105 runs in stock mode on this ComfyUI (differs in ' + ', '.join(v105[:3]) + (' ...' if len(v105) > 3 else '') + '): '
+                     "the workflow still works at stock speed until NoiraDEVILNodes reviews the changed functions")
+        info('V105 BF16 path: stock mode on this ComfyUI')
 
 
 def step_models(install):

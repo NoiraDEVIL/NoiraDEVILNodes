@@ -25,6 +25,7 @@ import comfy.pinned_memory as pm
 import comfy.ops as ops
 import comfy.memory_management as mem
 import folder_paths
+from .. import NoiraDEVIL_reviewed as function_review
 
 KEY = 'noiradevil_h3_adaln_pin_retirement_v75'
 V4_KEY = 'noiradevil_h3_hyperdrive_v4'
@@ -41,7 +42,7 @@ EXPECTED = {
     'comfy/model_patcher.py': '4e8a7261150aef9d4a091bd5bedfd3cae55e4e6087c23b7803f79283462f3b5d',
     'comfy/model_base.py': 'cf1fdb9e7daca838bcb807e0e3b00915cb98fc6503e9a12643677c596cf6bee5',
     'comfy/patcher_extension.py': '382cbc42957b8523bea1196be04b1d97491c3b5a8da60b3e8fa894c2222f5de6',
-    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/__init__.py': 'c246d1e970ecc99fd7fd9153571e8eba60ec7f3463a846956a9d8732294d9ea7',
+    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/__init__.py': '5c69541d7fc2ba3924c165ba938f4e220762995913dcd73191b25abbba31249a',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/cache_core.py': '0f438117ff8e19ea599bd1da11d25ba725b6c17fb55701d776e5cee953f7255b',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_cache.py': '6803e12e0dab1c361fd3793fbb9e724fd7f1346fc2819d6ea7c3598f60898b88',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_core.py': 'bdb49816478dd036aaa1d754ca4db9f3a65549f3fb78d64676148562811a625c',
@@ -70,6 +71,9 @@ ALSO_REVIEWED = {'comfy/model_management.py': frozenset({'83fb6d0ffc9ba82e2b7a7b
 
 
 def ok_source(path, digest):
+    # ComfyUI files: only the reviewed functions must match; our own V4 files: byte for byte.
+    if not path.startswith('custom_nodes/'):
+        return function_review.ok(path, ROOT)
     return digest == EXPECTED[path] or digest in ALSO_REVIEWED.get(path, ())
 
 

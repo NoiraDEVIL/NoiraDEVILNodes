@@ -154,7 +154,8 @@ class NoiraDEVILExactAdaLN:
         if not enabled:
             return (model,)
         actual=hashlib.sha256(Path(h3.__file__).read_bytes()).hexdigest()
-        if actual!=EXPECTED:
+        from .. import NoiraDEVIL_reviewed as reviewed  # only the reviewed H3 functions must match
+        if actual!=EXPECTED and not reviewed.module_ok(h3):
             LOG.warning("NoiraDEVIL AdaLN bypass: H3 source hash changed: %s",actual)
             return (model,)
         result=model.clone()
