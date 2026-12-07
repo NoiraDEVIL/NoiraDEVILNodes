@@ -51,6 +51,37 @@ NAME = 'minimax_h3_fl2va_bf16.safetensors'
 ROOT = Path(h3.__file__).resolve().parents[3]
 CKPT = ROOT/'models'/'diffusion_models'/NAME
 LOCK = threading.Lock()
+
+
+def foreground_scheduling(enable):
+    """Keep this process at foreground speed while a render runs (Windows only).
+
+    Windows 11 slows processes whose windows are hidden or whose user is away:
+    efficiency scheduling and coarse timer resolution. Both are per-process
+    switches; nothing is changed system-wide and the timer request is undone
+    when the render ends. Arithmetic is not affected.
+    """
+    if os.name!='nt':
+        return None
+    import ctypes
+    from ctypes import wintypes
+    class Throttling(ctypes.Structure):
+        _fields_=[('Version',wintypes.ULONG),('ControlMask',wintypes.ULONG),('StateMask',wintypes.ULONG)]
+    try:
+        winmm=ctypes.WinDLL('winmm')
+        if not enable:
+            return dict(timer_released=winmm.timeEndPeriod(1)==0)
+        kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        kernel.GetCurrentProcess.restype=wintypes.HANDLE
+        kernel.SetProcessInformation.argtypes=(wintypes.HANDLE,ctypes.c_int,ctypes.c_void_p,wintypes.DWORD)
+        kernel.SetProcessInformation.restype=wintypes.BOOL
+        # EXECUTION_SPEED | IGNORE_TIMER_RESOLUTION controlled and switched off.
+        state=Throttling(1,0x1|0x4,0)
+        qos=bool(kernel.SetProcessInformation(kernel.GetCurrentProcess(),4,ctypes.byref(state),ctypes.sizeof(state)))
+        return dict(high_qos=qos,timer_1ms=winmm.timeBeginPeriod(1)==0)
+    except (OSError,AttributeError,ctypes.ArgumentError) as e:
+        LOG.warning('V105 foreground scheduling unavailable: %s',e)
+        return dict(error=str(e))
 PROVENANCE = weakref.WeakKeyDictionary()
 V74_SHA = '28a1508d97a4ed9f609cdae3c7d1b49ede67286c5663712fcfd0d1628f68b55c'
 # The loader files are checked function by function (NoiraDEVIL_reviewed.py): only the
@@ -383,6 +414,7 @@ class Session:
         self.stage_disabled = False
         self.initial_deferrals = dict(count=0,first=None,last=None)
         self.pin_release = None
+        self.scheduling = None
         self.stage_choice = None
         self.retirements = []
         self.native_retirements = []
@@ -399,6 +431,7 @@ class Session:
             need(identity(self.prov['path'])==self.prov['identity'],'loaded checkpoint generation changed')
             self.v74 = check_loader()
             _banner.show()
+            self.scheduling = foreground_scheduling(True)
             result = executor(*args,**kwargs)
             need(self.calls>=2 and self.ring is not None and self.ring.counts['copies']>0 and self.native_counts['staged_direct_calls']==self.ring.counts['copies'] and self.native_counts['staged_direct_bytes']==self.ring.counts['copied_bytes'] and self.native_counts['file_calls']>0 and self.admission.denied>0 and self.native_counts['denied_direct_calls']==self.admission.denied and self.native_counts['denied_direct_bytes']==self.admission.denied_bytes,
                  'native admission/direct-file activation not witnessed')
@@ -430,7 +463,7 @@ class Session:
                     report = dict(success=self.success and not errors,calls=self.calls,
                                   intervals=self.intervals,min_available_ram=self.min_ram,
                                   source_verified=None if self.base is None else self.base.verified,
-                                  retirements=self.retirements,stage_disabled=self.stage_disabled,initial_deferrals=self.initial_deferrals,pin_release=self.pin_release,stage_choice=self.stage_choice,native_retirements=self.native_retirements,
+                                  retirements=self.retirements,stage_disabled=self.stage_disabled,initial_deferrals=self.initial_deferrals,pin_release=self.pin_release,scheduling=self.scheduling,stage_choice=self.stage_choice,native_retirements=self.native_retirements,
                                   counters=self.native_counts,staging=None if self.ring is None else self.ring.counts,admission=self.admission.report(),max_native_host_size=self.max_native_host_size,
                                   generations=[] if self.ring is None else self.ring.records,
                                   error=None if primary is None else str(primary),
@@ -441,6 +474,8 @@ class Session:
             except BaseException as e:
                 errors.append(e)
             finally:
+                if self.scheduling and self.scheduling.get('timer_1ms'):
+                    foreground_scheduling(False)
                 self.ring = self.base = self.v74 = self.prov = None
                 self.allocation = None
                 self.owner = None
