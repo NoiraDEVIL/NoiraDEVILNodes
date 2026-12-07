@@ -61,6 +61,7 @@ STAGE_FREE = 4 * 1024**3
 PAIR_LIMIT = 512 * 1024**2
 ADMISSION_MARGIN = 768 * 1024**2
 INITIAL_MIN = STAGE_FREE + HOST_LIMIT + ADMISSION_MARGIN
+IDLE_PIN_TARGET = INITIAL_MIN + STAGE_FREE
 
 
 def v74_module():
@@ -198,6 +199,7 @@ class Session:
         self.min_ram = None
         self.stage_disabled = False
         self.initial_deferrals = dict(count=0,first=None,last=None)
+        self.pin_release = None
         self.stage_choice = None
         self.retirements = []
         self.allocation = None
@@ -216,12 +218,36 @@ class Session:
         d['count']+=1
         d['last']=record
 
+    def release_idle_pins(self,available):
+        # Same native API ComfyUI's own pin pressure uses, limited to models that are
+        # idle in this sample (the text encoder). A native AdaLN build pushes these
+        # out; an AdaLN table loaded from disk does not, so restore the same headroom:
+        # ring admission plus the soft staging floor.
+        need(self.pin_release is None,'single idle pin release per run')
+        for rel,names in (('comfy/model_management.py',('models_for_pin_eviction','current_loaded_models')),
+                          ('comfy/model_patcher.py',('ModelPatcherDynamic.partially_unload_ram',))):
+            need(not set(names)&set(reviewed.changed(rel)),'reviewed pin eviction changed: '+rel)
+        target=IDLE_PIN_TARGET-available
+        freed=0
+        for model in list(mm.models_for_pin_eviction(False)):
+            if freed>=target:
+                break
+            if getattr(model.model,'diffusion_model',None) is self.diffusion:
+                continue
+            freed+=int(model.partially_unload_ram(target-freed))
+        after=psutil.virtual_memory().available
+        self.pin_release=dict(apply=self.calls,available=available,target=target,freed=freed,available_after=after)
+        LOG.info('V105 idle-model pin release: freed %d bytes; available RAM %d -> %d',freed,available,after)
+        return after
+
     def ensure_ring(self,index):
         if self.ring is not None:
             return True
         p = self.prov
         need(self.allocation is None and self.stage_choice is None,'single owned allocation generation')
         available = psutil.virtual_memory().available
+        if available<IDLE_PIN_TARGET and self.pin_release is None:
+            available=self.release_idle_pins(available)
         if available<INITIAL_MIN:
             self.defer_initial(index,available,'allocation_recheck')
             return False
@@ -283,6 +309,8 @@ class Session:
         if not self.predicted(index):return
         available=psutil.virtual_memory().available
         if self.ring is None:
+            if available<IDLE_PIN_TARGET and self.pin_release is None:
+                available=self.release_idle_pins(available)
             if available<INITIAL_MIN:
                 self.defer_initial(index,available,'initial_precheck')
                 return
@@ -352,6 +380,7 @@ class Session:
         self.min_ram = None
         self.stage_disabled = False
         self.initial_deferrals = dict(count=0,first=None,last=None)
+        self.pin_release = None
         self.stage_choice = None
         self.retirements = []
         self.native_retirements = []
@@ -399,7 +428,7 @@ class Session:
                     report = dict(success=self.success and not errors,calls=self.calls,
                                   intervals=self.intervals,min_available_ram=self.min_ram,
                                   source_verified=None if self.base is None else self.base.verified,
-                                  retirements=self.retirements,stage_disabled=self.stage_disabled,initial_deferrals=self.initial_deferrals,stage_choice=self.stage_choice,native_retirements=self.native_retirements,
+                                  retirements=self.retirements,stage_disabled=self.stage_disabled,initial_deferrals=self.initial_deferrals,pin_release=self.pin_release,stage_choice=self.stage_choice,native_retirements=self.native_retirements,
                                   counters=self.native_counts,staging=None if self.ring is None else self.ring.counts,admission=self.admission.report(),max_native_host_size=self.max_native_host_size,
                                   generations=[] if self.ring is None else self.ring.records,
                                   error=None if primary is None else str(primary),
@@ -524,6 +553,8 @@ class Session:
                      and lora_patch_ok(getattr(m,'weight_lowvram_function',None))
                      and getattr(m,'bias_lowvram_function',None) is None,'native source/pin contract')
             available=psutil.virtual_memory().available
+            if self.ring is not None and not self.ring.closed and available<STAGE_FREE and self.pin_release is None:
+                available=self.release_idle_pins(available)
             if self.ring is not None and not self.ring.closed and available<STAGE_FREE:
                 self.release_staging('soft_pressure_before_group')
                 available=psutil.virtual_memory().available
