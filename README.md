@@ -18,6 +18,10 @@ The native 32B workflow has completed text-to-video and reference-to-video runs 
 
 On ComfyUI portable, put [NoiraDEVIL_INSTALL.cmd](NoiraDEVIL_INSTALL.cmd) in your `ComfyUI_windows_portable` folder and double-click it: it installs the nodes, every node pack the workflows need, Triton and (if you want) the models, then tests that ComfyUI loads them. [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) only checks, [NoiraDEVIL_START.cmd](NoiraDEVIL_START.cmd) starts ComfyUI with the tested flags. Details in [INSTALL](INSTALL.md#quick-install-comfyui-portable).
 
+## ComfyUI updates no longer switch the acceleration off
+
+Updating ComfyUI is no longer a problem. The accelerated paths used to compare whole ComfyUI files, so any update (even a renamed menu entry) dropped them to stock speed. They now check only the ComfyUI functions they actually hook, so the acceleration keeps working after updates that change other code. This held for every ComfyUI commit since the tested one, including 237920dcc, where a full BF16 + V105 render ran with V4, V75 and V105 active. If an update ever changes one of those functions, the workflow still renders correctly at stock speed and [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) names the function. See [How it works](#how-it-works).
+
 ## What's new: the NoiraDEVIL Mixed model
 
 NoiraDEVILNodes now ships with its own checkpoint: **NoiraDEVIL Mixed**, a MiniMax H3 FL2VA model that keeps the most sensitive layers in BF16 and the rest in INT8. It is available on [Hugging Face: NoiraDEVIL/NoiraDEVIL-H3-Mixed](https://huggingface.co/NoiraDEVIL/NoiraDEVIL-H3-Mixed).
