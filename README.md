@@ -46,6 +46,14 @@ Details, measurements and limits are in [NoiraDEVIL Mixed BF16 + INT8 model](#no
 
 ## Demonstrations
 
+### Skyfall Dragon
+
+Noira leaps from a collapsing skybridge and intercepts a mechanical dragon in a single reference-to-video shot.
+
+[Watch MP4](examples/skyfall-dragon/demo.mp4) · [Run record](examples/skyfall-dragon/benchmark.json) · [Prompt](examples/skyfall-dragon/prompt.txt)
+
+**538.21 s end to end (8 min 58.21 s)** · MiniMax H3 FL2VA BF16 + HyperDrive V105 · RTX 4070 Ti SUPER (16 GB) · 1344 × 768 · 124 frames at 24 FPS · AAC stereo
+
 ### Demon Titan
 
 Red lightning fills the hall as Noira transforms into an armored, horned titan.
