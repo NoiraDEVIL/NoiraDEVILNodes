@@ -33,6 +33,7 @@ class Session:
         self.calls=self.hits=0
         self.hit_seconds=self.full_seconds=0.0
         self.warned=False
+        self.warned_masked=False
 
     def outer(self,executor,*args,**kwargs):
         if self.owner is not None:
@@ -44,6 +45,7 @@ class Session:
         self.calls=self.hits=0
         self.hit_seconds=self.full_seconds=0.0
         self.warned=False
+        self.warned_masked=False
         try:
             return executor(*args,**kwargs)
         finally:
@@ -69,9 +71,12 @@ class Session:
         if type(model) is not h3.MiniMaxH3Model or len(model.blocks)!=50:
             self.bypass("only native 50-block H3 AV")
             return executor(*args,**kwargs)
-        if kwargs.get("denoise_mask") is not None or kwargs.get("audio_denoise_mask") is not None:
-            self.bypass("masked sampling")
-            return executor(*args,**kwargs)
+        if (kwargs.get("denoise_mask") is not None or kwargs.get("audio_denoise_mask") is not None) and not self.warned_masked:
+            # Continuation pins: the cache only touches the block loop; pinned rows are
+            # replaced by their source latent after every step and the per-frame
+            # temporal guard scores each frame on its own, so the cache stays on.
+            LOG.info("NoiraDEVIL V4 masked continuation: cache active")
+            self.warned_masked=True
         if model.final_layer.pdd_steps!=1:  # curve-form (pruned) AdaLN allowed; its AdaLN precompute falls back to native
             self.bypass("pruned or PDD model")
             return executor(*args,**kwargs)
@@ -80,6 +85,8 @@ class Session:
             self.bypass("another block-loop patch")
             return executor(*args,**kwargs)
         sigma=float(args[1].flatten()[0].item())/1000.0
+        masks=(kwargs.get("denoise_mask"),kwargs.get("audio_denoise_mask"))
+        masks=None if all(x is None for x in masks) else masks
         def scoped(h,t_emb,mod_segments,layout,opts):
             if pf.malloc_graph_enabled(h.device) or pf.malloc_graph_recording():
                 self.bypass("use NoiraDEVIL CACHE SAFE TEST launcher (compiler disabled)")
@@ -111,6 +118,7 @@ class Session:
             # Force first/last schedule positions to be full, independent of the window.
             last=float(sigmas[-2].item())
             eligible=self.end<=sigma<=self.start and sigma>last+1e-6
+            self.adaln.masks=masks
             packed=self.adaln.get(model,t_emb,layout,opts)
             started=time.perf_counter()
             rope=h3.rope_rotation_table(model.rope_freqs(layout.position_ids,h.device),h.dtype)

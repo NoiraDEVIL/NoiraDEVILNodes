@@ -21,6 +21,56 @@ LOG=logging.getLogger("NoiraDEVIL.H3.HyperDriveV4")
 STORE=Path(__file__).resolve().parent/"adaln_store"
 FINGERPRINT_BLOCKS=(0,25,49)
 
+def step_timesteps(v,tv,ta,layout,masks):
+    """The exact sorted timestep set MiniMaxH3Model._forward embeds for one step.
+    Without masks it is {tv,ta}; continuation pins add their own rows (same formulas)."""
+    seg={"text":tv,"video":tv,"audio":ta}
+    extra=set()
+    dm,am=masks if masks is not None else (None,None)
+    if dm is not None:
+        _,lt,lh,lw,_=layout.signature
+        m=h3.mask_row_values(dm[0,0].to(torch.float32),lt,lh,lw)
+        if m is not None:
+            rows=(1.0-m*v.to(m.device)).clamp(max=max(tv,h3.VISUAL_COND_TIMESTEP))
+            if rows.unique().numel()==1:
+                seg["video"]=float(rows[0])
+            else:
+                extra|=set(rows.unique().tolist())
+    if am is not None:
+        m=am[0,0].to(torch.float32).reshape(-1)
+        if not bool((m>=1.0-1e-3).all()):
+            rows=(1.0-m*(1.0-ta)).clamp(max=max(ta,h3.AUDIO_COND_TIMESTEP))
+            if rows.unique().numel()==1:
+                seg["audio"]=float(rows[0])
+            else:
+                extra|=set(rows.unique().tolist())
+    return sorted({tv,ta}|{seg[k] for _,_,k in layout.segments}|extra)
+
+
+def disk_table(embeddings):
+    """Continuation (masked) schedules embed more timestep rows than fit in RAM.
+    Same exact rows, held in a file-backed table; each step reads only its own key."""
+    import uuid
+    import numpy as np
+    from pathlib import Path
+    folder=Path(__file__).resolve().parent/"adaln_store"/"masked"
+    folder.mkdir(parents=True,exist_ok=True)
+    for old in folder.glob("*.bin"):
+        try:
+            old.unlink()
+        except OSError:
+            pass
+    sizes={key:50*e.shape[0]*3*32256 for key,e in embeddings.items()}
+    mm=np.memmap(folder/(uuid.uuid4().hex+".bin"),dtype=np.uint16,mode="w+",shape=(sum(sizes.values()),))
+    flat=torch.from_numpy(mm).view(torch.bfloat16)
+    cache={}
+    offset=0
+    for key,e in embeddings.items():
+        cache[key]=flat[offset:offset+sizes[key]].view(50,e.shape[0]*3,32256)
+        offset+=sizes[key]
+    return cache
+
+
 class AdaLNCache:
     def __init__(self,max_mib=1200):
         self.max_bytes=max_mib*1024**2
@@ -28,6 +78,7 @@ class AdaLNCache:
 
     def reset(self):
         self.cache=None
+        self.masks=None
         self.disabled=False
         self.hits=self.misses=0
 
@@ -63,7 +114,7 @@ class AdaLNCache:
                 raise ValueError(f"block {i} has direct VBAR slot")
         started=time.perf_counter()
         fingerprint,native=_fingerprint(model,t_emb)
-        path=STORE/(_store_key(model,t_emb,opts,fingerprint)+".pt")
+        path=STORE/(_store_key(model,t_emb,opts,fingerprint,self.masks)+".pt")
         stored=_load_checked(path,t_emb,native)
         if stored is not None:
             LOG.info("NoiraDEVIL V4 AdaLN loaded %d schedule keys from disk in %.2fs; bitwise parity on blocks %s",
@@ -75,15 +126,18 @@ class AdaLNCache:
                 v=((sigma.to(device=t_emb.device,dtype=torch.float32)*1000.0)/1000.0).float().clamp(min=1e-6)
                 tv=float(1.0-v)
                 ta=float(1.0-h3.time_shift_sigma(v,shift_v,shift_a))
-                e=model._time_embedding(sorted({tv,ta}),t_emb.device,t_emb.dtype)
+                e=model._time_embedding(step_timesteps(v,tv,ta,layout,self.masks),t_emb.device,t_emb.dtype)
                 embeddings[embedding_key(e)]=e
             current=embedding_key(t_emb)
             if current not in embeddings:
                 raise ValueError("actual timestep key absent")
             total=sum(e.shape[0]*96768*2*len(model.blocks) for e in embeddings.values())
-            if total>self.max_bytes:
+            if total>self.max_bytes and self.masks is None:
                 raise ValueError("cache exceeds budget")
-            cache={key:torch.empty((50,e.shape[0]*3,32256),dtype=torch.bfloat16,device="cpu") for key,e in embeddings.items()}
+            if self.masks is not None:
+                cache=disk_table(embeddings)
+            else:
+                cache={key:torch.empty((50,e.shape[0]*3,32256),dtype=torch.bfloat16,device="cpu") for key,e in embeddings.items()}
             started=time.perf_counter()
             for index,block in enumerate(model.blocks):
                 proj=block.adaln_proj
@@ -105,7 +159,8 @@ class AdaLNCache:
             torch.cuda.synchronize(t_emb.device)
             LOG.info("NoiraDEVIL V4 AdaLN prepared %d schedule keys, %.1f MiB, %.2fs; native parity 50/50",
                      len(cache),total/1024**2,time.perf_counter()-started)
-            threading.Thread(target=_save,args=(path,dict(cache)),name="NoiraDEVIL-adaln-store",daemon=False).start()
+            if self.masks is None:
+                threading.Thread(target=_save,args=(path,dict(cache)),name="NoiraDEVIL-adaln-store",daemon=False).start()
             return cache
 
     def get(self,model,t_emb,layout,opts):
@@ -126,7 +181,7 @@ class AdaLNCache:
         return packed
 
 
-def _store_key(model,t_emb,opts,fingerprint):
+def _store_key(model,t_emb,opts,fingerprint,masks=None):
     sigmas=opts["sample_sigmas"].detach().to("cpu",torch.float32).contiguous()
     parts=dict(fmt=1,sigmas=sigmas.numpy().tobytes().hex(),
                shift_v=float(opts.get("minimax_h3_sigma_shift_video",model.sigma_shift_video)),
@@ -134,6 +189,8 @@ def _store_key(model,t_emb,opts,fingerprint):
                t_emb=[str(t_emb.dtype),list(t_emb.shape)],weights=fingerprint,
                time_embedding=h3.MiniMaxH3Model._time_embedding.__code__.co_code.hex(),
                torch=str(torch.__version__),cuda=str(torch.version.cuda),gpu=torch.cuda.get_device_name(t_emb.device))
+    if masks is not None and any(x is not None for x in masks):
+        parts["masks"]=[None if x is None else hashlib.sha256(x.detach().to("cpu",torch.float32).contiguous().numpy().tobytes()).hexdigest() for x in masks]
     return hashlib.sha256(json.dumps(parts,sort_keys=True).encode()).hexdigest()
 
 

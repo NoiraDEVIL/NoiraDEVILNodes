@@ -42,9 +42,9 @@ EXPECTED = {
     'comfy/model_patcher.py': '4e8a7261150aef9d4a091bd5bedfd3cae55e4e6087c23b7803f79283462f3b5d',
     'comfy/model_base.py': 'cf1fdb9e7daca838bcb807e0e3b00915cb98fc6503e9a12643677c596cf6bee5',
     'comfy/patcher_extension.py': '382cbc42957b8523bea1196be04b1d97491c3b5a8da60b3e8fa894c2222f5de6',
-    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/__init__.py': '5c69541d7fc2ba3924c165ba938f4e220762995913dcd73191b25abbba31249a',
+    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/__init__.py': '173b0a8557e7e9d900bc81268b9b25fc1292f6c5205926045337d19c6f6489b3',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/cache_core.py': '0f438117ff8e19ea599bd1da11d25ba725b6c17fb55701d776e5cee953f7255b',
-    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_cache.py': 'ebc619eb113feb1634f838e0cf5d9ccf0e92356548e466a8839200b7e845731b',
+    'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_cache.py': '383dcc0f039b509c64f6f5163651ef13edb052d066b14c63a8101c5361ae280e',
     'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/adaln_core.py': 'bdb49816478dd036aaa1d754ca4db9f3a65549f3fb78d64676148562811a625c',
 }
 V4 = 'custom_nodes/NoiraDEVILNodes/NoiraDEVIL_H3_HyperDriveV4/'
