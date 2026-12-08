@@ -55,7 +55,7 @@ H3_MEMORY = {
     'h3_optimizations.memory.chunks': 'ace55d248ffaff180b0063322e1290001b35da148084c637496d340232447009',
 }
 V4_FILES = {
-    '__init__.py': '173b0a8557e7e9d900bc81268b9b25fc1292f6c5205926045337d19c6f6489b3',
+    '__init__.py': 'b79ef3053d64a68c6a15bd5d4474caca8fb0a2fe739ec7b7add4bb2510cddc54',
     'cache_core.py': '0f438117ff8e19ea599bd1da11d25ba725b6c17fb55701d776e5cee953f7255b',
     'adaln_cache.py': '383dcc0f039b509c64f6f5163651ef13edb052d066b14c63a8101c5361ae280e',
     'adaln_core.py': 'bdb49816478dd036aaa1d754ca4db9f3a65549f3fb78d64676148562811a625c',

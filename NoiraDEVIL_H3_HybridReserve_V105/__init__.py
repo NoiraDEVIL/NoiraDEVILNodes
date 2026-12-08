@@ -83,7 +83,7 @@ def foreground_scheduling(enable):
         LOG.warning('V105 foreground scheduling unavailable: %s',e)
         return dict(error=str(e))
 PROVENANCE = weakref.WeakKeyDictionary()
-V74_SHA = '634be460902725f5bc6c995d8e1f22666f1d6bddcc21fc2422b38d71f31122d5'
+V74_SHA = '010212551ef9a2afb998dd93434caa4f16bbb67a6d4a28395c1c6b15e3a91a49'
 # The loader files are checked function by function (NoiraDEVIL_reviewed.py): only the
 # functions the load path reaches must match the reviewed sources.
 LOADER_MODULES = (nodes, utils, storage, sd)
@@ -765,7 +765,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         need(len(v75)==1 and hasattr(v75[0],'__self__'),'one V75 retirement wrapper required')
         owner=v75[0].__self__
         source=Path(v75[0].__func__.__code__.co_filename).resolve()
-        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='0f05cdcf939511d6305f2007449118fc68835259e408f9a49852eb301f79fb8f' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
+        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='ac391816758e9699e3e5871d9a6051f4b4daa5073ff37ad7196232ae9faa47fc' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
         session=Session(diffusion,directory,owner)
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)
