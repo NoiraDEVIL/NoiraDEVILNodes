@@ -430,7 +430,10 @@ def step_import_test():
     cli = COMFY / 'comfy' / 'cli_args.py'
     if cli.is_file() and '--disable-assets' in cli.read_text(encoding='utf-8', errors='replace'):
         cmd.append('--disable-assets')  # lets the test run while ComfyUI itself is open
-    r = subprocess.run(cmd, cwd=COMFY, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    # The child writes to a pipe, where Windows Python defaults to the ANSI code page; a node that
+    # prints an emoji would then crash ComfyUI with UnicodeEncodeError. Force UTF-8 output.
+    env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
+    r = subprocess.run(cmd, cwd=COMFY, capture_output=True, text=True, encoding='utf-8', errors='replace', env=env)
     log = r.stdout + r.stderr
     names = [p['directory'] for p in packs()] + [PKG.name]
     failed = [n for n in names if re.search(r'IMPORT FAILED\): .*[\\/]custom_nodes[\\/]' + re.escape(n) + r'\s*$', log, re.M)]
