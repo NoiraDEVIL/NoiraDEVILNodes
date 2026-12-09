@@ -47,7 +47,7 @@ class Session:
         self.warned=False
         self.warned_masked=False
         try:
-            return executor(*args,**kwargs)
+            with CompilerOff():return executor(*args,**kwargs)
         finally:
             LOG.info("NoiraDEVIL V4: hits=%d/%d; full=%d; skipped tail groups=%d; full block time=%.2fs, hit block time=%.2fs",
                      self.hits,self.calls,self.calls-self.hits,self.hits,self.full_seconds,self.hit_seconds)
@@ -162,6 +162,15 @@ class Session:
             return executor(*args,**kwargs)
         finally:
             del model._run_blocks
+
+class CompilerOff:
+    """Switch the Comfy compiler off for one sampling run. The cache cannot run under it,
+    and ComfyUI reads these launch flags on every model call, so no launch flag is needed."""
+    def __enter__(self):
+        self.saved=(pf.args.disable_comfy_compiler,pf.args.disable_cuda_graphs)
+        pf.args.disable_comfy_compiler=pf.args.disable_cuda_graphs=True
+    def __exit__(self,*exc):
+        pf.args.disable_comfy_compiler,pf.args.disable_cuda_graphs=self.saved
 
 class NoiraDEVILH3HyperDriveV4Curve:
     @classmethod
