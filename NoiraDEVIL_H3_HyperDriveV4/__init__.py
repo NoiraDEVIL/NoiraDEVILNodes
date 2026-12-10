@@ -22,7 +22,7 @@ EXPECTED={
 class Session:
     def __init__(self,threshold,start,end,max_hits,guard,verbose,model_sampling):
         self.state=ResidualState(threshold,max_hits,guard)
-        self.adaln=AdaLNCache(1200)
+        self.adaln=AdaLNCache(1900)
         self.start=float(model_sampling.percent_to_sigma(start))
         self.end=float(model_sampling.percent_to_sigma(end))
         self.verbose=verbose
