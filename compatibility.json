@@ -72,10 +72,17 @@
       "9d28b6c19328794c4692a8b33ea93d3e4d712ad40be23923322d413a49ae4d72"
     ],
     "comfy/model_management.py": [
-      "83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc"
+      "83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc",
+      "c78da5056a357f7adc90976cf1bbaaab8623c98ba39851dd519db4fdbad7ff8c"
+    ],
+    "comfy/model_patcher.py": [
+      "4b1912b571988f734baebe7c22347f8ca5c4b91845a1d21864f2b084d939cf36"
+    ],
+    "comfy/ldm/minimax/model.py": [
+      "5c081303e0b5b34fe8401526dabd520bb3d810d4b137268aa3c34b9f9f051451"
     ]
   },
-  "also_reviewed_note": "ComfyUI 5df1b045e: accepted by the V74, V75 and V105 source checks",
+  "also_reviewed_note": "ComfyUI 5df1b045e: accepted by the V74, V75 and V105 source checks. ComfyUI v0.48.0+ (fdeffc249): DiTBlock.forward (MLP chunking; H3-Optimizations installs its own block forward), ModelPatcherDynamic prompt_refs and models_for_pin_eviction (V105 calls it with current_prompt=None) reviewed",
   "model_bytes": 66280487368,
   "model_header_sha256": "dab9c152ce00a530290a4fff74eb7272bdd88e5925a472a13b5fa8609995faa2",
   "launch_flags": [

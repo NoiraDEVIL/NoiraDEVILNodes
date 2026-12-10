@@ -94,7 +94,7 @@ class Session:
             if opts.get("patches_replace",{}).get("dit",{}):
                 self.bypass("another DiT replacement")
                 return original(h,t_emb,mod_segments,layout,opts)
-            if any(k not in {"text","audio","video"} for _,_,k in layout.segments):
+            if any(k not in {"text","audio","video","cond","ref_img","cond_audio","ref_audio"} for _,_,k in layout.segments):
                 self.bypass("reference latent layout")
                 return original(h,t_emb,mod_segments,layout,opts)
             if h.device.type!="cuda" or h.dtype!=torch.bfloat16:

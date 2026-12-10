@@ -83,7 +83,7 @@ def foreground_scheduling(enable):
         LOG.warning('V105 foreground scheduling unavailable: %s',e)
         return dict(error=str(e))
 PROVENANCE = weakref.WeakKeyDictionary()
-V74_SHA = '010212551ef9a2afb998dd93434caa4f16bbb67a6d4a28395c1c6b15e3a91a49'
+V74_SHA = '0cf804634af0efcbe5e22aa1cf23b1709e274fd3a613106752f5c75150c835be'
 # The loader files are checked function by function (NoiraDEVIL_reviewed.py): only the
 # functions the load path reaches must match the reviewed sources.
 LOADER_MODULES = (nodes, utils, storage, sd)
@@ -433,6 +433,10 @@ class Session:
             _banner.show()
             self.scheduling = foreground_scheduling(True)
             result = executor(*args,**kwargs)
+            if self.ring is None or (self.ring.counts['copies']==0 and self.native_counts['staged_direct_calls']==0):
+                # Staging never ran (e.g. V4 bypassed for this layout): the native result is complete; keep it.
+                LOG.warning('V105 staging was not used in this run; the clip is kept at stock speed')
+                return result
             need(self.calls>=2 and self.ring is not None and self.ring.counts['copies']>0 and self.native_counts['staged_direct_calls']==self.ring.counts['copies'] and self.native_counts['staged_direct_bytes']==self.ring.counts['copied_bytes'] and self.native_counts['file_calls']>0 and self.admission.denied>0 and self.native_counts['denied_direct_calls']==self.admission.denied and self.native_counts['denied_direct_bytes']==self.admission.denied_bytes,
                  'native admission/direct-file activation not witnessed')
             self.success = True
@@ -765,7 +769,7 @@ class NoiraDEVILH3GroupReadAheadV105:
         need(len(v75)==1 and hasattr(v75[0],'__self__'),'one V75 retirement wrapper required')
         owner=v75[0].__self__
         source=Path(v75[0].__func__.__code__.co_filename).resolve()
-        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='ac391816758e9699e3e5871d9a6051f4b4daa5073ff37ad7196232ae9faa47fc' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
+        need(source==Path(__file__).parent.parent.joinpath('NoiraDEVIL_H3_AdaLNPinRetirement_V75','__init__.py').resolve() and hashlib.sha256(source.read_bytes()).hexdigest()=='78e8cd8f1e226117e01b85b40e20ccc13076e25950e6c3d969938e08ed07b71f' and owner.base is model.model and owner.diffusion is diffusion and owner.mode=='release','protected V75 source and owner required')
         session=Session(diffusion,directory,owner)
         result=model.clone()
         result.add_wrapper_with_key(pe.WrappersMP.OUTER_SAMPLE,KEY,session.outer)

@@ -34,6 +34,10 @@ def comfy_root():
     comfy = sys.modules.get("comfy")
     if comfy is not None and getattr(comfy, "__file__", None):
         return Path(comfy.__file__).resolve().parent.parent
+    # comfy has no __init__.py (namespace package): use its search path, not this file's location,
+    # which points at the wrong ComfyUI when custom_nodes is a link shared between installs.
+    for entry in getattr(comfy, "__path__", None) or ():
+        return Path(entry).resolve().parent
     return Path(__file__).resolve().parents[2]
 
 

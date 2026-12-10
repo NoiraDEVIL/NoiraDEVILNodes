@@ -24,7 +24,11 @@ FINGERPRINT_BLOCKS=(0,25,49)
 def step_timesteps(v,tv,ta,layout,masks):
     """The exact sorted timestep set MiniMaxH3Model._forward embeds for one step.
     Without masks it is {tv,ta}; continuation pins add their own rows (same formulas)."""
-    seg={"text":tv,"video":tv,"audio":ta}
+    # Reference rows (cond/ref_img, cond_audio/ref_audio) pin at the default cond timesteps, as in _forward;
+    # another noise_aug is caught by the actual-key and native parity checks and falls back.
+    vis=max(tv,h3.VISUAL_COND_TIMESTEP)
+    aud=max(ta,h3.AUDIO_COND_TIMESTEP)
+    seg={"text":tv,"video":tv,"audio":ta,"cond":vis,"ref_img":vis,"cond_audio":aud,"ref_audio":aud}
     extra=set()
     dm,am=masks if masks is not None else (None,None)
     if dm is not None:
@@ -89,7 +93,7 @@ class AdaLNCache:
             raise ValueError("requires native 50-block H3")
         if getattr(model,"use_adaln_curves",False):
             raise ValueError("pruned modulation unsupported")
-        if any(k not in {"text","video","audio"} for _,_,k in layout.segments):
+        if any(k not in {"text","video","audio","cond","ref_img","cond_audio","ref_audio"} for _,_,k in layout.segments):
             raise ValueError("unsupported latent-reference layout")
         sigmas=opts.get("sample_sigmas")
         if not isinstance(sigmas,torch.Tensor) or sigmas.ndim!=1 or not 2<=len(sigmas)<=65:
@@ -114,7 +118,7 @@ class AdaLNCache:
                 raise ValueError(f"block {i} has direct VBAR slot")
         started=time.perf_counter()
         fingerprint,native=_fingerprint(model,t_emb)
-        path=STORE/(_store_key(model,t_emb,opts,fingerprint,self.masks)+".pt")
+        path=STORE/(_store_key(model,t_emb,opts,fingerprint,self.masks,layout)+".pt")
         stored=_load_checked(path,t_emb,native)
         if stored is not None:
             LOG.info("NoiraDEVIL V4 AdaLN loaded %d schedule keys from disk in %.2fs; bitwise parity on blocks %s",
@@ -132,9 +136,8 @@ class AdaLNCache:
             if current not in embeddings:
                 raise ValueError("actual timestep key absent")
             total=sum(e.shape[0]*96768*2*len(model.blocks) for e in embeddings.values())
-            if total>self.max_bytes and self.masks is None:
-                raise ValueError("cache exceeds budget")
-            if self.masks is not None:
+            # Over the RAM budget (reference layouts embed extra rows): same exact rows in a file-backed table.
+            if self.masks is not None or total>self.max_bytes:
                 cache=disk_table(embeddings)
             else:
                 cache={key:torch.empty((50,e.shape[0]*3,32256),dtype=torch.bfloat16,device="cpu") for key,e in embeddings.items()}
@@ -159,7 +162,7 @@ class AdaLNCache:
             torch.cuda.synchronize(t_emb.device)
             LOG.info("NoiraDEVIL V4 AdaLN prepared %d schedule keys, %.1f MiB, %.2fs; native parity 50/50",
                      len(cache),total/1024**2,time.perf_counter()-started)
-            if self.masks is None:
+            if self.masks is None and total<=self.max_bytes:
                 threading.Thread(target=_save,args=(path,dict(cache)),name="NoiraDEVIL-adaln-store",daemon=False).start()
             return cache
 
@@ -181,7 +184,7 @@ class AdaLNCache:
         return packed
 
 
-def _store_key(model,t_emb,opts,fingerprint,masks=None):
+def _store_key(model,t_emb,opts,fingerprint,masks=None,layout=None):
     sigmas=opts["sample_sigmas"].detach().to("cpu",torch.float32).contiguous()
     parts=dict(fmt=1,sigmas=sigmas.numpy().tobytes().hex(),
                shift_v=float(opts.get("minimax_h3_sigma_shift_video",model.sigma_shift_video)),
@@ -189,6 +192,9 @@ def _store_key(model,t_emb,opts,fingerprint,masks=None):
                t_emb=[str(t_emb.dtype),list(t_emb.shape)],weights=fingerprint,
                time_embedding=h3.MiniMaxH3Model._time_embedding.__code__.co_code.hex(),
                torch=str(torch.__version__),cuda=str(torch.version.cuda),gpu=torch.cuda.get_device_name(t_emb.device))
+    kinds=sorted({k for _,_,k in layout.segments}) if layout is not None else []
+    if any(k not in {"text","video","audio"} for k in kinds):
+        parts["kinds"]=kinds  # reference layouts embed extra timestep rows
     if masks is not None and any(x is not None for x in masks):
         parts["masks"]=[None if x is None else hashlib.sha256(x.detach().to("cpu",torch.float32).contiguous().numpy().tobytes()).hexdigest() for x in masks]
     return hashlib.sha256(json.dumps(parts,sort_keys=True).encode()).hexdigest()

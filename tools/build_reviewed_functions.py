@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 import NoiraDEVIL_reviewed as R  # noqa: E402
 
-REVISIONS = ["84cae57637451eb1f5001605fb502ea823167b80", "891844365", "5df1b045e"]
+REVISIONS = ["84cae57637451eb1f5001605fb502ea823167b80", "891844365", "5df1b045e", "fdeffc249"]
 
 SEEDS = {
     "nodes.py": ["UNETLoader"],
@@ -153,8 +153,11 @@ def main(repo):
     out = {"comment": "Built by tools/build_reviewed_functions.py; see NoiraDEVIL_reviewed.py", "revisions": REVISIONS,
            "files": {}, "lines": {}}
     for rel in SEEDS:
+        # A unit that a reviewed revision does not have may also be absent (null): that revision's
+        # reviewed units do not call it, e.g. a method removed upstream.
         out["files"][rel] = {"file_sha256": sorted(v[2] for v in versions[rel]),
-                             "units": {n: sorted(hashes[rel][n]) for n in sorted(selected[rel])}}
+                             "units": {n: sorted(hashes[rel][n]) + ([None] if any(n not in u for u, _ in parsed[rel]) else [])
+                                       for n in sorted(selected[rel])}}
     for key, (rel, qual, base_line) in LINES.items():
         base = versions[rel][0][1].replace("\r\n", "\n").split("\n")
         marker = base[base_line - 1].strip()

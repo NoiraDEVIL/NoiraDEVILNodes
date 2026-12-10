@@ -3,7 +3,8 @@
  "revisions": [
   "84cae57637451eb1f5001605fb502ea823167b80",
   "891844365",
-  "5df1b045e"
+  "5df1b045e",
+  "fdeffc249"
  ],
  "files": {
   "nodes.py": {
@@ -543,7 +544,8 @@
   "comfy/model_management.py": {
    "file_sha256": [
     "3ba44ecd998b2aff06b45acd9591b29c9f15f12d8f1dbed55ffba423578b5ba6",
-    "83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc"
+    "83fb6d0ffc9ba82e2b7a7b362913e4a4b33ca6cd64885172270b25d739e905dc",
+    "c78da5056a357f7adc90976cf1bbaaab8623c98ba39851dd519db4fdbad7ff8c"
    ],
    "units": {
     "AMD_ENABLE_MIOPEN_ENV": [
@@ -839,7 +841,8 @@
      "1ca67a3bd022818da5a12c28f911c833fdc741364ff7e4561ac27248c89717a0"
     ],
     "models_for_pin_eviction": [
-     "26e3a1b8a90c41870ec101317c951658aec448caad6c166bd9b7e312e3f62400"
+     "26e3a1b8a90c41870ec101317c951658aec448caad6c166bd9b7e312e3f62400",
+     "e0fa6bd974309bb0cb28bb9bb932ab87f4e9a663e2f18189b1082885ca882afd"
     ],
     "module_size": [
      "86e3548d4596f328a616595a5194c93bb9915cfeba1034131053f2cd006d766b"
@@ -1002,6 +1005,7 @@
   },
   "comfy/model_patcher.py": {
    "file_sha256": [
+    "4b1912b571988f734baebe7c22347f8ca5c4b91845a1d21864f2b084d939cf36",
     "4e8a7261150aef9d4a091bd5bedfd3cae55e4e6087c23b7803f79283462f3b5d"
    ],
    "units": {
@@ -1426,6 +1430,7 @@
      "8bbbe377719b8b9ad0e68c175955a80223ce862fdaff47104d7832814311e7fd"
     ],
     "ModelPatcherDynamic": [
+     "5b09d0d25f7b4e4c47add07822a7cd468d916aa31c0594e81e84a7c7946fa095",
      "a6d1faffbee669aa223041a0848d98fa0d49714030e36c9a345eab0d042ff75c"
     ],
     "ModelPatcherDynamic.__del__": [
@@ -1439,6 +1444,10 @@
     ],
     "ModelPatcherDynamic._vbar_get": [
      "134fcd65322c3e98d85a51b39e8efc7e045dbe2ba829454a13de0c4809f20bfa"
+    ],
+    "ModelPatcherDynamic.acquire_prompt_ref": [
+     "1f1d7c347d55108ff59fe8e71b9b6b9672b3502a95eec10425c2035b8cf8b27e",
+     null
     ],
     "ModelPatcherDynamic.discard_writes": [
      "e24b5d898ed355b345d2377f2827aba3cc0b4600a3e10f735fd6aa77609830c2"
@@ -1489,13 +1498,19 @@
      "42f2ef088edf8ab50dd88b2d828c928bf1b54de41b56eef04c2e47bd358cff13"
     ],
     "ModelPatcherDynamic.register_load_device": [
-     "084a47204f25fa5f5702b1492e85ff28e3e44834889ef8abc8f7711518b8dbdd"
+     "084a47204f25fa5f5702b1492e85ff28e3e44834889ef8abc8f7711518b8dbdd",
+     "22187e84dbb8d67a214e31287cae59a4ff3ed603b78c1ca114d98270b7c9862e"
+    ],
+    "ModelPatcherDynamic.release_prompt_ref": [
+     "25559bb9a3fad6d575ba2c855a43a4bede8af2c9ca38846e5605b780b36ce989",
+     null
     ],
     "ModelPatcherDynamic.restore_loaded_backups": [
      "f50abb6ce7686cc360721ab7e297cbe25b345136c8b891a29131cfa9839e2635"
     ],
     "ModelPatcherDynamic.set_in_use_by_current_prompt": [
-     "f9f1374a2d5ca3205903fc7585074aec73d9cc80f11798de0cd6e761e28195fb"
+     "f9f1374a2d5ca3205903fc7585074aec73d9cc80f11798de0cd6e761e28195fb",
+     null
     ],
     "ModelPatcherDynamic.unpatch_hooks": [
      "7019597aab4350fb0bee34a80b4eb349f1a5591b0e69cb3f4e2faccb235aa9f1"
@@ -1586,7 +1601,8 @@
   },
   "comfy/ldm/minimax/model.py": {
    "file_sha256": [
-    "16a9e6ed7a55e03492cdaef7c83eec395ac02b3fb9a64182565e0d036e570c1e"
+    "16a9e6ed7a55e03492cdaef7c83eec395ac02b3fb9a64182565e0d036e570c1e",
+    "5c081303e0b5b34fe8401526dabd520bb3d810d4b137268aa3c34b9f9f051451"
    ],
    "units": {
     "AUDIO_COND_TIMESTEP": [
@@ -1614,6 +1630,7 @@
      "9346f1d5e3ed52802461e774108e646267fb4a930c1a327191ada87c725d3aca"
     ],
     "DiTBlock.forward": [
+     "97ee9fa0b79670fde56f2c56fb51876fd5e4f097fdfbf14e8b3f1b64bfa9be3b",
      "ca90247f13b6f25e2d94d12e39989f5dd948effc4a5258264bf3adb140470cec"
     ],
     "FRAME_PER_TOKEN": [
@@ -1636,6 +1653,10 @@
     ],
     "MLP.__init__": [
      "75ca4e884e4d55d49a19ff82b191724c079ca86b8b902f39d8028deb292f978c"
+    ],
+    "MLP_CHUNK_TOKENS": [
+     "47be441b1f2358fcb3daf3ff643e21bf09f991c1e509dc53aaf8cba06b6e9cfb",
+     null
     ],
     "MiniMaxH3Model": [
      "6c92873141394c56130e55a5d329edccfe49f0410d0aeda70246b555d3e7d6f0"

@@ -18,9 +18,39 @@ The native 32B workflow has completed text-to-video and reference-to-video runs 
 
 On ComfyUI portable, put [NoiraDEVIL_INSTALL.cmd](NoiraDEVIL_INSTALL.cmd) in your `ComfyUI_windows_portable` folder and double-click it: it installs the nodes, every node pack the workflows need, Triton and (if you want) the models, then tests that ComfyUI loads them. [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) only checks, [NoiraDEVIL_START.cmd](NoiraDEVIL_START.cmd) starts ComfyUI with the tested flags. Details in [INSTALL](INSTALL.md#quick-install-comfyui-portable).
 
+## What's new: ComfyUI v0.48 support and faster reference clips
+
+**ComfyUI v0.48.0 is supported.** v0.48 changed three ComfyUI functions that the accelerated paths hook (the H3 block forward, which now splits the MLP to lower peak VRAM, and two memory-management functions). We reviewed the changes and accepted them. A BF16 + V105 render on v0.48 produced the same video, bit for bit, as on the previous version (PSNR ∞ on every frame), with V4, V75 and V105 active. The older ComfyUI 237920dcc keeps working too.
+
+**Clips with reference latents are now accelerated.** When the video VAE is connected to the H3 reference node, reference pictures and videos enter the diffusion model itself. The V4 cache used to switch itself off for that layout, so every one of the 50 steps ran in full. V4 and its exact AdaLN precompute now handle the reference rows:
+
+| 5 s clip, 50 steps, RTX 4070 Ti SUPER 16 GB | References | Before | Now |
+| --- | --- | ---: | ---: |
+| BF16 + V105 | 2 pictures (character, necklace) | about 27 min (estimated) | **11 min 17 s** |
+| NoiraDEVIL Mixed | 1 picture + 2 s reference video | about 33 min (estimated) | **13 min 25 s** |
+
+That is about **2.4 to 2.7 times faster**: 18 full steps and 32 cache hits, as in clips without references. The "before" times are calculated from the measured time of a full step in the same run (50 full steps), not rendered separately. The precomputed AdaLN rows match the native projection bit for bit on all 50 blocks; the character and the reference object stay recognisable. Reference tables larger than 1.2 GB are kept in a file instead of RAM.
+
+Also fixed:
+
+- V105 no longer raises an error at the end of a render in which its staging was not used: the clip is kept, at stock speed.
+- The source check finds the right ComfyUI when `custom_nodes` is a link shared by two ComfyUI installs.
+
+Clips without references are unchanged: a NoiraDEVIL Mixed render with the same prompt and seed gave the same video, pixel for pixel, as before these changes.
+
+## Update to the latest version
+
+You do not need an older ComfyUI. Update NoiraDEVILNodes, then ComfyUI as usual:
+
+1. **Installed with git (or with NoiraDEVIL_INSTALL.cmd while git was available):** open a terminal in `ComfyUI\custom_nodes\NoiraDEVILNodes` and run `git pull`. Running [NoiraDEVIL_INSTALL.cmd](NoiraDEVIL_INSTALL.cmd) again does the same.
+2. **Installed from the ZIP:** delete the `ComfyUI\custom_nodes\NoiraDEVILNodes` folder and run [NoiraDEVIL_INSTALL.cmd](NoiraDEVIL_INSTALL.cmd) again, or download the ZIP again. Your models are not in that folder and stay where they are.
+3. Restart ComfyUI and run [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd). It should report `V4 cache` and `V105 BF16 path` as available, not `stock mode`.
+
+If you had switched ComfyUI back to 237920dcc to keep the acceleration, you can update ComfyUI again (for example `git checkout master` and `git pull` in the `ComfyUI` folder).
+
 ## ComfyUI updates no longer switch the acceleration off
 
-Updating ComfyUI is no longer a problem. The accelerated paths used to compare whole ComfyUI files, so any update (even a renamed menu entry) dropped them to stock speed. They now check only the ComfyUI functions they actually hook, so the acceleration keeps working after updates that change other code. This held for every ComfyUI commit since the tested one, including 237920dcc, where a full BF16 + V105 render ran with V4, V75 and V105 active. If an update ever changes one of those functions, the workflow still renders correctly at stock speed and [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) names the function. See [How it works](#how-it-works).
+The accelerated paths check only the ComfyUI functions they actually hook, not whole files, so the acceleration keeps working after updates that change other code. If an update ever changes one of those functions, the workflow still renders correctly at stock speed and [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) names the function until a NoiraDEVILNodes update reviews it. See [How it works](#how-it-works).
 
 ## What's new: the NoiraDEVIL Mixed model
 
@@ -209,7 +239,7 @@ Each run executed 18 full diffusion forwards and 32 guarded cache hits. GPU load
 
 - **Weight staging.** The loader validates the BF16 checkpoint layout. When native pinning declines an eligible group, V105 stages its original bytes in a pinned host buffer for transfer to the GPU.
 - **Sampling.** The V4 boundary cache reuses residuals on eligible intervals. Euler advances on all 50 intervals. The graph precomputes schedule-dependent AdaLN values and uses sparse attention with a 15% video budget and denser early and late steps.
-- **ComfyUI updates.** The accelerated paths check only the ComfyUI functions they hook and call (553 functions, classes and module settings in 13 files, listed in [reviewed_functions.json](reviewed_functions.json)), not whole files. An update that changes other parts of ComfyUI keeps the acceleration; this held for all eight ComfyUI commits after the tested one that touched these files (up to 237920dcc). If an update changes a reviewed function, the nodes switch to stock ComfyUI speed with the same result until that function is reviewed; [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) names the changed functions.
+- **ComfyUI updates.** The accelerated paths check only the ComfyUI functions they hook and call (556 functions, classes and module settings in 13 files, listed in [reviewed_functions.json](reviewed_functions.json)), not whole files. An update that changes other parts of ComfyUI keeps the acceleration; the reviewed versions run from the tested ComfyUI to v0.48.0 (fdeffc249). If an update changes a reviewed function, the nodes switch to stock ComfyUI speed with the same result until that function is reviewed; [NoiraDEVIL_CHECK.cmd](NoiraDEVIL_CHECK.cmd) names the changed functions.
 - **AdaLN table on disk.** The exact AdaLN rows of a schedule are saved after the first render and loaded on later ones (1.9 s instead of 12–15 s, and ~11 GB less pinned RAM). A saved table is used only if it matches the live projection bit for bit; otherwise it is rebuilt. In a test, renders with the built and the loaded table produced identical video and audio frames.
 - **Output.** The graph uses a tiled FP16 video VAE, an FP32 audio VAE and RAFT deflicker before export. The BF16 workflow retains BF16 diffusion weights; the separate INT8 workflow uses quantized weights and native AdaLN.
 
