@@ -3035,7 +3035,7 @@
           },
           {
             "id": 22,
-            "type": "VAEDecodeTiled",
+            "type": "VAEDecode",
             "pos": [
               5239.6423828125,
               80
@@ -3050,7 +3050,7 @@
             "order": 9,
             "mode": 0,
             "properties": {
-              "Node name for S&R": "VAEDecodeTiled",
+              "Node name for S&R": "VAEDecode",
               "ue_properties": {
                 "widget_ue_connectable": {},
                 "version": "7.8",
@@ -3082,12 +3082,7 @@
               }
             ],
             "title": "FULL BF16 | native video VAE decode (tiled)",
-            "widgets_values": [
-              512,
-              64,
-              16,
-              8
-            ],
+            "widgets_values": [],
             "widgets_values_named": {
               "tile_size": 512,
               "overlap": 64,

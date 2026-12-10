@@ -532,10 +532,6 @@
   },
   "29": {
     "inputs": {
-      "tile_size": 512,
-      "overlap": 64,
-      "temporal_size": 16,
-      "temporal_overlap": 8,
       "samples": [
         "28",
         0
@@ -545,7 +541,7 @@
         0
       ]
     },
-    "class_type": "VAEDecodeTiled",
+    "class_type": "VAEDecode",
     "_meta": {
       "title": "FULL BF16 | native video VAE decode (tiled)"
     }

@@ -2893,7 +2893,7 @@
           },
           {
             "id": 22,
-            "type": "VAEDecodeTiled",
+            "type": "VAEDecode",
             "pos": [
               5239.6423828125,
               80
@@ -2938,14 +2938,9 @@
                 "version": "7.8",
                 "input_ue_unconnectable": {}
               },
-              "Node name for S&R": "VAEDecodeTiled"
+              "Node name for S&R": "VAEDecode"
             },
-            "widgets_values": [
-              512,
-              64,
-              16,
-              8
-            ],
+            "widgets_values": [],
             "widgets_values_named": {
               "tile_size": 512,
               "overlap": 64,
